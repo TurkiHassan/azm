@@ -1,0 +1,145 @@
+name: Azm
+options:
+  bundleIdPrefix: com.turki
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: ar
+  xcodeVersion: "26.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: "A8Q86T584R"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+packages:
+  Pow:
+    url: https://github.com/EmergeTools/Pow
+    from: 0.3.1
+  Vortex:
+    url: https://github.com/twostraws/Vortex
+    from: 1.0.5
+  Orb:
+    url: https://github.com/metasidd/Orb
+    branch: main
+
+targets:
+  Azm:
+    type: application
+    platform: iOS
+    dependencies:
+      - package: Pow
+      - package: Vortex
+      - package: Orb
+      - target: AzmWidgets
+    entitlements:
+      path: Azm/Azm.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+        com.apple.security.application-groups: [group.com.turki.azm]
+    sources:
+      - path: Shared
+      - path: Kit
+        excludes:
+          - "Sounds/*.txt"
+          - "**/*.md"
+      - path: Azm
+        excludes:
+          - "**/*.md"
+          - "PrivacyInfo.xcprivacy"
+      - path: Azm/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Resources
+        buildPhase: resources
+      - path: Icon.xcassets
+    info:
+      path: Azm/Info.plist
+      properties:
+        CFBundleDisplayName: عزم
+        CFBundleName: عزم
+        LSHasLocalizedDisplayName: true
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "3"
+        CFBundleDevelopmentRegion: ar
+        CFBundleLocalizations: [ar, en]
+        LSRequiresIPhoneOS: true
+        UIRequiresFullScreen: true
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [audio]
+        # Matches page: the Supabase project that holds azm_matches (shared with alc-ios; see
+        # Backend/matches.sql) and its publishable key, which can only read that table.
+        AzmSupabaseURL: "https://mlqxunabvbcywsyoeofr.supabase.co"
+        AzmSupabaseKey: "sb_publishable_OPyUHrIpfLU2mUPiUfjAHg_1J9rGOI-"
+        NSHealthShareUsageDescription: يقرأ عزم خطواتك وسعراتك النشطة ووزنك من تطبيق صحتي ليعرضها في تقدّمك. لا تغادر بياناتك جهازك.
+        NSHealthUpdateUsageDescription: يحفظ عزم تمارينك ووزنك في تطبيق صحتي حين تطلب ذلك.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.turki.azm
+            CFBundleURLSchemes: [azm]
+        NSMotionUsageDescription: يقرأ عزم خطواتك من مستشعر الحركة في جوالك ليعرضها في تقدّم يومك. لا تغادر بياناتك جهازك.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+        UIAppFonts:
+          - ReadexPro-Bold.ttf
+          - ReadexPro-Light.ttf
+          - ReadexPro-Medium.ttf
+          - ReadexPro-Regular.ttf
+          - ReadexPro-SemiBold.ttf
+          - ElMessiri-Bold.ttf
+          - ElMessiri-Medium.ttf
+          - ElMessiri-Regular.ttf
+          - ElMessiri-SemiBold.ttf
+          - thmanyahserifdisplay-Black.otf
+          - thmanyahserifdisplay-Bold.otf
+          - thmanyahserifdisplay-Light.otf
+          - thmanyahserifdisplay-Regular.otf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.turki.azm.app
+        INFOPLIST_FILE: Azm/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        ENABLE_DEBUG_DYLIB: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  AzmWidgets:
+    type: app-extension
+    platform: iOS
+    entitlements:
+      path: AzmWidgets/AzmWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.turki.azm]
+    sources:
+      - path: AzmWidgets
+        excludes:
+          - "*.entitlements"
+      - path: Shared
+      - path: Resources/WidgetImages
+        buildPhase: resources
+      - path: Resources/Fonts
+        buildPhase: resources
+    info:
+      path: AzmWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: عزم
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "3"
+        CFBundleDevelopmentRegion: ar
+        UIAppFonts: [ReadexPro-Regular.ttf, ReadexPro-SemiBold.ttf, ElMessiri-Regular.ttf, ElMessiri-SemiBold.ttf, thmanyahserifdisplay-Bold.otf]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.turki.azm.app.widgets
+        PRODUCT_NAME: AzmWidgets
+        GENERATE_INFOPLIST_FILE: "NO"
+        SKIP_INSTALL: "YES"
+        TARGETED_DEVICE_FAMILY: "1"

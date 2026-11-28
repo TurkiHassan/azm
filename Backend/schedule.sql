@@ -1,0 +1,11 @@
+-- Applied to the alc-ios project as migrations `azm_sync_secret` and `azm_matches_schedule_token`.
+-- Every minute: today's matches; every 30 minutes: three days back to a week ahead.
+-- The function refuses any caller without the token in public.azm_sync_secret (service role
+-- only), so the public key in the app cannot trigger a sync.
+--
+-- Inspect:  select jobname, schedule from cron.job where jobname like 'azm-%';
+--           select status_code, content, created from net._http_response order by created desc limit 5;
+-- Rotate the token:
+--           update public.azm_sync_secret set token = encode(extensions.gen_random_bytes(32), 'hex');
+--           (the jobs read it on every run, so nothing else changes)
+-- Stop:     select cron.unschedule('azm-matches-today'); select cron.unschedule('azm-matches-window');

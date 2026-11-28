@@ -1,0 +1,1561 @@
+[
+ {
+  "id": "0025",
+  "name": "barbell bench press",
+  "nameAR": "بنش برس بالبار",
+  "bodyPart": "chest",
+  "equipment": "barbell",
+  "target": "pectorals",
+  "secondary": [
+   "triceps",
+   "front delts"
+  ],
+  "category": "strength",
+  "desc": "The classic flat bench press. Lower the bar to your chest and press it up to build the chest, shoulders and triceps.",
+  "descAR": null,
+  "steps": [
+   "Lie flat on a bench with your feet flat on the ground and your back pressed against the bench.",
+   "Grasp the barbell with an overhand grip slightly wider than shoulder-width apart.",
+   "Lift the barbell off the rack and hold it directly above your chest with your arms fully extended.",
+   "Lower the barbell slowly towards your chest, keeping your elbows tucked in.",
+   "Pause for a moment when the barbell touches your chest.",
+   "Push the barbell back up to the starting position by extending your arms.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "استلقِ على مقعد مسطح مع وضع قدميك على الأرض وضغط ظهرك على المقعد.",
+   "أمسك البار بقبضة علوية أوسع قليلاً من عرض الكتفين.",
+   "ارفع البار عن الحامل وثبّته فوق صدرك مباشرة مع مد ذراعيك بالكامل.",
+   "أنزل البار ببطء نحو صدرك مع إبقاء مرفقيك للداخل.",
+   "توقف لحظة عندما يلامس البار صدرك.",
+   "ادفع البار عائداً إلى وضع البداية عن طريق مد ذراعيك.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0047",
+  "name": "barbell incline bench press",
+  "nameAR": "بنش برس مائل للأعلى بالبار",
+  "bodyPart": "chest",
+  "equipment": "barbell",
+  "target": "pectorals",
+  "secondary": [
+   "front delts",
+   "triceps"
+  ],
+  "category": "strength",
+  "desc": "A barbell press on an incline bench, favouring the upper chest and front delts.",
+  "descAR": null,
+  "steps": [
+   "Set up an incline bench at a 45-degree angle.",
+   "Lie down on the bench with your feet flat on the ground.",
+   "Grasp the barbell with an overhand grip, slightly wider than shoulder-width apart.",
+   "Unrack the barbell and lower it slowly towards your chest, keeping your elbows at a 45-degree angle.",
+   "Pause for a moment at the bottom, then push the barbell back up to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اضبط المقعد المائل بزاوية 45 درجة.",
+   "استلقِ على المقعد مع وضع قدميك على الأرض.",
+   "أمسك البار بقبضة علوية أوسع قليلاً من عرض الكتفين.",
+   "ارفع البار عن الحامل وأنزله ببطء نحو صدرك مع إبقاء مرفقيك بزاوية 45 درجة.",
+   "توقف لحظة في أسفل الحركة، ثم ادفع البار عائداً إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0426",
+  "name": "dumbbell standing overhead press",
+  "nameAR": "ضغط فوق الرأس واقفاً بالدمبل",
+  "bodyPart": "shoulders",
+  "equipment": "dumbbell",
+  "target": "front delts",
+  "secondary": [
+   "triceps",
+   "upper back",
+   "side delts"
+  ],
+  "category": "strength",
+  "desc": "Standing, you press dumbbells from your shoulders to overhead. It builds the shoulders, triceps and trunk stability.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder level with your palms facing forward.",
+   "Press the dumbbells upward until your arms are fully extended overhead.",
+   "Pause for a moment at the top, then slowly lower the dumbbells back down to shoulder level.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين وإمساك دمبل في كل يد عند مستوى الكتفين وتوجيه راحتي يديك إلى الأمام.",
+   "ادفع الدمبلين إلى الأعلى حتى تمد ذراعيك بالكامل فوق رأسك.",
+   "توقف لحظة في أعلى الحركة، ثم أنزل الدمبلين ببطء عائدين إلى مستوى الكتفين.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0334",
+  "name": "dumbbell lateral raise",
+  "nameAR": "رفع جانبي بالدمبل",
+  "bodyPart": "shoulders",
+  "equipment": "dumbbell",
+  "target": "side delts",
+  "secondary": [
+   "traps"
+  ],
+  "category": "strength",
+  "desc": "The standard standing dumbbell lateral raise. Lifting the arms out to the sides builds the side delts.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing your body.",
+   "Keep your back straight and engage your core.",
+   "Raise your arms out to the sides until they are parallel to the floor, keeping a slight bend in your elbows.",
+   "Pause for a moment at the top, then slowly lower your arms back down to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين وأمسك دمبل في كل يد مع توجيه راحتي يديك نحو جسمك.",
+   "حافظ على استقامة ظهرك وشد عضلات جذعك.",
+   "ارفع ذراعيك إلى الجانبين حتى تصبحا موازيتين للأرض مع إبقاء ثني بسيط في مرفقيك.",
+   "توقف لحظة في أعلى الحركة، ثم أنزل ذراعيك ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0241",
+  "name": "cable triceps pushdown (v-bar)",
+  "nameAR": "بوش داون للترايسبس بالكابل (مقبض في)",
+  "bodyPart": "upper arms",
+  "equipment": "cable",
+  "target": "triceps",
+  "secondary": [
+   "forearms"
+  ],
+  "category": "strength",
+  "desc": "A triceps pushdown with a v-bar on a high pulley. The angled grip lets you press hard and squeeze the triceps.",
+  "descAR": null,
+  "steps": [
+   "Attach a v-bar attachment to the cable machine at the highest setting.",
+   "Stand facing the cable machine with your feet shoulder-width apart.",
+   "Grasp the v-bar with an overhand grip, palms facing down, and your hands shoulder-width apart.",
+   "Keep your elbows close to your sides and your upper arms stationary throughout the exercise.",
+   "Engage your triceps and exhale as you push the v-bar down until your arms are fully extended.",
+   "Pause for a moment at the bottom of the movement, squeezing your triceps.",
+   "Inhale as you slowly return the v-bar to the starting position, maintaining control.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "ثبّت ملحق بار V على جهاز الكيبل في أعلى إعداد.",
+   "قف في مواجهة جهاز الكيبل مع مباعدة قدميك بعرض الكتفين.",
+   "أمسك البار V بقبضة علوية مع توجيه راحتي يديك إلى الأسفل ومباعدة اليدين بعرض الكتفين.",
+   "حافظ على بقاء مرفقيك قريبين من جانبيك وذراعيك العلويين ثابتين طوال التمرين.",
+   "شد الترايسبس وأخرج الزفير أثناء دفع البار V إلى الأسفل حتى يتم مد ذراعيك بالكامل.",
+   "توقف لحظة في أسفل الحركة مع الضغط على الترايسبس.",
+   "خذ شهيقاً أثناء إعادة البار V ببطء إلى وضع البداية مع الحفاظ على التحكم.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0251",
+  "name": "chest dip",
+  "nameAR": "غطس الصدر",
+  "bodyPart": "chest",
+  "equipment": "body weight",
+  "target": "pectorals",
+  "secondary": [
+   "triceps",
+   "front delts"
+  ],
+  "category": "calisthenics",
+  "desc": "A bodyweight dip with a forward lean on parallel bars. It targets the lower chest, triceps and shoulders.",
+  "descAR": null,
+  "steps": [
+   "Position yourself on parallel bars with your arms fully extended and your body straight.",
+   "Lower your body by bending your elbows until your shoulders are below your elbows.",
+   "Push yourself back up to the starting position by straightening your arms.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "ضع نفسك على البارين المتوازيين مع مد ذراعيك بالكامل واستقامة جسمك.",
+   "أنزل جسمك عن طريق ثني مرفقيك حتى ينخفض كتفاك تحت مرفقيك.",
+   "ادفع بجسمك عائداً إلى وضع البداية عن طريق مد ذراعيك.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "2330",
+  "name": "cable lat pulldown full range of motion",
+  "nameAR": "سحب علوي بالكابل بمدى حركة كامل",
+  "bodyPart": "back",
+  "equipment": "cable",
+  "target": "lats",
+  "secondary": [
+   "biceps",
+   "rhomboids",
+   "rear delts"
+  ],
+  "category": "strength",
+  "desc": "A cable lat pulldown using the full range of motion. Builds the lats and upper back.",
+  "descAR": null,
+  "steps": [
+   "Sit on the lat pulldown machine with your knees positioned under the pads.",
+   "Grasp the cable bar with an overhand grip, slightly wider than shoulder-width apart.",
+   "Lean back slightly and keep your chest up, maintaining a slight arch in your lower back.",
+   "Pull the bar down towards your upper chest, squeezing your shoulder blades together.",
+   "Pause for a moment at the bottom of the movement, then slowly release the bar back to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اجلس على جهاز سحب الكيبل للأسفل مع وضع ركبتيك تحت الوسادات.",
+   "أمسك بار الكيبل بقبضة علوية أوسع قليلاً من عرض الكتفين.",
+   "انحنِ إلى الخلف قليلاً وحافظ على رفع صدرك مع الحفاظ على انحناءة بسيطة في أسفل ظهرك.",
+   "اسحب البار نحو الجزء العلوي من صدرك مع سحب لوحي كتفيك للخلف وللداخل.",
+   "توقف لحظة في أسفل الحركة، ثم حرر البار ببطء عائداً إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0027",
+  "name": "barbell bent over row",
+  "nameAR": "تجديف منحني بالبار",
+  "bodyPart": "back",
+  "equipment": "barbell",
+  "target": "upper back",
+  "secondary": [
+   "biceps",
+   "forearms"
+  ],
+  "category": "strength",
+  "desc": "A hip-hinged row pulling the bar to your lower chest. A staple for the upper back and lats.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart and knees slightly bent.",
+   "Bend forward at the hips while keeping your back straight and chest up.",
+   "Grasp the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+   "Pull the barbell towards your lower chest by retracting your shoulder blades and squeezing your back muscles.",
+   "Pause for a moment at the top, then slowly lower the barbell back to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين مع ثني ركبتيك قليلاً.",
+   "انحنِ للأمام عند الوركين مع الحفاظ على استقامة ظهرك ورفع صدرك.",
+   "أمسك البار بقبضة علوية مع مباعدة اليدين بمسافة أوسع قليلاً من عرض الكتفين.",
+   "اسحب البار نحو الجزء السفلي من صدرك مع سحب لوحي كتفيك للخلف وللداخل والضغط على عضلات ظهرك.",
+   "توقف لحظة في أعلى الحركة، ثم أنزل البار ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "1323",
+  "name": "cable rope seated row",
+  "nameAR": "تجديف جالس بحبل الكابل",
+  "bodyPart": "back",
+  "equipment": "cable",
+  "target": "upper back",
+  "secondary": [
+   "biceps",
+   "forearms"
+  ],
+  "category": "strength",
+  "desc": "A seated row with a rope attachment on a cable station. The neutral grip works the upper back, lats and biceps.",
+  "descAR": null,
+  "steps": [
+   "Sit on the rowing machine with your feet flat on the footrests and knees slightly bent.",
+   "Grasp the cable ropes with an overhand grip, palms facing each other.",
+   "Keep your back straight and lean slightly forward, maintaining a slight bend in your elbows.",
+   "Pull the cable ropes towards your body, squeezing your shoulder blades together.",
+   "Pause for a moment at the peak of the movement, then slowly release the tension and return to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اجلس على جهاز التجديف مع وضع قدميك على مساند القدمين وثني ركبتيك قليلاً.",
+   "أمسك حبال الكيبل بقبضة علوية مع توجيه راحتي يديك نحو بعضهما.",
+   "حافظ على استقامة ظهرك وانحنِ إلى الأمام قليلاً مع الحفاظ على ثني بسيط في مرفقيك.",
+   "اسحب حبال الكيبل نحو جسمك مع سحب لوحي كتفيك للخلف وللداخل.",
+   "توقف لحظة في أعلى الحركة، ثم حرر الشد ببطء وعد إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0031",
+  "name": "barbell curl",
+  "nameAR": "بايسبس كيرل بالبار",
+  "bodyPart": "upper arms",
+  "equipment": "barbell",
+  "target": "biceps",
+  "secondary": [
+   "forearms"
+  ],
+  "category": "strength",
+  "desc": "The standard standing barbell curl. A simple and effective way to build the biceps.",
+  "descAR": null,
+  "steps": [
+   "Stand up straight with your feet shoulder-width apart and hold a barbell with an underhand grip, palms facing forward.",
+   "Keep your elbows close to your torso and exhale as you curl the weights while contracting your biceps.",
+   "Continue to raise the bar until your biceps are fully contracted and the bar is at shoulder level.",
+   "Hold the contracted position for a brief pause as you squeeze your biceps.",
+   "Inhale as you slowly begin to lower the bar back to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف باستقامة مع مباعدة قدميك بعرض الكتفين وأمسك البار بقبضة سفلية مع توجيه راحتي يديك إلى الأمام.",
+   "حافظ على مرفقيك قريبين من جذعك وأخرج الزفير أثناء ثني الوزنين مع انقباض البايسبس.",
+   "استمر في رفع البار حتى ينقبض البايسبس بالكامل ويصل البار إلى مستوى الكتفين.",
+   "توقف لحظة في أعلى الحركة مع الضغط على البايسبس.",
+   "خذ شهيقاً أثناء إنزال البار ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0313",
+  "name": "dumbbell hammer curl",
+  "nameAR": "هامر كيرل بالدمبل",
+  "bodyPart": "upper arms",
+  "equipment": "dumbbell",
+  "target": "biceps",
+  "secondary": [
+   "forearms"
+  ],
+  "category": "strength",
+  "desc": "The standard hammer curl with the palms facing in. It trains the brachialis, biceps and forearms.",
+  "descAR": null,
+  "steps": [
+   "Stand up straight with a dumbbell in each hand, palms facing your torso.",
+   "Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward.",
+   "This will be your starting position.",
+   "Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps.",
+   "Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level.",
+   "Hold the contracted position for a brief pause as you squeeze your biceps.",
+   "Then, inhale and slowly begin to lower the dumbbells back to the starting position.",
+   "Repeat for the recommended amount of repetitions."
+  ],
+  "stepsAR": [
+   "قف باستقامة مع إمساك دمبل في كل يد مع توجيه راحتي يديك نحو جذعك.",
+   "أبقِ مرفقيك قريبين من جذعك وأدر راحتي يديك حتى تتجهان إلى الأمام.",
+   "ستكون هذه وضع البداية.",
+   "مع إبقاء ذراعيك العلويين ثابتين، أخرج الزفير واثنِ الدمبلين مع انقباض البايسبس.",
+   "استمر في رفع الوزنين حتى ينقبض البايسبس بالكامل ويصل الدمبلان إلى مستوى الكتفين.",
+   "توقف لحظة في أعلى الحركة مع الضغط على البايسبس.",
+   "ثم خذ شهيقاً وابدأ بإنزال الدمبلين ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد الموصى به من التكرارات."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0043",
+  "name": "barbell full squat",
+  "nameAR": "سكوات كامل بالبار",
+  "bodyPart": "upper legs",
+  "equipment": "barbell",
+  "target": "quads",
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "calves",
+   "core"
+  ],
+  "category": "strength",
+  "desc": "A deep back squat with the bar across the upper back. Builds the quads, glutes and overall leg strength.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart, toes slightly turned out.",
+   "Hold the barbell across your upper back, resting it on your traps or rear delts.",
+   "Engage your core and keep your chest up as you begin to lower your body down.",
+   "Bend at the knees and hips, pushing your hips back and down as if sitting into a chair.",
+   "Lower yourself until your thighs are parallel to the ground or slightly below.",
+   "Keep your knees in line with your toes and your weight in your heels.",
+   "Drive through your heels to stand back up, extending your hips and knees.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين مع توجيه أصابع قدميك قليلاً إلى الخارج.",
+   "ضع البار على الجزء العلوي من ظهرك مع إسناده على عضلات الترابيس أو الدالية الخلفية.",
+   "شد عضلات جذعك وحافظ على رفع صدرك أثناء بدء إنزال جسمك.",
+   "انحنِ عند الركبتين والوركين مع دفع وركيك إلى الخلف والأسفل كما لو كنت تجلس على كرسي.",
+   "انزل حتى يصبح فخذاك موازيين للأرض أو أخفض قليلاً.",
+   "حافظ على بقاء ركبتيك محاذيتين لأصابع قدميك ووزنك على كعبيك.",
+   "ادفع عبر كعبيك للوقوف عائداً مع مد وركيك وركبتيك.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0085",
+  "name": "barbell romanian deadlift",
+  "nameAR": "ديدلفت روماني بالبار",
+  "bodyPart": "upper legs",
+  "equipment": "barbell",
+  "target": "hamstrings",
+  "secondary": [
+   "glutes",
+   "lower back"
+  ],
+  "category": "strength",
+  "desc": "Hinge at the hips with the bar close to your legs to feel a hamstring stretch, then stand tall. Trains the hamstrings and glutes.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart and your toes pointing forward.",
+   "Hold the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+   "Bend at the hips, keeping your back straight and your knees slightly bent.",
+   "Lower the barbell towards the ground, keeping it close to your body.",
+   "Feel the stretch in your hamstrings as you lower the barbell.",
+   "Once you feel a stretch in your hamstrings, push your hips forward and stand up straight.",
+   "Squeeze your glutes at the top of the movement.",
+   "Lower the barbell back down to the starting position and repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين مع توجيه أصابع قدميك إلى الأمام.",
+   "أمسك البار بقبضة علوية مع مباعدة اليدين بمسافة أوسع قليلاً من عرض الكتفين.",
+   "انحنِ عند الوركين مع الحفاظ على استقامة ظهرك وثني ركبتيك قليلاً.",
+   "أنزل البار نحو الأرض مع إبقائه قريباً من جسمك.",
+   "اشعر بتمدد أوتار الركبة أثناء إنزال البار.",
+   "بمجرد شعورك بتمدد أوتار الركبة، ادفع وركيك إلى الأمام وقف باستقامة.",
+   "اضغط على عضلات المؤخرة في أعلى الحركة.",
+   "أنزل البار عائداً إلى وضع البداية وكرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0739",
+  "name": "sled 45° leg press",
+  "nameAR": "ليج برس على السليد 45 درجة",
+  "bodyPart": "upper legs",
+  "equipment": "sled machine",
+  "target": "quads",
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "calves"
+  ],
+  "category": "strength",
+  "desc": "On a 45 degree sled, you press the platform away with your feet. Works the quads and glutes.",
+  "descAR": null,
+  "steps": [
+   "Adjust the seat and footplate of the sled machine to a comfortable position.",
+   "Sit on the sled machine with your back against the backrest and your feet shoulder-width apart on the footplate.",
+   "Grip the handles on the sides of the seat for stability.",
+   "Push the footplate away from your body by extending your legs, keeping your heels on the footplate.",
+   "Continue pushing until your legs are almost fully extended, but without locking your knees.",
+   "Pause for a moment at the top of the movement, then slowly lower the footplate back towards your body by bending your knees.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اضبط مقعد ومنصة جهاز السليد على وضع مريح.",
+   "اجلس على جهاز السليد مع إسناد ظهرك على مسند الظهر ووضع قدميك بعرض الكتفين على المنصة.",
+   "أمسك المقابض على جانبي المقعد للثبات.",
+   "ادفع المنصة بعيداً عن جسمك عن طريق مد ساقيك مع إبقاء كعبيك على المنصة.",
+   "استمر في الدفع حتى تصبح ساقاك ممدودتين بالكامل تقريباً مع عدم تثبيت ركبتيك.",
+   "توقف لحظة في أعلى الحركة ثم أنزل المنصة ببطء عائدة نحو جسمك عن طريق ثني ركبتيك.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0585",
+  "name": "lever leg extension",
+  "nameAR": "رفرفة الساق على الجهاز",
+  "bodyPart": "upper legs",
+  "equipment": "leverage machine",
+  "target": "quads",
+  "secondary": [
+   "hamstrings"
+  ],
+  "category": "strength",
+  "desc": "Seated on a machine, you straighten your legs against a pad. A simple quad builder.",
+  "descAR": null,
+  "steps": [
+   "Adjust the seat height and backrest of the machine to fit your body.",
+   "Sit on the machine with your back against the backrest and your feet on the footpad.",
+   "Grasp the handles or sidebars for stability.",
+   "Extend your legs forward by straightening your knees, lifting the weight.",
+   "Pause for a moment at the top, then slowly lower the weight back to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اضبط ارتفاع المقعد ومسند الظهر في الجهاز ليناسب جسمك.",
+   "اجلس على الجهاز مع إسناد ظهرك على مسند الظهر ووضع قدميك على مسند القدمين.",
+   "أمسك المقابض أو القضبان الجانبية للثبات.",
+   "مد ساقيك إلى الأمام عن طريق فرد ركبتيك مع رفع الوزن.",
+   "توقف لحظة في أعلى الحركة ثم أنزل الوزن ببطء عائداً إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0586",
+  "name": "lever lying leg curl",
+  "nameAR": "ليج كيرل من الاستلقاء على الجهاز",
+  "bodyPart": "upper legs",
+  "equipment": "leverage machine",
+  "target": "hamstrings",
+  "secondary": [
+   "calves"
+  ],
+  "category": "strength",
+  "desc": "Lying face down on a machine, you curl your heels toward your glutes. Isolates the hamstrings.",
+  "descAR": null,
+  "steps": [
+   "Adjust the machine to fit your body and select the desired weight.",
+   "Lie face down on the machine with your legs straight and your heels against the padded lever.",
+   "Grasp the handles or the sides of the machine for stability.",
+   "Keeping your upper body stationary, exhale and curl your legs up as far as possible without lifting your hips off the pad.",
+   "Hold the contracted position for a brief pause as you squeeze your hamstrings.",
+   "Inhale and slowly lower the lever back to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اضبط الجهاز ليناسب جسمك واختر الوزن المطلوب.",
+   "استلقِ على بطنك على الجهاز مع إبقاء ساقيك مستقيمتين وكعبيك على الذراع المبطنة.",
+   "أمسك المقابض أو جوانب الجهاز للثبات.",
+   "مع الحفاظ على ثبات الجزء العلوي من جسمك، أخرج الزفير واثنِ ساقيك إلى الأعلى إلى أقصى حد ممكن دون رفع وركيك عن الوسادة.",
+   "حافظ على وضعية الانقباض لوقفة قصيرة مع الضغط على أوتار الركبة.",
+   "خذ شهيقاً وأنزل الذراع ببطء عائداً إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0605",
+  "name": "lever standing calf raise",
+  "nameAR": "رفع السمانة واقفاً على الجهاز",
+  "bodyPart": "lower legs",
+  "equipment": "leverage machine",
+  "target": "calves",
+  "secondary": [
+   "soleus",
+   "ankle stabilizers"
+  ],
+  "category": "strength",
+  "desc": "Standing with pads on your shoulders, you rise onto your toes and lower back down. Isolates the calves.",
+  "descAR": null,
+  "steps": [
+   "Adjust the machine to your height and stand with your feet shoulder-width apart.",
+   "Place your shoulders under the pads and hold onto the handles for stability.",
+   "Raise your heels as high as possible by extending your ankles.",
+   "Pause for a moment at the top, then slowly lower your heels back down to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اضبط الجهاز على طولك وقف مع مباعدة قدميك بعرض الكتفين.",
+   "ضع كتفيك تحت الوسادات وتمسك بالمقابض للثبات.",
+   "ارفع كعبيك إلى أعلى مستوى ممكن بمد كاحليك.",
+   "توقف لحظة في أعلى الحركة، ثم أنزل كعبيك ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0662",
+  "name": "push-up",
+  "nameAR": "ضغط",
+  "bodyPart": "chest",
+  "equipment": "body weight",
+  "target": "pectorals",
+  "secondary": [
+   "triceps",
+   "front delts",
+   "core"
+  ],
+  "category": "calisthenics",
+  "desc": "The classic push-up from a high plank. Works the chest, shoulders, triceps and core in one move.",
+  "descAR": null,
+  "steps": [
+   "Start in a high plank position with your hands slightly wider than shoulder-width apart and your feet together.",
+   "Engage your core and lower your body towards the ground by bending your elbows, keeping your body in a straight line.",
+   "Pause for a moment when your chest is just above the ground, then push yourself back up to the starting position by straightening your arms.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "ابدأ بوضعية البلانك العالي مع مباعدة يديك بمسافة أوسع قليلاً من عرض الكتفين وضم قدميك معاً.",
+   "شد عضلات جذعك وأنزل جسمك نحو الأرض عن طريق ثني مرفقيك مع إبقاء جسمك في خط مستقيم.",
+   "توقف لحظة عندما يصبح صدرك فوق الأرض مباشرة ثم ادفع بجسمك عائداً إلى وضع البداية عن طريق مد ذراعيك.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "1197",
+  "name": "squat",
+  "nameAR": "سكوات",
+  "bodyPart": "upper legs",
+  "equipment": "body weight",
+  "target": "quads",
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "core"
+  ],
+  "category": "calisthenics",
+  "desc": "The basic bodyweight squat. It trains the thighs and glutes and teaches solid lower body mechanics.",
+  "descAR": "سكوات بوزن الجسم، أساس تمارين الجزء السفلي، يقوّي الفخذين والأرداف ويعلّم الحركة الصحيحة.",
+  "steps": [
+   "Stand with your feet about shoulder width apart and toes slightly out.",
+   "Push your hips back and bend your knees to lower down.",
+   "Go as deep as you can while keeping your heels down and chest up.",
+   "Drive through your feet to stand back up.",
+   "Keep your knees tracking over your toes."
+  ],
+  "stepsAR": [
+   "قف وقدماك بعرض الكتفين تقريبًا، وأطراف أصابعك مائلة قليلًا إلى الخارج.",
+   "ادفع الوركين إلى الخلف واثنِ الركبتين للنزول.",
+   "انزل إلى أعمق ما تستطيع مع بقاء الكعبين على الأرض والصدر مرفوعًا.",
+   "ادفع بقدميك لتعود إلى الوقوف.",
+   "اجعل الركبتين في اتجاه أصابع القدمين طوال الحركة."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "3381",
+  "name": "inverted row under table",
+  "nameAR": "تجديف مقلوب تحت الطاولة",
+  "bodyPart": "back",
+  "equipment": "body weight",
+  "target": "upper back",
+  "secondary": [
+   "lats",
+   "biceps",
+   "rhomboids",
+   "rear delts",
+   "core"
+  ],
+  "category": "calisthenics",
+  "desc": "Pull your chest up to the underside of a sturdy table to train the back and arms using your own weight.",
+  "descAR": "اسحب صدرك نحو الحافة السفلية لطاولة متينة لتقوية الظهر والذراعين بوزن جسمك.",
+  "steps": [
+   "Lie under a sturdy table and grip the edge with both hands.",
+   "Extend your legs with heels on the floor and body in a straight line.",
+   "Pull your chest toward the table edge, squeezing your shoulder blades.",
+   "Lower with control until your arms are straight.",
+   "Keep your hips up the whole time."
+  ],
+  "stepsAR": [
+   "استلقِ تحت طاولة متينة وأمسك حافتها بيديك.",
+   "مدّ ساقيك والكعبان على الأرض، والجسم في خط مستقيم.",
+   "اسحب صدرك نحو حافة الطاولة مع ضم لوحي الكتف.",
+   "انزل بتحكم حتى تستقيم ذراعاك.",
+   "أبقِ الوركين مرفوعين طوال التمرين."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "2471",
+  "name": "glute bridge two legs on floor",
+  "nameAR": "جسر الأرداف بالساقين على الأرض",
+  "bodyPart": "upper legs",
+  "equipment": "body weight",
+  "target": "glutes",
+  "secondary": [
+   "hamstrings",
+   "core",
+   "lower back"
+  ],
+  "category": "calisthenics",
+  "desc": "A floor bridge with both feet down that strengthens the glutes and hamstrings.",
+  "descAR": "جسر أرضي والقدمان على الأرض، يقوّي الأرداف وأوتار الركبة.",
+  "steps": [
+   "Lie on your back with your knees bent and feet flat.",
+   "Place your arms by your sides.",
+   "Push through your heels to lift your hips.",
+   "Make a straight line from shoulders to knees.",
+   "Squeeze your glutes at the top.",
+   "Lower slowly and repeat."
+  ],
+  "stepsAR": [
+   "استلقِ على ظهرك مع ثني الركبتين والقدمان مسطحتان.",
+   "ضع ذراعيك بجانب جسمك.",
+   "ادفع بكعبيك لرفع الوركين.",
+   "اجعل جسمك خطًا مستقيمًا من الكتفين إلى الركبتين.",
+   "شدّ الأرداف في الأعلى.",
+   "انزل ببطء وكرّر."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "0463",
+  "name": "front plank",
+  "nameAR": "بلانك أمامي",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "abs",
+  "secondary": [
+   "core",
+   "front delts",
+   "glutes"
+  ],
+  "category": "isometric",
+  "desc": "The classic forearm plank. Holding a straight line from head to heels builds core endurance and stability.",
+  "descAR": "البلانك الأمامي على الساعدين. الثبات في خط مستقيم من الرأس إلى الكعبين يبني تحمّل الجذع وثباته.",
+  "steps": [
+   "Lie face down and prop yourself on your forearms, elbows under your shoulders.",
+   "Lift your hips and knees off the floor, resting on your toes.",
+   "Keep your body in a straight line from head to heels.",
+   "Squeeze your abs and glutes.",
+   "Hold for 20-60 seconds while breathing steadily.",
+   "Don't let your hips sag or pike up."
+  ],
+  "stepsAR": [
+   "استلقِ على بطنك وارتكز على ساعديك، والمرفقان تحت الكتفين.",
+   "ارفع الوركين والركبتين عن الأرض مرتكزًا على أصابع قدميك.",
+   "حافظ على جسمك في خط مستقيم من الرأس إلى الكعبين.",
+   "شدّ عضلات البطن والأرداف.",
+   "اثبت من 20 إلى 60 ثانية مع تنفس منتظم.",
+   "لا تدع الوركين يهبطان أو يرتفعان."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "2921",
+  "name": "pike push up",
+  "nameAR": "بايك بوش أب",
+  "bodyPart": "shoulders",
+  "equipment": "body weight",
+  "target": "front delts",
+  "secondary": [
+   "triceps",
+   "upper chest",
+   "core",
+   "side delts"
+  ],
+  "category": "calisthenics",
+  "desc": "A push-up with hips lifted high so you press more overhead. It builds shoulder strength using only your body weight.",
+  "descAR": "ضغط مع رفع الوركين عاليًا لتدفع أكثر فوق الرأس، يبني قوة الكتفين بوزن الجسم.",
+  "steps": [
+   "Start in a push-up position, then walk your feet in and lift your hips into an inverted V.",
+   "Keep your arms and back straight.",
+   "Bend your elbows and lower the top of your head toward the floor.",
+   "Press back up until your arms are straight.",
+   "Keep your core tight throughout."
+  ],
+  "stepsAR": [
+   "ابدأ من وضع الضغط، ثم قرّب قدميك وارفع الوركين على شكل حرف V مقلوب.",
+   "أبقِ الذراعين والظهر مستقيمين.",
+   "اثنِ المرفقين وأنزل أعلى رأسك نحو الأرض.",
+   "ادفع للأعلى حتى تستقيم ذراعاك.",
+   "أبقِ الجذع مشدودًا طوال الحركة."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "0781",
+  "name": "split squat",
+  "nameAR": "سكوات منفرج",
+  "bodyPart": "upper legs",
+  "equipment": "body weight",
+  "target": "quads",
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "calves"
+  ],
+  "category": "calisthenics",
+  "desc": "A staggered-stance squat where the back leg stays put. It works the quads and glutes one side at a time.",
+  "descAR": "سكوات بوقفة متباعدة تبقى فيها الساق الخلفية ثابتة، يعمل على الفخذ الأمامي والأرداف كل جهة على حدة.",
+  "steps": [
+   "Stand in a long stride with one foot forward and the other back.",
+   "Keep your torso upright and core tight.",
+   "Bend both knees and lower until the back knee hovers just above the floor.",
+   "Press through the front heel to stand back up.",
+   "Finish all reps, then switch legs."
+  ],
+  "stepsAR": [
+   "قف بخطوة طويلة، قدم للأمام وأخرى للخلف.",
+   "أبقِ جذعك مستقيمًا وبطنك مشدودًا.",
+   "اثنِ الركبتين وانزل حتى تقترب الركبة الخلفية من الأرض.",
+   "ادفع بكعب القدم الأمامية لتعود إلى الوقوف.",
+   "أكمل التكرارات ثم بدّل الساقين."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "0815",
+  "name": "triceps dips floor",
+  "nameAR": "غطس الترايسبس على الأرض",
+  "bodyPart": "upper arms",
+  "equipment": "body weight",
+  "target": "triceps",
+  "secondary": [
+   "chest",
+   "front delts"
+  ],
+  "category": "calisthenics",
+  "desc": "A triceps dip with the hands on a chair behind you and the body lowered toward the floor. It builds the triceps and shoulders.",
+  "descAR": null,
+  "steps": [
+   "Sit on the edge of a chair or bench with your hands next to your hips, fingers pointing forward.",
+   "Slide your butt off the front of the chair with your legs extended in front of you.",
+   "Straighten your arms, keeping a little bend in your elbows to keep tension on your triceps and off your elbow joints.",
+   "Slowly bend your elbows to lower your body toward the floor until your elbows are at about a 90-degree angle.",
+   "Once you reach the bottom of the movement, press down into the chair to straighten your elbows, returning to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اجلس على حافة كرسي أو مقعد مع وضع يديك بجانب وركيك وأصابعك متجهة إلى الأمام.",
+   "حرك مؤخرتك عن مقدمة الكرسي مع مد ساقيك أمامك.",
+   "افرد ذراعيك مع إبقاء ثني بسيط في مرفقيك للحفاظ على الشد على الترايسبس وتخفيف الضغط عن مفاصل مرفقيك.",
+   "اثنِ مرفقيك ببطء لإنزال جسمك نحو الأرض حتى تصبح مرفقاك بزاوية 90 درجة تقريباً.",
+   "بمجرد وصولك إلى أسفل الحركة، ادفع على الكرسي لفرد مرفقيك مع العودة إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0726",
+  "name": "single leg bridge",
+  "nameAR": "جسر بساق واحدة",
+  "bodyPart": "upper legs",
+  "equipment": "body weight",
+  "target": "glutes",
+  "secondary": [
+   "hamstrings",
+   "core"
+  ],
+  "category": "calisthenics",
+  "desc": "A glute bridge on one leg. It builds glute strength and hip stability.",
+  "descAR": "جسر الأرداف على ساق واحدة، يبني قوة الأرداف وثبات الورك.",
+  "steps": [
+   "Lie on your back with knees bent.",
+   "Extend one leg straight.",
+   "Drive through the planted heel and lift your hips.",
+   "Squeeze your glute at the top.",
+   "Lower with control.",
+   "Finish reps, then switch legs."
+  ],
+  "stepsAR": [
+   "استلقِ على ظهرك مع ثني الركبتين.",
+   "مدّ إحدى الساقين مستقيمة.",
+   "ادفع بكعب القدم الثابتة وارفع الوركين.",
+   "شدّ عضلة الأرداف في الأعلى.",
+   "انزل بتحكم.",
+   "أكمل التكرارات ثم بدّل الساقين."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "0715",
+  "name": "side plank",
+  "nameAR": "بلانك جانبي",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "obliques",
+  "secondary": [
+   "abdominals",
+   "glutes",
+   "front delts"
+  ],
+  "category": "isometric",
+  "desc": "A sideways plank balanced on one forearm. It builds strength in the obliques and the muscles that stabilise your trunk.",
+  "descAR": "بلانك جانبي على ساعد واحد، يقوّي العضلات المائلة والعضلات التي تثبّت الجذع.",
+  "steps": [
+   "Lie on your side with your elbow under your shoulder and legs stacked.",
+   "Lift your hips so your body forms a straight line from head to feet.",
+   "Keep your hips high and your neck neutral.",
+   "Hold for 20-45 seconds.",
+   "Lower with control and switch sides.",
+   "Don't let your hips drop or roll forward."
+  ],
+  "stepsAR": [
+   "استلقِ على جنبك والمرفق تحت الكتف والساقان فوق بعضهما.",
+   "ارفع الوركين ليصبح جسمك خطًا مستقيمًا من الرأس إلى القدمين.",
+   "أبقِ الوركين مرتفعين والرقبة محايدة.",
+   "اثبت من 20 إلى 45 ثانية.",
+   "انزل بتحكم ثم بدّل الجهة.",
+   "لا تدع الوركين يهبطان أو يميلان للأمام."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "1760",
+  "name": "dumbbell goblet squat",
+  "nameAR": "جوبلت سكوات بالدمبل",
+  "bodyPart": "upper legs",
+  "equipment": "dumbbell",
+  "target": "quads",
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "calves"
+  ],
+  "category": "strength",
+  "desc": "A squat holding one dumbbell at your chest. Trains the quads and glutes while keeping your torso upright.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart, holding a dumbbell vertically against your chest with both hands.",
+   "Keeping your chest up and core engaged, lower your body down into a squat position by pushing your hips back and bending your knees.",
+   "Continue lowering until your thighs are parallel to the ground, or as low as you can comfortably go.",
+   "Pause for a moment at the bottom, then push through your heels to return to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين مع إمساك دمبل عمودياً على صدرك بكلتا يديك.",
+   "مع إبقاء صدرك مرفوعاً وشد عضلات جذعك، أنزل جسمك إلى وضع السكوات عن طريق دفع وركيك إلى الخلف وثني ركبتيك.",
+   "استمر في النزول حتى يصبح فخذاك موازيين للأرض أو إلى أدنى مستوى مريح لك.",
+   "توقف لحظة في أسفل الحركة، ثم ادفع عبر كعبيك للعودة إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "2982",
+  "name": "dumbbell alternating floor press",
+  "nameAR": "ضغط على الأرض بالتناوب بالدمبل",
+  "bodyPart": "chest",
+  "equipment": "dumbbell",
+  "target": "pectorals",
+  "secondary": [
+   "triceps",
+   "front delts",
+   "upper chest",
+   "core"
+  ],
+  "category": "strength",
+  "desc": "A floor press where you press one dumbbell at a time. It trains the chest and triceps with a limited range for the shoulders.",
+  "descAR": "ضغط على الأرض بدمبل واحد في كل مرة، يدرّب الصدر والترايسبس بمدى أخف على الكتفين.",
+  "steps": [
+   "Lie on the floor with a dumbbell in each hand and knees bent.",
+   "Press both dumbbells up over your chest.",
+   "Lower one dumbbell until your upper arm touches the floor.",
+   "Press it back up and lower the other side.",
+   "Keep alternating."
+  ],
+  "stepsAR": [
+   "استلقِ على الأرض ودمبل في كل يد والركبتان مثنيتان.",
+   "ادفع الدمبلين فوق صدرك.",
+   "أنزل دمبلًا واحدًا حتى يلامس العضد الأرض.",
+   "ادفعه للأعلى ثم أنزل الجهة الأخرى.",
+   "استمر بالتناوب."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "0293",
+  "name": "dumbbell bent over row",
+  "nameAR": "تجديف منحني بالدمبل",
+  "bodyPart": "back",
+  "equipment": "dumbbell",
+  "target": "upper back",
+  "secondary": [
+   "biceps",
+   "forearms"
+  ],
+  "category": "strength",
+  "desc": "A two-arm dumbbell row done bent over. You pull the weights to the chest to build the upper back.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart, knees slightly bent, and hold a dumbbell in each hand with your palms facing your body.",
+   "Bend forward at the hips, keeping your back straight and your core engaged.",
+   "Let your arms hang straight down towards the floor, with your elbows slightly bent.",
+   "Pull the dumbbells up towards your chest, squeezing your shoulder blades together.",
+   "Pause for a moment at the top, then slowly lower the dumbbells back down to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين مع ثني ركبتيك قليلاً وأمسك دمبل في كل يد مع توجيه راحتي يديك نحو جسمك.",
+   "انحنِ إلى الأمام عند الوركين مع الحفاظ على استقامة ظهرك وشد عضلات جذعك.",
+   "اترك ذراعيك تتدليان نحو الأرض مع ثني مرفقيك قليلاً.",
+   "اسحب الدمبلين نحو صدرك مع سحب لوحي كتفيك للخلف وللداخل.",
+   "توقف لحظة في أعلى الحركة، ثم أنزل الدمبلين ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0294",
+  "name": "dumbbell biceps curl",
+  "nameAR": "بايسبس كيرل بالدمبل",
+  "bodyPart": "upper arms",
+  "equipment": "dumbbell",
+  "target": "biceps",
+  "secondary": [
+   "forearms"
+  ],
+  "category": "strength",
+  "desc": "The standard standing dumbbell biceps curl. You curl both weights up while keeping the upper arms still.",
+  "descAR": null,
+  "steps": [
+   "Stand up straight with a dumbbell in each hand, palms facing forward and arms fully extended.",
+   "Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
+   "Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level.",
+   "Hold the contracted position for a brief pause as you squeeze your biceps.",
+   "Inhale and slowly begin to lower the dumbbells back to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف باستقامة مع إمساك دمبل في كل يد مع توجيه راحتي يديك إلى الأمام ومد ذراعيك بالكامل.",
+   "حافظ على ثبات ذراعيك العلويين وأخرج الزفير أثناء ثني الوزنين مع انقباض البايسبس.",
+   "استمر في رفع الوزنين حتى ينقبض البايسبس بالكامل ويصل الدمبلان إلى مستوى الكتفين.",
+   "توقف لحظة في أعلى الحركة مع الضغط على البايسبس.",
+   "خذ شهيقاً وابدأ في إنزال الدمبلين ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "1459",
+  "name": "dumbbell romanian deadlift",
+  "nameAR": "ديدلفت روماني بالدمبل",
+  "bodyPart": "upper legs",
+  "equipment": "dumbbell",
+  "target": "hamstrings",
+  "secondary": [
+   "glutes",
+   "lower back"
+  ],
+  "category": "strength",
+  "desc": "A hip hinge with dumbbells that lowers them down the legs while your back stays flat. It trains the hamstrings and glutes.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
+   "Keeping your back straight and your core engaged, hinge at the hips and lower the dumbbells towards the ground, allowing your knees to bend slightly.",
+   "Lower the dumbbells until you feel a stretch in your hamstrings, then push through your heels and engage your glutes to return to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين مع إمساك دمبل في كل يد بقبضة علوية.",
+   "حافظ على استقامة ظهرك وشد عضلات جذعك وانحنِ عند الوركين وأنزل الدمبلين نحو الأرض مع ثني ركبتيك قليلاً.",
+   "أنزل الدمبلين حتى تشعر بتمدد في أوتار الركبة ثم ادفع عبر كعبيك وشد عضلات المؤخرة للعودة إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "2960",
+  "name": "dumbbell split squat",
+  "nameAR": "سبليت سكوات بالدمبل",
+  "bodyPart": "upper legs",
+  "equipment": "dumbbell",
+  "target": "quads",
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "adductors",
+   "core"
+  ],
+  "category": "strength",
+  "desc": "A stationary lunge with dumbbells at your sides. It strengthens one leg at a time, mainly the quads and glutes.",
+  "descAR": "طعنة ثابتة والدمبل بجانبيك، تقوّي كل ساق على حدة وخاصة الفخذ الأمامي والأرداف.",
+  "steps": [
+   "Hold a dumbbell in each hand and take a long stance, one foot forward.",
+   "Keep your torso upright.",
+   "Lower your back knee toward the floor.",
+   "Push through your front heel to stand.",
+   "Finish the reps, then switch legs."
+  ],
+  "stepsAR": [
+   "أمسك دمبلًا في كل يد وقف بخطوة طويلة، قدم للأمام.",
+   "أبقِ جذعك مستقيمًا.",
+   "أنزل الركبة الخلفية نحو الأرض.",
+   "ادفع بكعب القدم الأمامية لتقف.",
+   "أكمل التكرارات ثم بدّل الساقين."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "4742",
+  "name": "dumbbell hip thrust",
+  "nameAR": "هيب ثراست بالدمبل",
+  "bodyPart": "upper legs",
+  "equipment": "dumbbell",
+  "target": "glutes",
+  "secondary": [
+   "hamstrings",
+   "quadriceps",
+   "core"
+  ],
+  "category": "strength",
+  "desc": "A hip thrust with a dumbbell across your hips. It is a direct way to build the glutes.",
+  "descAR": "رفع الورك مع دمبل على الحوض، طريقة مباشرة لبناء الأرداف.",
+  "steps": [
+   "Sit on the floor with your upper back against a bench and a dumbbell across your hips.",
+   "Plant your feet hip-width apart, knees bent.",
+   "Drive through your heels and lift your hips until your torso is level.",
+   "Squeeze your glutes at the top with your chin tucked.",
+   "Lower your hips under control."
+  ],
+  "stepsAR": [
+   "اجلس على الأرض وأعلى ظهرك مستند إلى مقعد والدمبل على حوضك.",
+   "ثبّت قدميك بعرض الوركين والركبتان مثنيتان.",
+   "ادفع بكعبيك وارفع الوركين حتى يستوي جذعك.",
+   "شدّ الأرداف في الأعلى مع خفض الذقن.",
+   "أنزل الوركين بتحكم."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "1160",
+  "name": "burpee",
+  "nameAR": "بيربي",
+  "bodyPart": "full body",
+  "equipment": "body weight",
+  "target": "cardiovascular system",
+  "secondary": [
+   "quadriceps",
+   "hamstrings",
+   "calves",
+   "front delts",
+   "chest"
+  ],
+  "category": "cardio",
+  "desc": "A full-body move: squat, kick back to a plank, push-up, jump up. It builds endurance and strength.",
+  "descAR": null,
+  "steps": [
+   "Start in a standing position with your feet shoulder-width apart.",
+   "Lower your body into a squat position by bending your knees and placing your hands on the floor in front of you.",
+   "Kick your feet back into a push-up position.",
+   "Perform a push-up, keeping your body in a straight line.",
+   "Jump your feet back into the squat position.",
+   "Jump up explosively, reaching your arms overhead.",
+   "Land softly and immediately lower back into a squat position to begin the next repetition."
+  ],
+  "stepsAR": [
+   "ابدأ بوضعية الوقوف مع مباعدة قدميك بعرض الكتفين.",
+   "أنزل جسمك إلى وضعية السكوات عن طريق ثني ركبتيك ووضع يديك على الأرض أمامك.",
+   "ارمِ قدميك إلى الخلف إلى وضعية تمرين الضغط.",
+   "نفّذ تمرين ضغط مع الحفاظ على جسمك في خط مستقيم.",
+   "اقفز بقدميك عائدتين إلى وضعية السكوات.",
+   "اقفز بقوة إلى الأعلى مع مد ذراعيك فوق رأسك.",
+   "اهبط بنعومة وانزل فوراً إلى وضعية السكوات لبدء التكرار التالي."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0630",
+  "name": "mountain climber",
+  "nameAR": "متسلق الجبال",
+  "bodyPart": "cardio",
+  "equipment": "body weight",
+  "target": "cardiovascular system",
+  "secondary": [
+   "core",
+   "rear delts",
+   "triceps"
+  ],
+  "category": "calisthenics",
+  "desc": "From a high plank, you drive your knees toward your chest one after another. Works the core, shoulders and gets your heart rate up.",
+  "descAR": null,
+  "steps": [
+   "Start in a high plank position with your hands directly under your shoulders and your body in a straight line.",
+   "Engage your core and bring your right knee towards your chest, then quickly switch and bring your left knee towards your chest.",
+   "Continue alternating legs in a running motion, keeping your hips low and your core engaged.",
+   "Maintain a steady pace and breathe evenly throughout the exercise.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "ابدأ بوضعية البلانك العالي مع وضع يديك تحت كتفيك مباشرة وجسمك في خط مستقيم.",
+   "شد عضلات جذعك وقرّب ركبتك اليمنى نحو صدرك ثم بدّل بسرعة وقرّب ركبتك اليسرى نحو صدرك.",
+   "استمر في التبديل بين الساقين بحركة تشبه الجري مع إبقاء وركيك منخفضين وعضلات جذعك مشدودة.",
+   "حافظ على وتيرة ثابتة وتنفس منتظم طوال التمرين.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "3094",
+  "name": "jumping jack",
+  "nameAR": "جامبينج جاك",
+  "bodyPart": "full body",
+  "equipment": "body weight",
+  "target": "cardiovascular system",
+  "secondary": [
+   "calves",
+   "front delts",
+   "glutes",
+   "hip flexors"
+  ],
+  "category": "cardio",
+  "desc": "The classic jump where your arms and legs swing out and back. A simple full-body warm-up that raises your heart rate fast.",
+  "descAR": "القفز المعروف بفتح الذراعين والساقين وإغلاقهما، إحماء بسيط لكامل الجسم يرفع نبضك بسرعة.",
+  "steps": [
+   "Stand with your feet together and your arms at your sides.",
+   "Jump your feet apart as you swing your arms overhead.",
+   "Jump back to the start position.",
+   "Land softly on the balls of your feet.",
+   "Keep a steady rhythm.",
+   "Continue for 30-60 seconds."
+  ],
+  "stepsAR": [
+   "قف والقدمان متلاصقتان والذراعان بجانبك.",
+   "اقفز بفتح القدمين مع رفع الذراعين فوق رأسك.",
+   "اقفز عائدًا إلى وضع البداية.",
+   "اهبط بخفة على مقدمة القدمين.",
+   "حافظ على إيقاع ثابت.",
+   "استمر من 30 إلى 60 ثانية."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "3556",
+  "name": "high knee run",
+  "nameAR": "ركض بركبتين عاليتين",
+  "bodyPart": "cardio",
+  "equipment": "body weight",
+  "target": "cardiovascular system",
+  "secondary": [
+   "quadriceps",
+   "hip flexors",
+   "calves",
+   "core"
+  ],
+  "category": "cardio",
+  "desc": "A running-in-place move with high knees. It raises the heart rate.",
+  "descAR": "جري في المكان مع رفع الركبتين عاليًا، يرفع نبض القلب.",
+  "steps": [
+   "Stand tall with feet hip-width apart.",
+   "Run in place, driving your knees up toward waist height.",
+   "Pump your arms in rhythm.",
+   "Land softly on the balls of your feet.",
+   "Keep your chest tall.",
+   "Continue for 30-60 seconds."
+  ],
+  "stepsAR": [
+   "قف مستقيمًا والقدمان بعرض الوركين.",
+   "اجرِ في مكانك رافعًا ركبتيك نحو مستوى الخصر.",
+   "حرّك ذراعيك بالإيقاع نفسه.",
+   "اهبط بخفة على مقدمة القدمين.",
+   "أبقِ صدرك مرفوعًا.",
+   "استمر من 30 إلى 60 ثانية."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "0514",
+  "name": "jump squat",
+  "nameAR": "سكوات قفز",
+  "bodyPart": "upper legs",
+  "equipment": "body weight",
+  "target": "quads",
+  "secondary": [
+   "glutes",
+   "hamstrings",
+   "calves"
+  ],
+  "category": "plyometrics",
+  "desc": "A bodyweight squat finished with an explosive jump. It builds leg power and conditioning.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart.",
+   "Lower your body into a squat position by bending your knees and pushing your hips back.",
+   "Jump explosively off the ground, extending your hips, knees, and ankles.",
+   "While in mid-air, quickly bring your arms forward for balance.",
+   "Land softly on the balls of your feet and immediately go into the next repetition.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين.",
+   "أنزل جسمك إلى وضعية السكوات عن طريق ثني ركبتيك ودفع وركيك إلى الخلف.",
+   "اقفز بقوة عن الأرض مع مد وركيك وركبتيك وكاحليك.",
+   "أثناء وجودك في الهواء، قرّب ذراعيك بسرعة إلى الأمام للحفاظ على التوازن.",
+   "اهبط بنعومة على باطن قدميك وانتقل فوراً إلى التكرار التالي.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "6211",
+  "name": "bicycle crunch",
+  "nameAR": "كرنش الدراجة",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "abs",
+  "secondary": [
+   "obliques",
+   "hip flexors",
+   "core"
+  ],
+  "category": "calisthenics",
+  "desc": "A pedalling crunch where you bring each elbow toward the opposite knee. It works the abs and obliques.",
+  "descAR": "تمرين بطن بحركة الدراجة تقرّب فيه كل مرفق من الركبة المقابلة، يعمل على البطن والعضلات المائلة.",
+  "steps": [
+   "Lie on your back with your hands by your head.",
+   "Lift your shoulders and bring your knees up.",
+   "Twist to bring one elbow to the opposite knee.",
+   "Extend the other leg.",
+   "Switch sides in a pedalling motion.",
+   "Keep your lower back pressed down."
+  ],
+  "stepsAR": [
+   "استلقِ على ظهرك ويداك بجانب رأسك.",
+   "ارفع كتفيك وقرّب ركبتيك.",
+   "التفّ لتقرّب مرفقًا من الركبة المقابلة.",
+   "مدّ الساق الأخرى.",
+   "بدّل الجهتين بحركة الدراجة.",
+   "أبقِ أسفل ظهرك ملاصقًا للأرض."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ },
+ {
+  "id": "0274",
+  "name": "crunch floor",
+  "nameAR": "كرنش على الأرض",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "abs",
+  "secondary": [
+   "hip flexors"
+  ],
+  "category": "calisthenics",
+  "desc": "A basic floor crunch. You curl the shoulders off the ground to work the upper abs.",
+  "descAR": null,
+  "steps": [
+   "Lie flat on your back with your knees bent and feet flat on the ground.",
+   "Place your hands behind your head with your elbows pointing outwards.",
+   "Engage your abs and lift your shoulders off the ground, curling forward towards your knees.",
+   "Pause for a moment at the top, then slowly lower your shoulders back down to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "استلقِ على ظهرك مع ثني ركبتيك ووضع قدميك على الأرض.",
+   "ضع يديك خلف رأسك مع توجيه مرفقيك إلى الخارج.",
+   "شد عضلات بطنك وارفع كتفيك عن الأرض مع الانحناء إلى الأمام نحو ركبتيك.",
+   "توقف لحظة في أعلى الحركة، ثم أنزل كتفيك ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0276",
+  "name": "dead bug",
+  "nameAR": "الحشرة الميتة",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "abs",
+  "secondary": [
+   "hip flexors",
+   "lower back"
+  ],
+  "category": "calisthenics",
+  "desc": "A core drill where you extend opposite arm and leg while keeping the lower back pressed to the floor. It builds stability in the abs.",
+  "descAR": null,
+  "steps": [
+   "Lie flat on your back with your arms extended towards the ceiling.",
+   "Bend your knees and lift your legs off the ground, creating a 90-degree angle at your hips and knees.",
+   "Engage your core and lower back to press your lower back into the ground.",
+   "Slowly lower your right arm and left leg towards the ground, keeping them straight and hovering just above the floor.",
+   "Pause for a moment, then return to the starting position.",
+   "Repeat the movement with your left arm and right leg.",
+   "Continue alternating sides for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "استلقِ على ظهرك مع مد ذراعيك نحو السقف.",
+   "اثنِ ركبتيك وارفع ساقيك عن الأرض مع تشكيل زاوية 90 درجة عند الوركين والركبتين.",
+   "شد عضلات جذعك وأسفل ظهرك لضغط أسفل ظهرك على الأرض.",
+   "أنزل ذراعك اليمنى وساقك اليسرى ببطء نحو الأرض مع إبقائهما مستقيمتين ومحلقتين فوق الأرض مباشرة.",
+   "توقف لحظة، ثم عد إلى وضع البداية.",
+   "كرر الحركة مع ذراعك اليسرى وساقك اليمنى.",
+   "استمر في التبديل بين الجانبين للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0472",
+  "name": "hanging leg raise",
+  "nameAR": "رفع الساق من التعلق",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "abs",
+  "secondary": [
+   "hip flexors"
+  ],
+  "category": "calisthenics",
+  "desc": "Hanging from a bar, you raise your legs in front of you. It works the lower abs and hip flexors.",
+  "descAR": null,
+  "steps": [
+   "Hang from a pull-up bar with your arms fully extended and your palms facing away from you.",
+   "Engage your core and lift your legs up in front of you, keeping them straight.",
+   "Continue lifting until your legs are parallel to the ground or as high as you can comfortably go.",
+   "Pause for a moment at the top, then slowly lower your legs back down to the starting position.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "تعلق على بار العقلة مع فرد ذراعيك بالكامل وتوجيه راحتي يديك بعيداً عنك.",
+   "شد عضلات جذعك وارفع ساقيك أمامك مع إبقائهما مستقيمتين.",
+   "استمر في الرفع حتى تصبح ساقاك موازيتين للأرض أو إلى أعلى مستوى مريح لك.",
+   "توقف لحظة في أعلى الحركة، ثم أنزل ساقيك ببطء إلى وضع البداية.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0687",
+  "name": "russian twist",
+  "nameAR": "لف روسي",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "obliques",
+  "secondary": [
+   "abdominals"
+  ],
+  "category": "strength",
+  "desc": "Seated and leaning back, you rotate your torso from side to side. Works the obliques and abs.",
+  "descAR": null,
+  "steps": [
+   "Sit on the ground with your knees bent and feet flat on the floor.",
+   "Lean back slightly while keeping your back straight and your core engaged.",
+   "Hold your hands together in front of your chest or hold a weight if desired.",
+   "Lift your feet off the ground, balancing on your sit bones.",
+   "Twist your torso to the right, bringing your hands or weight towards the right side of your body.",
+   "Pause for a moment, then twist your torso to the left, bringing your hands or weight towards the left side of your body.",
+   "Continue alternating sides for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "اجلس على الأرض مع ثني ركبتيك ووضع قدميك على الأرض.",
+   "انحنِ إلى الخلف قليلاً مع الحفاظ على استقامة ظهرك وشد عضلات جذعك.",
+   "ضم يديك معاً أمام صدرك أو أمسك وزناً إذا رغبت.",
+   "ارفع قدميك عن الأرض مع التوازن على عظام الجلوس.",
+   "أدر جذعك إلى اليمين مع تقريب يديك أو الوزن نحو الجانب الأيمن من جسمك.",
+   "توقف لحظة ثم أدر جذعك إلى اليسار مع تقريب يديك أو الوزن نحو الجانب الأيسر من جسمك.",
+   "استمر في التبديل بين الجانبين للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0032",
+  "name": "barbell deadlift",
+  "nameAR": "ديدلفت بالبار",
+  "bodyPart": "upper legs",
+  "equipment": "barbell",
+  "target": "glutes",
+  "secondary": [
+   "hamstrings",
+   "lower back"
+  ],
+  "category": "strength",
+  "desc": "Lift the bar from the floor by driving the hips and legs until you stand tall. Trains the glutes, hamstrings and back.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart and the barbell on the ground in front of you.",
+   "Bend your knees and hinge at the hips to lower your torso and grip the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+   "Keep your back straight and chest lifted as you drive through your heels to lift the barbell off the ground, extending your hips and knees.",
+   "As you stand up straight, squeeze your glutes and keep your core engaged.",
+   "Lower the barbell back down to the ground by bending at the hips and knees, keeping your back straight.",
+   "Repeat for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين مع وضع البار على الأرض أمامك.",
+   "اثنِ ركبتيك وانحنِ عند الوركين لإنزال جذعك وأمسك البار بقبضة علوية مع مباعدة اليدين بمسافة أوسع قليلاً من عرض الكتفين.",
+   "حافظ على استقامة ظهرك ورفع صدرك أثناء الدفع عبر كعبيك لرفع البار عن الأرض مع مد وركيك وركبتيك.",
+   "أثناء وقوفك باستقامة، اضغط على عضلات المؤخرة وحافظ على شد عضلات جذعك.",
+   "أنزل البار عائداً إلى الأرض عن طريق الثني عند الوركين والركبتين مع الحفاظ على استقامة ظهرك.",
+   "كرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "0549",
+  "name": "kettlebell swing",
+  "nameAR": "أرجحة الكيتل بيل",
+  "bodyPart": "upper legs",
+  "equipment": "kettlebell",
+  "target": "glutes",
+  "secondary": [
+   "hamstrings",
+   "core"
+  ],
+  "category": "strength",
+  "desc": "A hip hinge move where you swing a kettlebell to chest height using your hips. Great for glutes, hamstrings and posterior chain power.",
+  "descAR": null,
+  "steps": [
+   "Stand with your feet shoulder-width apart, toes pointed slightly outward.",
+   "Hold the kettlebell with both hands in front of your body, arms extended.",
+   "Bend your knees slightly and hinge at the hips, pushing your butt back.",
+   "Swing the kettlebell back between your legs, keeping your arms straight and maintaining a flat back.",
+   "Drive your hips forward and swing the kettlebell up to shoulder height, using the momentum generated by your hips.",
+   "Allow the kettlebell to swing back down between your legs and repeat the movement for the desired number of repetitions."
+  ],
+  "stepsAR": [
+   "قف مع مباعدة قدميك بعرض الكتفين مع توجيه أصابع قدميك قليلاً إلى الخارج.",
+   "أمسك الكيتل بيل بكلتا يديك أمام جسمك مع مد ذراعيك.",
+   "اثنِ ركبتيك قليلاً وانحنِ عند الوركين مع دفع مؤخرتك إلى الخلف.",
+   "أرجح الكيتل بيل بين ساقيك مع إبقاء ذراعيك مستقيمتين والحفاظ على ظهر مستوٍ.",
+   "ادفع وركيك إلى الأمام وأرجح الكيتل بيل إلى مستوى الكتفين باستخدام الزخم الناتج عن وركيك.",
+   "اسمح للكيتل بيل بالتأرجح عائداً بين ساقيك وكرر الحركة للعدد المطلوب."
+  ],
+  "src": "exercisedb",
+  "arSource": "opengym"
+ },
+ {
+  "id": "1241",
+  "name": "bird dog",
+  "nameAR": "بيرد دوغ",
+  "bodyPart": "waist",
+  "equipment": "body weight",
+  "target": "spine",
+  "secondary": [
+   "glutes",
+   "core",
+   "front delts",
+   "hamstrings"
+  ],
+  "category": "calisthenics",
+  "desc": "From hands and knees, you extend opposite arm and leg. It builds core control and back stability.",
+  "descAR": "من وضع الركوع على اليدين والركبتين تمدّ ذراعًا وساقًا متقابلتين، يبني التحكم بالجذع وثبات الظهر.",
+  "steps": [
+   "Start on all fours with hands under your shoulders and knees under your hips.",
+   "Extend your right arm forward and left leg back.",
+   "Keep your hips level and your back flat.",
+   "Hold for a moment, then return.",
+   "Repeat on the other side and alternate."
+  ],
+  "stepsAR": [
+   "ابدأ على أربع، اليدان تحت الكتفين والركبتان تحت الوركين.",
+   "مدّ ذراعك اليمنى للأمام وساقك اليسرى للخلف.",
+   "أبقِ الوركين مستويين والظهر مسطحًا.",
+   "اثبت لحظة ثم عُد.",
+   "كرّر على الجهة الأخرى وبالتناوب."
+  ],
+  "src": "opengym",
+  "arSource": "azm"
+ }
+]
