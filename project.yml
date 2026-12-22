@@ -63,8 +63,8 @@ targets:
         CFBundleDisplayName: عزم
         CFBundleName: عزم
         LSHasLocalizedDisplayName: true
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "4"
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleVersion: "11"
         CFBundleDevelopmentRegion: ar
         CFBundleLocalizations: [ar, en]
         LSRequiresIPhoneOS: true
@@ -75,8 +75,8 @@ targets:
         # Backend/matches.sql) and its publishable key, which can only read that table.
         AzmSupabaseURL: "https://mlqxunabvbcywsyoeofr.supabase.co"
         AzmSupabaseKey: "sb_publishable_OPyUHrIpfLU2mUPiUfjAHg_1J9rGOI-"
-        NSHealthShareUsageDescription: يقرأ عزم خطواتك وسعراتك النشطة ووزنك من تطبيق صحتي ليعرضها في تقدّمك. لا تغادر بياناتك جهازك.
-        NSHealthUpdateUsageDescription: يحفظ عزم تمارينك ووزنك في تطبيق صحتي حين تطلب ذلك.
+        NSHealthShareUsageDescription: يقرأ عزم خطواتك وسعراتك النشطة ووزنك من تطبيق Apple Health ليعرضها في تقدّمك. لا تغادر بياناتك جهازك.
+        NSHealthUpdateUsageDescription: يحفظ عزم تمارينك ووزنك في تطبيق Apple Health حين تطلب ذلك.
         CFBundleURLTypes:
           - CFBundleURLName: com.turki.azm
             CFBundleURLSchemes: [azm]
@@ -131,8 +131,8 @@ targets:
       path: AzmWidgets/Info.plist
       properties:
         CFBundleDisplayName: عزم
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "4"
+        CFBundleShortVersionString: "1.1.0"
+        CFBundleVersion: "11"
         CFBundleDevelopmentRegion: ar
         UIAppFonts: [ReadexPro-Regular.ttf, ReadexPro-SemiBold.ttf, ElMessiri-Regular.ttf, ElMessiri-SemiBold.ttf, thmanyahserifdisplay-Bold.otf]
         NSExtension:
@@ -144,3 +144,35 @@ targets:
         GENERATE_INFOPLIST_FILE: "NO"
         SKIP_INSTALL: "YES"
         TARGETED_DEVICE_FAMILY: "1"
+
+  AzmTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests/Unit]
+    dependencies:
+      - target: Azm
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.turki.azm.tests
+
+  AzmUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests/UI]
+    dependencies:
+      - target: Azm
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.turki.azm.uitests
+
+schemes:
+  Azm:
+    build:
+      targets:
+        Azm: all
+    test:
+      targets:
+        - AzmTests
+        - AzmUITests

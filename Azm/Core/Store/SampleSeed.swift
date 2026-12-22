@@ -58,11 +58,14 @@ enum SampleSeed {
 
         // Body weight: eight weekly weigh-ins drifting down toward the goal.
         var kg = 81.4
-        store.bodyWeights = (0..<9).reversed().compactMap { w in
+        let samples: [BodyWeightEntry] = (0..<9).reversed().compactMap { w in
             guard let d = cal.date(byAdding: .day, value: -w * 7, to: today) else { return nil }
             defer { kg -= 0.25 + rng.unit() * 0.3 }
             return BodyWeightEntry(date: d.addingTimeInterval(7 * 3600), kg: (kg * 10).rounded() / 10, sample: true)
         }
+
+        let own = store.bodyWeights.filter { $0.sample != true }
+        store.bodyWeights = own.isEmpty ? samples : own
 
         // Today's meals: breakfast and lunch eaten, dinner and a snack planned.
         if store.todayMeals.isEmpty {

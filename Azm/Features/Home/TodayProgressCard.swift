@@ -18,38 +18,32 @@ struct TodayProgressCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text(T("تقدّم اليوم", "Today's progress"))
-                    .font(AzmFont.display(16, .bold)).foregroundStyle(UF.ink)
-                Spacer()
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 8) {
+                Text(T("نشاط اليوم", "Today’s activity"))
+                    .font(AzmFont.display(20, .bold)).foregroundStyle(UF.ink)
+                Spacer(minLength: 0)
                 if steps.isSample || steps.source == .unavailable {
                     Text(steps.isSample ? T("خطوات توضيحية", "Sample steps") : T("الخطوات بلا إذن", "Steps off"))
                         .font(AzmFont.body(11, .medium)).foregroundStyle(UF.muted)
-                        .padding(.horizontal, 8).padding(.vertical, 3)
-                        .background(Capsule().fill(AzmColor.track.opacity(0.6)))
                 }
             }
-            // Ring beside the four lines when they fit; on a narrow phone, ring above a 2×2 grid.
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 18) {
                     ring
-                    VStack(spacing: 10) {
-                        ForEach(stats, id: \.title) { line($0) }
-                    }
-                    .fixedSize(horizontal: true, vertical: false)
+                    metrics.fixedSize(horizontal: true, vertical: false)
                 }
-                VStack(spacing: 14) {
-                    ring
-                    Grid(horizontalSpacing: 16, verticalSpacing: 10) {
-                        GridRow { cell(stats[0]); cell(stats[1]) }
-                        GridRow { cell(stats[2]); cell(stats[3]) }
-                    }
-                }
-                .frame(maxWidth: .infinity)
-            }
+                VStack(spacing: 14) { ring; metrics }
+            }.frame(maxWidth: .infinity)
         }
-        .softCard(padding: 18, lifted: true)
+        .softCard(padding: 20)
+    }
+
+    private var metrics: some View {
+        Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 14) {
+            GridRow { cell(stats[0]); cell(stats[1]) }
+            GridRow { cell(stats[2]); cell(stats[3]) }
+        }
     }
 
     private struct Stat { let title: String; let value: String; let unit: String?; let tint: Color }
@@ -63,10 +57,10 @@ struct TodayProgressCard: View {
 
     private var ring: some View {
         ZStack {
-            ProgressRing(progress: progress, lineWidth: 11)
+            ProgressRing(progress: progress, lineWidth: 9)
             HStack(alignment: .firstTextBaseline, spacing: 1) {
                 Text(verbatim: "\(Int((progress * 100).rounded()))")
-                    .font(AzmFont.number(29, .bold))
+                    .font(AzmFont.number(26, .bold))
                     .foregroundStyle(UF.ink)
                     .monospacedDigit()
                     .lineLimit(1)
@@ -78,20 +72,10 @@ struct TodayProgressCard: View {
             .padding(.horizontal, 15)
             .environment(\.layoutDirection, .leftToRight)
         }
-        .frame(width: 100, height: 100)
+        .frame(width: 88, height: 88)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(T("إنجاز اليوم", "Today's completion"))
         .accessibilityValue(Text(verbatim: "\(Int((progress * 100).rounded()))%"))
-    }
-
-    private func line(_ s: Stat) -> some View {
-        HStack(spacing: 8) {
-            Circle().fill(s.tint).frame(width: 7, height: 7)
-            Text(s.title).font(AzmFont.body(12)).foregroundStyle(UF.muted).lineLimit(1)
-            Spacer(minLength: 10)
-            value(s)
-        }
-        .accessibilityElement(children: .combine)
     }
 
     private func cell(_ s: Stat) -> some View {
@@ -108,10 +92,10 @@ struct TodayProgressCard: View {
 
     private func value(_ s: Stat) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 3) {
-            Text(verbatim: s.value).font(AzmFont.number(13, .semibold)).foregroundStyle(UF.ink)
-            if let unit = s.unit { Text(unit).font(AzmFont.body(10)).foregroundStyle(UF.muted) }
+            Text(verbatim: s.value).font(AzmFont.number(17, .semibold)).foregroundStyle(UF.ink)
+            if let unit = s.unit { Text(unit).font(AzmFont.body(11)).foregroundStyle(UF.muted) }
         }
         .lineLimit(1)
-        .fixedSize()
+        .minimumScaleFactor(0.7)
     }
 }

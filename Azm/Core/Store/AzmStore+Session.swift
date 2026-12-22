@@ -39,6 +39,15 @@ extension AzmStore {
         Reminders.shared.askBeforeFirstRest()
     }
 
+    /// The next undone set as an object, or nil once every set is done.
+    var nextSetLoad: ToolLoad? {
+        for e in session?.entries ?? [] {
+            guard let set = e.sets.first(where: { !$0.done }), let ex = Catalogue.exercise(e.exerciseID) else { continue }
+            return ToolLoad(exercise: ex, set: set)
+        }
+        return nil
+    }
+
     /// What comes next, worded for the Live Activity and the rest notification.
     func nextSetText() -> (exercise: String, detail: String) {
         guard let w = session else { return ("", "") }
@@ -82,11 +91,11 @@ extension AzmStore {
                 recordPulse += 1
             }
             let isLastOfAll = w.entries.allSatisfy { $0.sets.allSatisfy(\.done) }
-            if !set.warmup, !isLastOfAll {
-                restUntil = .now.addingTimeInterval(TimeInterval(restTotal))
-            }
-        } else if exID == lastRecords.first?.exerciseID {
-            lastRecords = []
+            // Warm-ups rest too: a tick that starts no countdown reads as a broken timer.
+            restUntil = isLastOfAll ? nil : .now.addingTimeInterval(TimeInterval(restTotal))
+        } else {
+            restUntil = nil
+            if exID == lastRecords.first?.exerciseID { lastRecords = [] }
         }
         save()
         restDidChange()
@@ -114,14 +123,30 @@ extension AzmStore {
         return fresh
     }
 
-    func updateSet(entry e: Int, set s: Int, weight: Double? = nil, reps: Int? = nil) {
+    func updateSet(entry e: Int, set s: Int, weight: Double? = nil, reps: Int? = nil, seconds: Int? = nil) {
         guard var w = session, w.entries.indices.contains(e), w.entries[e].sets.indices.contains(s) else { return }
         if let weight { w.entries[e].sets[s].weight = max(0, weight) }
         if let reps { w.entries[e].sets[s].reps = max(0, reps) }
+        if let seconds, w.entries[e].sets[s].seconds != nil { w.entries[e].sets[s].seconds = max(1, seconds) }
         if w.entries[e].sets[s].done { rereadRecords(&w) }
         session = w
         save()
         LiveSession.shared.update(self)
+    }
+
+    /// A change of equipment should not require editing every remaining set by hand.
+    func copyToRemainingSets(entry index: Int, from setIndex: Int) {
+        guard var workout = session, var entry = workout.entries[safe: index],
+              let source = entry.sets[safe: setIndex], !source.warmup else { return }
+        for i in entry.sets.indices where i > setIndex && !entry.sets[i].done && !entry.sets[i].warmup {
+            entry.sets[i].weight = source.weight
+            entry.sets[i].reps = source.reps
+            entry.sets[i].seconds = source.seconds
+        }
+        workout.entries[index] = entry
+        session = workout
+        save()
+        restDidChange()
     }
 
     /// Adds a work set like the last one, or uses the exercise target if all work sets were removed.
@@ -141,6 +166,7 @@ extension AzmStore {
         workout.entries[e] = entry
         session = workout
         save()
+        restDidChange()
     }
 
     /// Removes the last unfinished work set.
@@ -160,19 +186,23 @@ extension AzmStore {
         }
         workout.entries[e] = entry
         if set.done { rereadRecords(&workout) }
+        if workout.entries.allSatisfy({ $0.sets.allSatisfy(\.done) }) { restUntil = nil }
         session = workout
         save()
+        restDidChange()
     }
 
     func adjustRest(by seconds: Int) {
         guard let until = restUntil else { return }
         let next = until.addingTimeInterval(TimeInterval(seconds))
         restUntil = next > .now ? next : nil
+        save()
         restDidChange()
     }
 
     func skipRest() {
         restUntil = nil
+        save()
         restDidChange()
     }
 

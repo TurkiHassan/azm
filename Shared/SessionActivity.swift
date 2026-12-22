@@ -12,6 +12,8 @@ struct SessionActivityAttributes: ActivityAttributes {
         var detail: String          // e.g. "70 kg × 8 · set 2 of 4"
         var done: Int
         var total: Int
+        /// The picture of the next set's load. Optional so an activity started by an earlier version still decodes.
+        var art: String? = nil
     }
 
     var routine: String

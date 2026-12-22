@@ -26,6 +26,10 @@ enum HapticSignature {
     case rubberBoundary
     /// Celebratory ascending chord of tactile taps (completions, milestones).
     case celebration
+    /// A plate sliding home on a bar: a thud that grows with its kilograms (Azm).
+    case plateLoad(kg: Double)
+    /// One notch of a turning load; `load` is 0 (empty bar) to 1 (very heavy) (Azm).
+    case loadDetent(load: Double)
 }
 
 final class KitHaptics {
@@ -171,6 +175,28 @@ final class KitHaptics {
                 )
             ]
 
+        case .plateLoad(let kg):
+            let w = Float(max(0, min(1, kg / 25)))
+            return [
+                CHHapticEvent(eventType: .hapticTransient, parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.5 + 0.5 * w),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.7 - 0.4 * w)
+                ], relativeTime: 0),
+                CHHapticEvent(eventType: .hapticContinuous, parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.18 + 0.27 * w),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.25)
+                ], relativeTime: 0.015, duration: 0.05 + 0.09 * Double(w))
+            ]
+
+        case .loadDetent(let load):
+            let l = Float(max(0, min(1, load)))
+            return [
+                CHHapticEvent(eventType: .hapticTransient, parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.28 + 0.62 * l),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.85 - 0.5 * l)
+                ], relativeTime: 0)
+            ]
+
         case .paperTear(let progress):
             let p = Float(max(0, min(1, progress)))
             return [
@@ -296,6 +322,10 @@ final class KitHaptics {
             notificationGen.notificationOccurred(.success)
         case .rubberBoundary:
             lightImpact.impactOccurred(intensity: 0.4)
+        case .plateLoad(let kg):
+            heavyImpact.impactOccurred(intensity: 0.5 + 0.5 * min(1, kg / 25))
+        case .loadDetent(let load):
+            rigidImpact.impactOccurred(intensity: 0.3 + 0.6 * max(0, min(1, load)))
         }
     }
 }

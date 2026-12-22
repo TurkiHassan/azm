@@ -25,12 +25,12 @@ struct AzmTabBar<Tab: Hashable>: View {
                 } label: {
                     VStack(spacing: 3) {
                         Image(systemName: on ? icon(tab) + ".fill" : icon(tab))
-                            .font(.system(size: 17, weight: on ? .semibold : .regular))
-                            .foregroundStyle(on ? AzmColor.tealDeep : UF.muted)
+                            .font(.system(size: 19, weight: on ? .semibold : .regular))
+                            .foregroundStyle(on ? UF.accent : UF.muted)
                             .symbolEffect(.bounce, value: on)
                             .frame(height: 22)
                         Text(title(tab))
-                            .font(AzmFont.body(10, on ? .bold : .medium))
+                            .font(AzmFont.body(11, on ? .bold : .medium))
                             .foregroundStyle(on ? UF.accent : UF.muted)
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
@@ -39,8 +39,8 @@ struct AzmTabBar<Tab: Hashable>: View {
                     .frame(height: AzmMetric.tabBarHeight)
                     .background {
                         if on {
-                            Capsule().fill(AzmColor.tealSoft.opacity(0.75))
-                                .padding(.horizontal, 6).padding(.vertical, 8)
+                            Capsule().fill(AzmColor.tealSoft.opacity(AzmTheme.isProStyle ? 0.9 : 0.75))
+                                .padding(.horizontal, 2).padding(.vertical, 5)
                                 .matchedGeometryEffect(id: "glow", in: glow)
                         }
                     }
@@ -54,7 +54,7 @@ struct AzmTabBar<Tab: Hashable>: View {
         .padding(.horizontal, 6)
         .background {
             Capsule(style: .continuous)
-                .fill(AzmColor.card.opacity(scheme == .dark ? 0.92 : 0.86))
+                .fill(AzmColor.tabBarFill.opacity(AzmTheme.isProStyle ? 0.94 : (scheme == .dark ? 0.92 : 0.86)))
                 .background(Capsule(style: .continuous).fill(.ultraThinMaterial))
                 .overlay(Capsule(style: .continuous).strokeBorder(Color.white.opacity(scheme == .dark ? 0.08 : 0.9), lineWidth: 0.75))
                 .shadow(color: AzmColor.shadow.opacity(scheme == .dark ? 0.5 : 0.14), radius: 20, y: 10)
@@ -62,18 +62,27 @@ struct AzmTabBar<Tab: Hashable>: View {
         .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.42, dampingFraction: 0.8), value: selection)
         .padding(.horizontal, 18)
         .padding(.bottom, 6)
+        .background { LinearGradient(colors: [.clear, UF.bg], startPoint: .top, endPoint: .bottom).ignoresSafeArea(edges: .bottom).allowsHitTesting(false) }
     }
 }
 
-/// Header greeting avatar: a photo in a soft ring with a teal status bead.
+/// Use the local profile, even before the user chooses a name.
 struct Avatar: View {
     var size: CGFloat = 44
+    @Environment(AzmStore.self) private var store
+
     var body: some View {
-        Picture(name: "avatar", fallback: AzmColor.tealSoft)
+        let initial = store.name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(1)
+        Circle().fill(AzmColor.tealSoft)
             .frame(width: size, height: size)
-            .clipShape(Circle())
-            .overlay(Circle().strokeBorder(Color.white, lineWidth: 2))
-            .shadow(color: AzmColor.shadow.opacity(0.12), radius: 6, y: 3)
+            .overlay {
+                if initial.isEmpty {
+                    Image(systemName: "person.fill").foregroundStyle(UF.accent)
+                } else {
+                    Text(String(initial)).font(AzmFont.display(25, .bold)).foregroundStyle(UF.accent)
+                }
+            }
+            .overlay(Circle().strokeBorder(UF.accent.opacity(0.3), lineWidth: 1))
             .accessibilityHidden(true)
     }
 }
@@ -84,6 +93,8 @@ struct FilterChip: View {
     var on: Bool
     var action: () -> Void
 
+    @Environment(\.colorScheme) private var scheme
+
     var body: some View {
         Button {
             Feedback.play(.select)
@@ -91,15 +102,15 @@ struct FilterChip: View {
         } label: {
             Text(title)
                 .font(AzmFont.body(13, on ? .semibold : .medium))
-                .foregroundStyle(on ? .white : UF.ink.opacity(0.75))
+                .foregroundStyle(on ? AzmColor.onAccent : UF.ink.opacity(0.75))
                 .padding(.horizontal, 16)
                 .frame(height: 38)
                 .background {
-                    Capsule().fill(on ? AnyShapeStyle(LinearGradient(colors: [Color(hex: 0x25A385), Color(hex: 0x117A62)], startPoint: .top, endPoint: .bottom))
-                                      : AnyShapeStyle(AzmColor.card.opacity(0.7)))
+                    Capsule().fill(on ? AnyShapeStyle(LinearGradient(colors: AzmColor.accentGradientColors, startPoint: .top, endPoint: .bottom))
+                                      : AnyShapeStyle(AzmColor.card.opacity(AzmTheme.isProStyle ? 0.92 : 0.7)))
                         .shadow(color: on ? AzmColor.tealDeep.opacity(0.3) : .clear, radius: 8, y: 4)
                 }
-                .overlay(Capsule().strokeBorder(Color.white.opacity(on ? 0 : 0.8), lineWidth: 0.75))
+                .overlay(Capsule().strokeBorder(on ? .clear : (scheme == .dark ? UF.line : Color.white.opacity(0.8)), lineWidth: 0.75))
                 .frame(minHeight: 44)
                 .contentShape(Capsule())
         }

@@ -5,6 +5,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AzmStore.self) private var store
     @Environment(Router.self) private var router
+    @ObservedObject private var locale = Locale_.shared
     @State private var confirmErase = false
     @State private var confirmSample = false
     @State private var remindersDenied = false
@@ -40,14 +41,14 @@ struct SettingsView: View {
             let ok = await HealthService.shared.requestAccess()
             store.healthOn = ok
             store.save()
-            if ok { UFToastCenter.shared.show(T("رُبط عزم بتطبيق صحتي", "Connected to Apple Health"), symbol: "heart.fill") }
+            if ok { UFToastCenter.shared.show(T("رُبط عزم بتطبيق Apple Health", "Connected to Apple Health"), symbol: "heart.fill") }
         }
     }
 
     private func importWeight() {
         Task {
             guard let latest = await HealthService.shared.latestBodyMass() else {
-                UFToastCenter.shared.show(T("لا يوجد وزن في صحتي", "No weight in Apple Health"), symbol: "scalemass", tone: .neutral)
+                UFToastCenter.shared.show(T("لا يوجد وزن في Apple Health", "No weight in Apple Health"), symbol: "scalemass", tone: .neutral)
                 return
             }
             store.bodyWeights.append(BodyWeightEntry(date: latest.date, kg: (latest.kg * 10).rounded() / 10, fromHealth: true))
@@ -60,7 +61,8 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var store = store
         UFSettingsView(title: T("الإعدادات", "Settings"),
-                       note: T("سجلّ تمارينك وأكلك ووزنك يبقى على جهازك: لا حساب ولا خادم. البودكاست ونتائج المباريات وحدها تُجلب من الإنترنت، ولا يُرسل معها شيء من سجلّك.", "Your training, food and weight log stays on your device: no account, no server. Only podcasts and match scores come from the internet, and nothing from your log goes with them.")) {
+                       note: T("سجلّ تمارينك وأكلك ووزنك يبقى على جهازك: لا حساب ولا خادم. البودكاست ونتائج المباريات وحدها تُجلب من الإنترنت، ولا يُرسل معها شيء من سجلّك.", "Your training, food and weight log stays on your device: no account, no server. Only podcasts and match scores come from the internet, and nothing from your log goes with them."),
+                       extraAppearances: [("proStyle", "ProStyle")]) {
             section(T("الملف", "PROFILE")) {
                 HStack(spacing: 12) {
                     Avatar(size: 44)
@@ -68,7 +70,7 @@ struct SettingsView: View {
                         .font(AzmFont.body(16, .medium))
                         .foregroundStyle(UF.ink)
                         .submitLabel(.done)
-                        .onSubmit { store.save() }
+                        .onChange(of: store.name) { _, _ in store.save() }
                 }
                 .frame(minHeight: 48)
             }
@@ -127,22 +129,22 @@ struct SettingsView: View {
                 }
             }
             if HealthService.shared.isAvailable {
-                section(T("صحتي", "APPLE HEALTH")) {
+                section(T("Apple Health", "APPLE HEALTH")) {
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(T("الربط مع تطبيق صحتي", "Connect Apple Health")).font(AzmFont.body(15, .medium)).foregroundStyle(UF.ink)
-                            Text(T("يحفظ تمارينك ووزنك في صحتي، ويقرأ منها الخطوات والسعرات النشطة والوزن.",
+                            Text(T("الربط مع Apple Health", "Connect Apple Health")).font(AzmFont.body(15, .medium)).foregroundStyle(UF.ink)
+                            Text(T("يحفظ تمارينك ووزنك في تطبيق Apple Health الرسمي، ويقرأ منه الخطوات والسعرات النشطة والوزن.",
                                    "Saves your workouts and weight to Health, and reads steps, active energy and weight from it."))
                                 .font(AzmFont.body(12)).foregroundStyle(UF.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: 8)
                         UFSwitch(isOn: Binding(get: { store.healthOn }, set: { on in setHealth(on) }),
-                                 label: T("الربط مع تطبيق صحتي", "Connect Apple Health"))
+                                 label: T("الربط مع Apple Health", "Connect Apple Health"))
                     }
                     if store.healthOn {
                         Button { importWeight() } label: {
-                            row(T("استورد آخر وزن من صحتي", "Import latest weight from Health"), "arrow.down.heart", UF.accent)
+                            row(T("استورد آخر وزن من Apple Health", "Import latest weight from Health"), "arrow.down.heart", UF.accent)
                         }
                     }
                 }
@@ -180,9 +182,10 @@ struct SettingsView: View {
                        "Azm itself is open source under AGPL-3.0, and its complete source is available to everyone who uses it."))
                     .font(AzmFont.body(12)).foregroundStyle(UF.muted)
                     .fixedSize(horizontal: false, vertical: true)
-                if let url = URL(string: "https://github.com/TurkiHassan/azm") {
-                    Link(destination: url) { row(T("شيفرة عزم على GitHub", "Azm source code on GitHub"), "chevron.left.forwardslash.chevron.right", UF.accent) }
-                }
+                Text(T("أفلام التمارين من إنتاج عزم، ومعدّاتها من مكتبة gym3d (رخصة MIT، حقوق devteamdrew 2026)، والجسم من MakeHuman (CC0).",
+                       "The exercise films are Azm's own. Their equipment is from gym3d (MIT, © 2026 devteamdrew) and the body from MakeHuman (CC0)."))
+                    .font(AzmFont.body(12)).foregroundStyle(UF.muted)
+                    .fixedSize(horizontal: false, vertical: true)
                 if let url = URL(string: "https://github.com/DuarteSantos8/openGym") {
                     Link(destination: url) { row(T("openGym على GitHub", "openGym on GitHub"), "arrow.up.right.square", UF.accent) }
                 }
@@ -208,10 +211,11 @@ struct SettingsView: View {
 
     private func section<C: View>(_ label: String, @ViewBuilder _ c: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            UFLabel(text: label, size: 10)
+            UFLabel(text: label, size: 13)
             c()
         }
-        .padding(.vertical, 12)
+        .softCard(padding: 18, radius: 20)
+        .padding(.vertical, 6)
     }
 
     private func row(_ title: String, _ symbol: String, _ tint: Color) -> some View {

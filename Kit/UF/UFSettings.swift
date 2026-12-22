@@ -6,6 +6,7 @@ import SwiftUI
 struct UFSettingsView<Extra: View>: View {
     var title: String
     var note: String
+    var extraAppearances: [(String, String)] = []
     @ViewBuilder var extra: () -> Extra
 
     @ObservedObject private var locale = Locale_.shared
@@ -23,15 +24,17 @@ struct UFSettingsView<Extra: View>: View {
                     Text(title).font(UFFont.display(30)).foregroundStyle(UF.ink)
                     Spacer()
                     UFCloseButton { dismiss() }
+                        .id(locale.effectiveAppearance)
                 }
                 .ufRise(shown)
                 .padding(.bottom, 18)
 
                 section(T("المظهر", "APPEARANCE"), 0) {
-                    UFSegmented(options: [("app", T("تلقائي", "Auto")), ("dark", T("داكن", "Dark")), ("light", T("فاتح", "Light"))],
-                                selection: Binding(get: { locale.appearance }, set: { v in
+                    UFSegmented(options: [("app", T("تلقائي", "Auto")), ("dark", T("داكن", "Dark")), ("light", T("فاتح", "Light"))] + extraAppearances,
+                                selection: Binding(get: { locale.effectiveAppearance }, set: { v in
                                     UFThemeReveal.perform(from: appearanceCenter) { locale.appearance = v }
                                 }))
+                    .id(locale.effectiveAppearance)
                     .ufGlobalCenter($appearanceCenter)
                 }
                 section(T("اللغة", "LANGUAGE"), 1) {
@@ -39,14 +42,17 @@ struct UFSettingsView<Extra: View>: View {
                                 selection: Binding(get: { locale.lang }, set: { v in
                                     UFThemeReveal.perform(from: languageCenter) { locale.lang = v }
                                 }))
+                    .id(locale.effectiveAppearance)
                     .ufGlobalCenter($languageCenter)
                 }
                 extra()
+                    .id(locale.effectiveAppearance)
                 section(T("الصوت واللمس", "SOUND & TOUCH"), 3) {
                     row(T("أصوات الواجهة", "Interface sounds"), $sound)
                     Rectangle().fill(UF.line).frame(height: 0.75)
                     row(T("الاهتزاز", "Haptics"), $haptics)
                 }
+                .id(locale.effectiveAppearance)
                 Text(note)
                     .font(UFFont.body(12)).foregroundStyle(UF.muted)
                     .padding(.top, 22)
@@ -55,6 +61,7 @@ struct UFSettingsView<Extra: View>: View {
             .padding(UF.gutter)
         }
         .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
         .background(UF.bg.ignoresSafeArea())
         .onFirstAppear { shown = true }
     }
@@ -70,7 +77,7 @@ struct UFSettingsView<Extra: View>: View {
 
     private func section<C: View>(_ label: String, _ i: Int, @ViewBuilder _ c: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            UFLabel(text: label, size: 10)
+            UFLabel(text: label, size: 13)
             c()
         }
         .padding(.vertical, 12)

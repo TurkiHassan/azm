@@ -18,6 +18,9 @@ enum WS {
             : LinearGradient(colors: [Color(hex: 0xD2EDE3), Color(hex: 0xF6F0E7), Color(hex: 0xF8D9C4)], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
+    /// Small accent text: deep teal on the light wash, the lighter teal on the dark one.
+    static func accent(_ scheme: ColorScheme) -> Color { scheme == .dark ? teal : tealDeep }
+
     static func display(_ size: CGFloat, ar: Bool) -> Font {
         .custom(ar ? "thmanyahserifdisplay-Bold" : "ReadexPro-SemiBold", size: size)
     }

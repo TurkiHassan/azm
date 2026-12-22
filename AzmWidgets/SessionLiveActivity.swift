@@ -10,6 +10,7 @@ struct SessionLiveActivity: Widget {
         ActivityConfiguration(for: SessionActivityAttributes.self) { context in
             LockScreenView(a: context.attributes, s: context.state, stale: context.isStale)
                 .environment(\.layoutDirection, context.attributes.arabic ? .rightToLeft : .leftToRight)
+                .environment(\.locale, digits(context.attributes))
                 .activityBackgroundTint(Color(hex: 0x16302A))
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
@@ -17,14 +18,14 @@ struct SessionLiveActivity: Widget {
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     Label { Text(a.routine).font(WS.body(13, ar: a.arabic, bold: true)).lineLimit(1) }
-                        icon: { Image(systemName: "dumbbell.fill").foregroundStyle(WS.teal) }
+                        icon: { AzmMark(size: 18).foregroundStyle(.white) }
                         .padding(.leading, 4)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Text(verbatim: "\(s.done)/\(s.total)").font(WS.number(14)).foregroundStyle(.white).padding(.trailing, 4)
                 }
                 DynamicIslandExpandedRegion(.center) {
-                    clock(a, s, stale: stale, size: 34)
+                    clock(a, s, stale: stale, size: 34).environment(\.locale, digits(a))
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(spacing: 8) {
@@ -35,11 +36,11 @@ struct SessionLiveActivity: Widget {
                     .environment(\.layoutDirection, a.arabic ? .rightToLeft : .leftToRight)
                 }
             } compactLeading: {
-                Image(systemName: resting(s, stale) ? "timer" : "dumbbell.fill").foregroundStyle(WS.teal)
+                AzmMark(size: 20).foregroundStyle(.white).padding(.leading, 3)
             } compactTrailing: {
-                clock(a, s, stale: stale, size: 14).frame(maxWidth: 52)
+                clock(a, s, stale: stale, size: 14).frame(maxWidth: 52).environment(\.locale, digits(a))
             } minimal: {
-                Image(systemName: resting(s, stale) ? "timer" : "dumbbell.fill").foregroundStyle(WS.teal)
+                AzmMark(size: 20).foregroundStyle(.white)
             }
             .widgetURL(URL(string: "azm://session"))
             .keylineTint(WS.teal)
@@ -58,6 +59,9 @@ struct SessionLiveActivity: Widget {
     }
 }
 
+/// Clocks count in Western digits in both languages, like the rest of the app.
+private func digits(_ a: SessionActivityAttributes) -> Locale { Locale(identifier: a.arabic ? "ar_SA@numbers=latn" : "en_US") }
+
 /// Resting means a rest end in the future on a fresh activity. The activity goes stale at the
 /// rest's end (see LiveSession), so a rest that ran out while the app slept reads as over.
 private func resting(_ s: SessionActivityAttributes.ContentState, _ stale: Bool) -> Bool {
@@ -73,7 +77,7 @@ private struct LockScreenView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Label { Text(a.routine).font(WS.display(16, ar: a.arabic)) } icon: { Image(systemName: "dumbbell.fill").foregroundStyle(WS.teal) }
+                Label { Text(a.routine).font(WS.display(16, ar: a.arabic)) } icon: { AzmMark(size: 20) }
                     .foregroundStyle(.white)
                 Spacer()
                 Text(verbatim: "\(s.done)/\(s.total)").font(WS.number(13)).foregroundStyle(.white.opacity(0.8))
@@ -99,6 +103,14 @@ private struct LockScreenView: View {
                         Text(a.started, style: .timer).font(WS.number(30)).foregroundStyle(.white).monospacedDigit()
                     }
                     Spacer()
+                    if let art = ToolArt.image(s.art, dark: true) {
+                        // The next set's bar, fading out where the picture ends.
+                        Image(uiImage: art).resizable().scaledToFit().frame(height: 72)
+                            .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.2)],
+                                                 startPoint: .leading, endPoint: .trailing))
+                            .environment(\.layoutDirection, .leftToRight)
+                            .accessibilityHidden(true)
+                    }
                 }
                 ProgressView(value: Double(s.done), total: Double(max(1, s.total))).tint(WS.teal)
             }

@@ -84,46 +84,95 @@ private struct WeightChart: View {
     }
 }
 
-/// Log today's weight with a large stepper in 0.1 kg.
+/// Log today's weight by typing it or adjusting it in 0.1 kg steps.
 struct WeighSheet: View {
     @Environment(AzmStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @State private var kg = 78.0
+    @State private var weightText = ""
+    @State private var selection: TextSelection?
+    @FocusState private var editing: Bool
+
+    private static let minimumWeight = 30.0
+
+    private var weight: Double? {
+        let normalized = weightText.trimmingCharacters(in: .whitespacesAndNewlines).map { character -> String in
+            if character == "," || character == "٫" { return "." }
+            if let digit = character.wholeNumberValue, (0...9).contains(digit) { return String(digit) }
+            return String(character)
+        }.joined()
+        guard normalized.allSatisfy({ "0123456789.".contains($0) }),
+              let kg = Double(normalized), (kg * 10).isFinite else { return nil }
+        return (kg * 10).rounded() / 10
+    }
+
+    private var canSave: Bool { (weight ?? 0) >= Self.minimumWeight }
 
     var body: some View {
-        VStack(spacing: 22) {
-            Text(T("وزن اليوم", "Today's weight")).font(AzmFont.display(20, .bold)).foregroundStyle(UF.ink)
-                .padding(.top, 18)
-            HStack(spacing: 18) {
-                step("minus", -0.1)
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(verbatim: num(kg, 1)).font(AzmFont.number(52, .semibold)).foregroundStyle(UF.ink)
-                        .contentTransition(.numericText(value: kg)).monospacedDigit()
-                    Text(T("كجم", "kg")).font(AzmFont.body(15)).foregroundStyle(UF.muted)
+        ScrollView {
+            VStack(spacing: 18) {
+                Text(T("وزن اليوم", "Today's weight")).font(AzmFont.display(20, .bold)).foregroundStyle(UF.ink)
+                    .padding(.top, 18)
+                HStack(spacing: 12) {
+                    step("minus", -0.1)
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        TextField(T("الوزن", "Weight"), text: $weightText, selection: $selection)
+                            .font(AzmFont.number(42, .semibold)).foregroundStyle(UF.ink)
+                            .monospacedDigit()
+                            .multilineTextAlignment(.center)
+                            .keyboardType(.decimalPad)
+                            .focused($editing)
+                            .onChange(of: editing) { _, focused in
+                                if focused {
+                                    selection = TextSelection(range: weightText.startIndex..<weightText.endIndex)
+                                }
+                            }
+                            .padding(.vertical, 6)
+                            .background {
+                                RoundedRectangle(cornerRadius: 14).fill(AzmColor.card)
+                            }
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 14)
+                                    .strokeBorder(editing ? UF.accent : UF.line, lineWidth: 1)
+                            }
+                            .accessibilityLabel(T("الوزن بالكيلوغرام", "Weight in kilograms"))
+                        Text(T("كجم", "kg")).font(AzmFont.body(15)).foregroundStyle(UF.muted)
+                    }
+                    step("plus", 0.1)
                 }
-                .frame(minWidth: 150)
-                step("plus", 0.1)
+                .environment(\.layoutDirection, .leftToRight)
+                Text(canSave || weightText.isEmpty
+                     ? T("يُحفظ في سجلك على هذا الجهاز فقط.", "Kept in your log on this device only.")
+                     : T("أدخل وزنًا صالحًا لا يقل عن 30 كجم.", "Enter a valid weight of at least 30 kg."))
+                    .font(AzmFont.body(12)).foregroundStyle(UF.muted)
             }
-            .environment(\.layoutDirection, .leftToRight)
-            Text(T("يُحفظ في سجلك على هذا الجهاز فقط.", "Kept in your log on this device only."))
-                .font(AzmFont.body(12)).foregroundStyle(UF.muted)
-            Spacer(minLength: 0)
+            .padding(AzmMetric.gutter)
+        }
+        .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             Button {
-                store.logWeight((kg * 10).rounded() / 10)
+                guard let weight, canSave else { return }
+                store.logWeight(weight)
                 UFToastCenter.shared.show(T("سُجّل وزنك", "Weight logged"), symbol: "scalemass.fill")
                 dismiss()
             } label: { Text(T("سجّل الوزن", "Log weight")) }
             .buttonStyle(AzmButtonStyle(tone: .teal))
+            .disabled(!canSave)
+            .opacity(canSave ? 1 : 0.5)
+            .padding(AzmMetric.gutter)
         }
-        .padding(AzmMetric.gutter)
         .background(AzmBackground(tone: .cool))
-        .onAppear { kg = store.bodyWeight }
+        .onAppear { weightText = weightString(store.bodyWeight) }
+    }
+
+    private func weightString(_ kg: Double) -> String {
+        kg.formatted(.number.locale(Locale(identifier: "en_US")).grouping(.never).precision(.fractionLength(1)))
     }
 
     private func step(_ symbol: String, _ delta: Double) -> some View {
         Button {
             Feedback.play(.tick)
-            withAnimation(.snappy) { kg = max(30, ((kg + delta) * 10).rounded() / 10) }
+            let updated = max(Self.minimumWeight, (weight ?? store.bodyWeight) + delta)
+            weightText = weightString(updated)
         } label: {
             Image(systemName: symbol).font(.system(size: 18, weight: .bold)).foregroundStyle(UF.ink)
                 .frame(width: 56, height: 56)

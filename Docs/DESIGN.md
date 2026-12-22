@@ -21,12 +21,18 @@ amber to warm-ups and records.
 - The Kit copy's `UFFont` reads these faces from `UF.world.fonts` (`Kit/README.md`). Widgets use the same faces.
 
 ## Signature moments
-1. **Home ring**: A scalable Readex Pro percentage sits inside the day's ring, which sweeps in with a
-   bright bead at its head.
-2. **Card → workout**: the iOS 18 zoom transition from the card into the detail.
-3. **Tick a set**: the check fills teal with a bounce and pluck; the rest dock grows from the bottom with a
-   draining ring; a set that beats history gets a gold trophy, an island toast and an emerald burst.
-4. **Finish**: confetti only when records were broken.
+1. **The bar** (`Azm/DesignSystem/Stage`): Home is one object, one number and one button. The object is the day's
+   lift in steel: a bar with the real plates per side, or a dumbbell, kettlebell or weight stack; bodyweight days
+   show a counter. A finger turns it, and a heavier load is slower to start, coasts longer and taps harder.
+   Plates are lettered AZM and use competition colours. A rest day is an empty bar.
+2. **Loading**: every weight change slides plates on or off, with a steel knock.
+3. **Rest**: the view swings to face the plate, which turns, slows with the time left and stops upright at zero.
+4. **Record**: a gold plate lands on the end of the bar, in the session and on the finish screen. Confetti only
+   when records were broken.
+5. **Card → workout**: the iOS 18 zoom transition from the routine into the detail.
+
+With Reduce Motion the object is still and plates change in place. VoiceOver reads the load ("60 kilograms, each
+side: 20"). The object is physical, so it is never mirrored in Arabic. `-page stage` shows every object.
 
 ## Rules kept
 - Charts and timelines run left to right in both languages; everything else mirrors.
@@ -40,9 +46,14 @@ amber to warm-ups and records.
 27 images generated with Codex (`Design/art-prompts.tsv`, `Design/gen-art.sh`), men only, one model
 look (Middle Eastern, short beard, teal kit) for continuity. `Design/process-art.py` sizes them.
 
+## Exercise films
+
+Every exercise is shown by a film, not a photo: one grey, faceless athlete, working muscles in red, on paper.
+The red deepens as the effort peaks. Nothing else in the frame has a colour. Reduce Motion shows the poster only.
+How they are made: `Design/exercise-films/README.md`.
+
 ## App icon
 
-The progress ring from the app, as an object: a thick glossy ring in a deep green gradient (#0F6B52 → #06372B),
-three-quarters closed with a glowing bead at its tip, around a black-and-chrome weight plate, on a white-to-light-grey
-ground. Generated with Codex (`Design/icon/ring-b.png`), with its dark-mode render made from the same image
-(`ring-dark.png`) and a grayscale tinted variant (`AppIcon-ring-*.png`). Prompts: `Design/icon/prompts.tsv`.
+The owner's mark: `Design/icon/azm-mark-source.png`, traced to `azm-mark.svg`. `Design/icon/make-icon.py` writes the
+app icon (light, dark, tinted) and the template image the widgets, Live Activity and notifications use
+(`Shared/Mark.xcassets`), so there is one mark everywhere. The earlier ring icon stays in `Design/icon` as history.

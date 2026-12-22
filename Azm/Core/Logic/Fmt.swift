@@ -9,6 +9,10 @@ enum Fmt {
         return num(v, 2)
     }
 
+    /// The Arabic noun after a number: 3 to 10 take the plural, everything else the singular form.
+    static func noun(_ n: Int, few: String, many: String) -> String { (3...10).contains(n) ? few : many }
+    static func counted(_ n: Int, few: String, many: String) -> String { "\(n) \(noun(n, few: few, many: many))" }
+
     static func clock(_ seconds: Int) -> String { String(format: "%d:%02d", seconds / 60, seconds % 60) }
 
     /// "1h 15m" / "1 س 15 د".

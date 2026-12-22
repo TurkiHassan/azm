@@ -39,7 +39,9 @@ final class AzmStore {
     var lastRecords: [RecordMark] = []
     var recordPulse = 0
 
-    var hasSample: Bool { workouts.contains { $0.sample } }
+    var hasSample: Bool {
+        workouts.contains { $0.sample } || meals.contains { $0.sample == true } || bodyWeights.contains { $0.sample == true }
+    }
     var plan: Plan {
         guard planID == Plan.customID else { return Catalogue.plan(planID) }
         let ids = customSchedule.keys.sorted().compactMap { customSchedule[$0] }
@@ -87,13 +89,16 @@ final class AzmStore {
     /// Called after every save (the app publishes the widget snapshot from here).
     @ObservationIgnored var onSaved: (() -> Void)?
 
-    init() {
-        let snap = Self.load()
-        name = snap?.name ?? T("خالد", "Khalid")
+    @ObservationIgnored private let inMemory: Bool
+
+    init(inMemory: Bool = false) {
+        self.inMemory = inMemory
+        let snap = inMemory ? nil : Self.load()
+        name = snap?.name ?? (QA.page == nil ? "" : T("خالد", "Khalid"))
         planID = snap?.planID ?? "ppl"
         rule = snap?.rule ?? .linear
         onboarded = snap?.onboarded ?? false
-        bodyWeights = ((snap?.bodyWeights ?? []) + Self.loadHealthWeights()).sorted { $0.date < $1.date }
+        bodyWeights = ((snap?.bodyWeights ?? []) + (inMemory ? [] : Self.loadHealthWeights())).sorted { $0.date < $1.date }
         goalWeight = snap?.goalWeight ?? 76
         stepGoal = snap?.stepGoal ?? 10_000
         minutesGoal = snap?.minutesGoal ?? 60
@@ -109,8 +114,10 @@ final class AzmStore {
         restTotal = snap?.restTotal ?? 90
         // Only a rest still running comes back; an expired one simply ended while we were away.
         if session != nil, let until = snap?.restUntil, until > .now { restUntil = until }
+        if inMemory { return }
         if QA.flag("-fresh") { reset(keepOnboarding: false) }
-        if QA.flag("-seed") || (QA.page != nil && workouts.isEmpty) {
+        if QA.flag("-empty") { onboarded = true }
+        else if QA.flag("-seed") || (QA.page != nil && workouts.isEmpty) {
             onboarded = true
             SampleSeed.fill(self)
         }
@@ -165,7 +172,7 @@ final class AzmStore {
     /// Coalesces bursts of edits (a set ticked, a weight nudged) into one write.
     func save() {
         onSaved?()
-        guard !QA.flag("-nosave") else { return }
+        guard !inMemory, !QA.flag("-nosave") else { return }
         saveTask?.cancel()
         let snap = snapshot, health = healthWeights
         saveTask = Task.detached(priority: .utility) {
@@ -179,7 +186,7 @@ final class AzmStore {
     /// being closed straight after: finishing or discarding a workout, going to the background.
     func saveNow() {
         onSaved?()
-        guard !QA.flag("-nosave") else { return }
+        guard !inMemory, !QA.flag("-nosave") else { return }
         saveTask?.cancel()
         saveTask = nil
         AzmStore.write(snapshot, health: healthWeights)
@@ -223,6 +230,9 @@ final class AzmStore {
         workouts = []; meals = []; bodyWeights = []; session = nil; restUntil = nil
         if !keepOnboarding { onboarded = false }
         save()
+        // An erased session leaves no alert to ring and nothing running on the Lock Screen.
+        Reminders.shared.scheduleRestEnd(at: nil, next: nil)
+        LiveSession.shared.end()
     }
 
     /// Removes only the illustrative history the app added at first launch.
@@ -268,7 +278,8 @@ final class AzmStore {
 
     var eatenToday: (kcal: Int, carbs: Int, protein: Int, fat: Int) {
         todayMeals.filter(\.eaten).reduce((0, 0, 0, 0)) { a, m in
-            (a.0 + m.food.kcal, a.1 + m.food.carbs, a.2 + m.food.protein, a.3 + m.food.fat)
+            let portion = m.portion
+            return (a.0 + portion.kcal, a.1 + portion.carbs, a.2 + portion.protein, a.3 + portion.fat)
         }
     }
 
@@ -278,8 +289,16 @@ final class AzmStore {
         save()
     }
 
-    func logFood(_ food: Food, slot: MealSlot) {
-        meals.append(MealLog(date: .now, slot: slot, food: food, eaten: true))
+    func logFood(_ food: Food, slot: MealSlot, servings: Double = 1, editing id: UUID? = nil) {
+        guard (0.5...6).contains(servings) else { return }
+        if let id {
+            guard let i = meals.firstIndex(where: { $0.id == id }) else { return }
+            meals[i].slot = slot
+            meals[i].servings = servings
+            meals[i].sample = false
+        } else {
+            meals.append(MealLog(date: .now, slot: slot, food: food, eaten: true, servings: servings))
+        }
         save()
     }
 
@@ -291,11 +310,9 @@ final class AzmStore {
     // MARK: Body
 
     func logWeight(_ kg: Double) {
-        if let last = bodyWeights.last, Calendar.current.isDateInToday(last.date) {
-            bodyWeights[bodyWeights.count - 1].kg = kg
-        } else {
-            bodyWeights.append(BodyWeightEntry(date: .now, kg: kg))
-        }
+        let now = Date.now
+        bodyWeights.removeAll { $0.fromHealth != true && Calendar.current.isDate($0.date, inSameDayAs: now) }
+        bodyWeights.append(BodyWeightEntry(date: now, kg: kg))
         save()
         if healthOn { Task { await HealthService.shared.save(bodyMass: kg, at: .now) } }
     }

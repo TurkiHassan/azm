@@ -1,11 +1,13 @@
+import ImageIO
 import SwiftUI
 
 /// One exercise: how to do it (openGym's catalogue text, in Arabic), what it works, and your
 /// own history with it: the estimated 1RM curve and your best sets.
 struct ExerciseDetailView: View {
     var exercise: Exercise
+    var close: (() -> Void)? = nil
     @Environment(AzmStore.self) private var store
-    @Environment(\.dismiss) private var dismiss
+    @Environment(Router.self) private var router
     @State private var shown = false
     @State private var selected = 0
 
@@ -15,15 +17,17 @@ struct ExerciseDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
-                    SoftIconButton(symbol: "chevron.backward", label: T("رجوع", "Back")) { dismiss() }
+                    SoftIconButton(symbol: "chevron.backward", label: T("رجوع", "Back")) {
+                        if let close { close() } else { router.back(from: .exercise(exercise.id)) }
+                    }
+                    .accessibilityIdentifier("exercise.close")
                     Spacer()
                 }
-                Picture(name: exercise.thumb, fallback: AzmColor.tealSoft)
-                    .frame(height: 220)
-                    .frame(maxWidth: .infinity)
+                ExerciseDemonstration(exercise: exercise)
                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     .shadow(color: AzmColor.shadow.opacity(0.12), radius: 16, y: 8)
                     .ufLift(shown)
+                    .allowsHitTesting(false)
                 VStack(alignment: .leading, spacing: 8) {
                     Text(exercise.title)
                         .font(AzmFont.display(26, .bold)).foregroundStyle(UF.ink)
@@ -97,7 +101,7 @@ struct ExerciseDetailView: View {
                         .background(Capsule().fill(pct >= 0 ? AzmColor.tealSoft : AzmColor.coralSoft))
                 }
             }
-            TrendChart(values: recent.map(\.value), labels: recent.map { Fmt.monthDay($0.date).components(separatedBy: " ").first ?? "" },
+            TrendChart(values: recent.map(\.value), labels: recent.map { String(Calendar(identifier: .gregorian).component(.day, from: $0.date)) },
                        tint: AzmColor.teal, format: { Fmt.kg($0.rounded()) }, selected: $selected)
                 .frame(height: 150)
             Text(T("تقدير إبلي من أفضل مجموعة في كل حصة.", "Epley estimate from the best set of each session."))
@@ -105,6 +109,101 @@ struct ExerciseDetailView: View {
         }
         .softCard(padding: 18)
         .onAppear { selected = min(selected, recent.count - 1) }
+    }
+}
+
+struct ExerciseDemonstration: View {
+    let exercise: Exercise
+    var allowsPlayback = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @ViewBuilder
+    var body: some View {
+        let picture = Picture(name: exercise.thumb, fallback: AzmColor.tealSoft)
+        let animate = allowsPlayback && !reduceMotion && scenePhase == .active
+        let localAnimation = ExerciseGIFAsset(resourceName: "exercise-\(exercise.id)-azm")
+        if let video = ExerciseVideoAsset(exerciseID: exercise.id), video.url.isFileURL || localAnimation == nil {
+            ExerciseVideoDemonstration(asset: video, imageName: exercise.thumb, animated: animate)
+                .id(video.url)
+                .accessibilityHidden(true)
+        } else if let animation = localAnimation ?? ExerciseGIFAsset(resourceName: "exercise-\(exercise.id)") {
+            Color.clear
+                .aspectRatio(animation.aspectRatio, contentMode: .fit)
+                .background { picture.clipped() }
+                .overlay {
+                    ExerciseGIF(url: animation.url, animated: animate)
+                        .accessibilityHidden(true)
+                }
+        } else {
+            picture
+                .frame(height: 220)
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+}
+
+private struct ExerciseGIFAsset {
+    let url: URL
+    let aspectRatio: CGFloat
+
+    init?(resourceName: String) {
+        guard let url = Bundle.main.url(forResource: resourceName, withExtension: "gif"),
+              let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let info = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = info[kCGImagePropertyPixelWidth] as? NSNumber,
+              let height = info[kCGImagePropertyPixelHeight] as? NSNumber,
+              width.doubleValue > 0, height.doubleValue > 0 else { return nil }
+        self.url = url
+        aspectRatio = CGFloat(width.doubleValue / height.doubleValue)
+    }
+}
+
+private struct ExerciseGIF: UIViewRepresentable {
+    var url: URL
+    var animated: Bool
+
+    func makeUIView(context: Context) -> UIImageView {
+        let view = UIImageView()
+        view.contentMode = .scaleAspectFit
+        view.clipsToBounds = true
+        return view
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIImageView, context: Context) -> CGSize? {
+        guard let width = proposal.width, let height = proposal.height else { return nil }
+        return CGSize(width: width, height: height)
+    }
+
+    func updateUIView(_ view: UIImageView, context: Context) {
+        let playback = context.coordinator
+        guard playback.url != url || playback.animated != animated else { return }
+        playback.url = url
+        playback.animated = animated
+        playback.generation += 1
+        let generation = playback.generation
+
+        view.image = CGImageSourceCreateWithURL(url as CFURL, nil)
+            .flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }
+            .map { UIImage(cgImage: $0) }
+        view.backgroundColor = view.image == nil ? .clear : .white
+        guard animated, view.image != nil else { return }
+
+        CGAnimateImageAtURLWithBlock(url as CFURL, nil) { [weak view, weak playback] _, frame, stop in
+            guard let view, playback?.generation == generation else {
+                stop.pointee = true
+                return
+            }
+            view.image = UIImage(cgImage: frame)
+        }
+    }
+
+    func makeCoordinator() -> Playback { Playback() }
+
+    class Playback {
+        var url: URL?
+        var animated = false
+        var generation = 0
     }
 }
 

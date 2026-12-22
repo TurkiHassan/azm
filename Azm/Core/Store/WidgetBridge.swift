@@ -17,6 +17,13 @@ enum WidgetBridge {
         let parts = [Double(s.minutes) / Double(max(1, store.minutesGoal)), Double(s.kcal) / 600,
                      Double(s.steps) / Double(max(1, store.stepGoal)), Double(s.minutes + s.steps / 110) / 90]
         s.progress = parts.map { min(1, $0) }.reduce(0, +) / Double(parts.count)
+        // Each routine's lead lift reads the whole log, so it is worked out once per publish.
+        var leads: [String: LeadLift] = [:]
+        for r in Set(store.plan.schedule.values).compactMap(store.routine) + [store.todayRoutine, store.nextRoutine?.routine].compactMap({ $0 })
+        where leads[r.id] == nil {
+            leads[r.id] = LeadLift.planned(r.slots, prescribe: store.prescription)
+        }
+        let day = { (r: Routine) in Self.day(r, leads[r.id]) }
         s.today = store.todayRoutine.map(day)
         s.trainedToday = store.trainedToday
         if let n = store.nextRoutine { s.next = day(n.routine); s.nextWeekday = Fmt.weekdayName(n.weekday) }
@@ -35,6 +42,8 @@ enum WidgetBridge {
         if let r = store.allRecords.first(where: { $0.mark.kind == .weight }) {
             s.lastRecord = .init(exercise: Catalogue.exercise(r.mark.exerciseID)?.title ?? "", kg: r.mark.value)
         }
+        // Before the "nothing changed" exit: the first publish comes before the app may use the GPU.
+        drawArt(leads.values.map(\.load), keepOthers: store.session != nil)
         var compare = s; compare.updated = last?.updated ?? s.updated
         guard compare != last else { return }
         s.save()
@@ -42,9 +51,18 @@ enum WidgetBridge {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
-    private static func day(_ r: Routine) -> WidgetSnapshot.Day {
-        .init(title: r.title, moves: r.slots.count, minutes: r.minutes, image: "w-" + r.image,
-              firstMoves: r.slots.prefix(3).compactMap { Catalogue.exercise($0.exerciseID)?.title })
+    /// One picture for each load the week will ask for, drawn once and kept until the plan or the weight moves on.
+    private static func drawArt(_ week: [ToolLoad], keepOthers: Bool) {
+        let loads = week + [.bar(60)] // the widget gallery's example
+        if !keepOthers { ToolPicture.prune(keeping: loads) }
+        ToolPicture.draw(loads) { WidgetCenter.shared.reloadAllTimelines() }
+    }
+
+    private static func day(_ r: Routine, _ lead: LeadLift?) -> WidgetSnapshot.Day {
+        let amount = lead.map(Amount.init)
+        return .init(title: r.title, moves: r.slots.count, minutes: r.minutes, image: "w-" + r.image,
+              firstMoves: r.slots.prefix(3).compactMap { Catalogue.exercise($0.exerciseID)?.title },
+              amount: amount?.value, unit: amount?.unit, lift: lead?.exercise.title, art: lead?.load.artName)
     }
 }
 
@@ -59,6 +77,7 @@ final class LiveSession {
         end()
         let attrs = SessionActivityAttributes(routine: store.routine(w.routineID)?.title ?? "", started: w.start, arabic: isAR)
         activity = try? Activity.request(attributes: attrs, content: .init(state: state(store), staleDate: store.restUntil), pushType: nil)
+        drawNext(store)
     }
 
     func update(_ store: AzmStore) {
@@ -67,6 +86,12 @@ final class LiveSession {
         // itself (isStale) and swaps the frozen countdown for the workout's elapsed time.
         let content = ActivityContent(state: state(store), staleDate: store.restUntil)
         Task { await activity.update(content) }
+        drawNext(store)
+    }
+
+    private func drawNext(_ store: AzmStore) {
+        guard let load = store.nextSetLoad else { return }
+        ToolPicture.draw([load]) { [weak self] in self?.update(store) }
     }
 
     func end() {
@@ -95,7 +120,10 @@ final class LiveSession {
         let w = store.session
         let all = w?.entries.flatMap(\.sets).filter { !$0.warmup } ?? []
         let (exercise, detail) = store.nextSetText()
+        // Named only once it is drawn, so the activity never points at a picture that is not there.
+        let art = store.nextSetLoad?.artName
         return .init(restEnds: store.restUntil, restTotal: store.restTotal, exercise: exercise, detail: detail,
-                     done: all.filter(\.done).count, total: all.count)
+                     done: all.filter(\.done).count, total: all.count,
+                     art: art.flatMap { ToolArt.exists($0, dark: true) ? $0 : nil })
     }
 }

@@ -26,7 +26,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.1.0</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -39,7 +39,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>4</string>
+	<string>11</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSHasLocalizedDisplayName</key>
@@ -47,9 +47,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSHealthShareUsageDescription</key>
-	<string>يقرأ عزم خطواتك وسعراتك النشطة ووزنك من تطبيق صحتي ليعرضها في تقدّمك. لا تغادر بياناتك جهازك.</string>
+	<string>يقرأ عزم خطواتك وسعراتك النشطة ووزنك من تطبيق Apple Health ليعرضها في تقدّمك. لا تغادر بياناتك جهازك.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>يحفظ عزم تمارينك ووزنك في تطبيق صحتي حين تطلب ذلك.</string>
+	<string>يحفظ عزم تمارينك ووزنك في تطبيق Apple Health حين تطلب ذلك.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>يقرأ عزم خطواتك من مستشعر الحركة في جوالك ليعرضها في تقدّم يومك. لا تغادر بياناتك جهازك.</string>
 	<key>NSSupportsLiveActivities</key>

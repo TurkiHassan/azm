@@ -35,7 +35,7 @@ enum League: String, Codable, CaseIterable, Identifiable, Hashable {
 
     var tint: Color {
         switch self {
-        case .rsl: AzmColor.tealDeep
+        case .rsl: Color(hex: 0x14836A)
         case .ucl: Color(hex: 0x2F5BD3)
         case .epl: Color(hex: 0x5B2A86)
         case .laliga: Color(hex: 0xE0474C)

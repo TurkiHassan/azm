@@ -22,6 +22,7 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
     /// switch, so most people never granted it. Ask the first time a workout starts (iOS shows
     /// the prompt once; later calls do nothing).
     func askBeforeFirstRest() {
+        guard !QA.flag("-nosave") else { return }
         Task {
             guard await center.notificationSettings().authorizationStatus == .notDetermined else { return }
             _ = await requestPermission()

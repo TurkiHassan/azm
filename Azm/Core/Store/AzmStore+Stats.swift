@@ -29,12 +29,13 @@ extension AzmStore {
     /// days were all trained. A short honest rule, like openGym's streak-rule.js.
     var weekStreak: Int {
         let need = plan.daysPerWeek
+        guard need > 0 else { return 0 }
         var c = Calendar(identifier: .gregorian); c.firstWeekday = 1
         var streak = sessionsThisWeek >= need ? 1 : 0
         var cursor = c.date(byAdding: .weekOfYear, value: -1, to: .now) ?? .now
         for _ in 0..<52 {
             guard let iv = c.dateInterval(of: .weekOfYear, for: cursor) else { break }
-            let days = Set(workouts.filter { iv.contains($0.start) }.map { c.startOfDay(for: $0.start) }).count
+            let days = Set(workouts.filter { $0.start >= iv.start && $0.start < iv.end }.map { c.startOfDay(for: $0.start) }).count
             if days >= need { streak += 1 } else { break }
             cursor = c.date(byAdding: .weekOfYear, value: -1, to: cursor) ?? cursor
         }

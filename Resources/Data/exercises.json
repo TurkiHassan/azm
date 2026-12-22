@@ -12,7 +12,7 @@
   ],
   "category": "strength",
   "desc": "The classic flat bench press. Lower the bar to your chest and press it up to build the chest, shoulders and triceps.",
-  "descAR": null,
+  "descAR": "تمرين ضغط على مقعد مستوٍ. تنزل بالبار إلى الصدر ثم تدفعه للأعلى لتشغيل عضلات الصدر والكتفين والترايسبس.",
   "steps": [
    "Lie flat on a bench with your feet flat on the ground and your back pressed against the bench.",
    "Grasp the barbell with an overhand grip slightly wider than shoulder-width apart.",
@@ -47,7 +47,7 @@
   ],
   "category": "strength",
   "desc": "A barbell press on an incline bench, favouring the upper chest and front delts.",
-  "descAR": null,
+  "descAR": "ضغط بالبار على مقعد مائل يركّز على الجزء العلوي من الصدر ومقدّمة الكتفين.",
   "steps": [
    "Set up an incline bench at a 45-degree angle.",
    "Lie down on the bench with your feet flat on the ground.",
@@ -81,7 +81,7 @@
   ],
   "category": "strength",
   "desc": "Standing, you press dumbbells from your shoulders to overhead. It builds the shoulders, triceps and trunk stability.",
-  "descAR": null,
+  "descAR": "ترفع الدمبل من مستوى الكتفين إلى فوق الرأس وأنت واقف. يشغّل التمرين الكتفين والترايسبس ويساعد على ثبات الجذع.",
   "steps": [
    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder level with your palms facing forward.",
    "Press the dumbbells upward until your arms are fully extended overhead.",
@@ -109,7 +109,7 @@
   ],
   "category": "strength",
   "desc": "The standard standing dumbbell lateral raise. Lifting the arms out to the sides builds the side delts.",
-  "descAR": null,
+  "descAR": "ترفع ذراعيك إلى الجانبين وأنت واقف لاستهداف العضلة الجانبية للكتف.",
   "steps": [
    "Stand with your feet shoulder-width apart and hold a dumbbell in each hand, palms facing your body.",
    "Keep your back straight and engage your core.",
@@ -139,7 +139,7 @@
   ],
   "category": "strength",
   "desc": "A triceps pushdown with a v-bar on a high pulley. The angled grip lets you press hard and squeeze the triceps.",
-  "descAR": null,
+  "descAR": "تدفع مقبض الكابل المائل إلى الأسفل بمدّ المرفقين، مع التركيز على عضلات الترايسبس.",
   "steps": [
    "Attach a v-bar attachment to the cable machine at the highest setting.",
    "Stand facing the cable machine with your feet shoulder-width apart.",
@@ -176,7 +176,7 @@
   ],
   "category": "calisthenics",
   "desc": "A bodyweight dip with a forward lean on parallel bars. It targets the lower chest, triceps and shoulders.",
-  "descAR": null,
+  "descAR": "غطس على المتوازي بوزن الجسم مع ميل الجذع للأمام. يستهدف أسفل الصدر والترايسبس والكتفين.",
   "steps": [
    "Position yourself on parallel bars with your arms fully extended and your body straight.",
    "Lower your body by bending your elbows until your shoulders are below your elbows.",
@@ -206,7 +206,7 @@
   ],
   "category": "strength",
   "desc": "A cable lat pulldown using the full range of motion. Builds the lats and upper back.",
-  "descAR": null,
+  "descAR": "تسحب المقبض العلوي على امتداد مدى الحركة لتشغيل العضلات الظهرية العريضة وأعلى الظهر.",
   "steps": [
    "Sit on the lat pulldown machine with your knees positioned under the pads.",
    "Grasp the cable bar with an overhand grip, slightly wider than shoulder-width apart.",
@@ -239,7 +239,7 @@
   ],
   "category": "strength",
   "desc": "A hip-hinged row pulling the bar to your lower chest. A staple for the upper back and lats.",
-  "descAR": null,
+  "descAR": "تميل بجذعك من الوركين وتسحب البار نحو أسفل الصدر. يستهدف التمرين أعلى الظهر والعضلات الظهرية العريضة.",
   "steps": [
    "Stand with your feet shoulder-width apart and knees slightly bent.",
    "Bend forward at the hips while keeping your back straight and chest up.",
@@ -272,7 +272,7 @@
   ],
   "category": "strength",
   "desc": "A seated row with a rope attachment on a cable station. The neutral grip works the upper back, lats and biceps.",
-  "descAR": null,
+  "descAR": "تسحب الحبل نحوك من وضع الجلوس وراحتا اليدين متقابلتان. تعمل عضلات أعلى الظهر والعضلات الظهرية العريضة والبايسبس معًا.",
   "steps": [
    "Sit on the rowing machine with your feet flat on the footrests and knees slightly bent.",
    "Grasp the cable ropes with an overhand grip, palms facing each other.",
@@ -304,7 +304,7 @@
   ],
   "category": "strength",
   "desc": "The standard standing barbell curl. A simple and effective way to build the biceps.",
-  "descAR": null,
+  "descAR": "تثني المرفقين وترفع البار وأنت واقف لاستهداف عضلات البايسبس.",
   "steps": [
    "Stand up straight with your feet shoulder-width apart and hold a barbell with an underhand grip, palms facing forward.",
    "Keep your elbows close to your torso and exhale as you curl the weights while contracting your biceps.",
@@ -336,7 +336,7 @@
   ],
   "category": "strength",
   "desc": "The standard hammer curl with the palms facing in. It trains the brachialis, biceps and forearms.",
-  "descAR": null,
+  "descAR": "ترفع الدمبل وراحتا اليدين متقابلتان. يستهدف التمرين العضلة العضدية والبايسبس والساعدين.",
   "steps": [
    "Stand up straight with a dumbbell in each hand, palms facing your torso.",
    "Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward.",
@@ -375,7 +375,7 @@
   ],
   "category": "strength",
   "desc": "A deep back squat with the bar across the upper back. Builds the quads, glutes and overall leg strength.",
-  "descAR": null,
+  "descAR": "قرفصاء عميقة والبار على أعلى الظهر. يركّز التمرين على عضلات الفخذ الأمامية والأرداف.",
   "steps": [
    "Stand with your feet shoulder-width apart, toes slightly turned out.",
    "Hold the barbell across your upper back, resting it on your traps or rear delts.",
@@ -412,7 +412,7 @@
   ],
   "category": "strength",
   "desc": "Hinge at the hips with the bar close to your legs to feel a hamstring stretch, then stand tall. Trains the hamstrings and glutes.",
-  "descAR": null,
+  "descAR": "تميل من الوركين والبار قريب من الساقين، ثم تعود إلى الوقوف. تتركز الحركة على عضلات الفخذ الخلفية والأرداف.",
   "steps": [
    "Stand with your feet shoulder-width apart and your toes pointing forward.",
    "Hold the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
@@ -450,7 +450,7 @@
   ],
   "category": "strength",
   "desc": "On a 45 degree sled, you press the platform away with your feet. Works the quads and glutes.",
-  "descAR": null,
+  "descAR": "تدفع المنصّة بقدميك على جهاز مائل بزاوية 45 درجة لتشغيل الفخذين من الأمام والأرداف.",
   "steps": [
    "Adjust the seat and footplate of the sled machine to a comfortable position.",
    "Sit on the sled machine with your back against the backrest and your feet shoulder-width apart on the footplate.",
@@ -484,7 +484,7 @@
   ],
   "category": "strength",
   "desc": "Seated on a machine, you straighten your legs against a pad. A simple quad builder.",
-  "descAR": null,
+  "descAR": "تمدّ الركبتين من وضع الجلوس في مواجهة مقاومة الوسادة لاستهداف عضلات الفخذ الأمامية.",
   "steps": [
    "Adjust the seat height and backrest of the machine to fit your body.",
    "Sit on the machine with your back against the backrest and your feet on the footpad.",
@@ -516,7 +516,7 @@
   ],
   "category": "strength",
   "desc": "Lying face down on a machine, you curl your heels toward your glutes. Isolates the hamstrings.",
-  "descAR": null,
+  "descAR": "تستلقي على بطنك وتثني الركبتين باتجاه الأرداف لعزل عضلات الفخذ الخلفية.",
   "steps": [
    "Adjust the machine to fit your body and select the desired weight.",
    "Lie face down on the machine with your legs straight and your heels against the padded lever.",
@@ -551,7 +551,7 @@
   ],
   "category": "strength",
   "desc": "Standing with pads on your shoulders, you rise onto your toes and lower back down. Isolates the calves.",
-  "descAR": null,
+  "descAR": "ترتفع على أطراف قدميك ثم تخفض الكعبين تحت مقاومة الجهاز لاستهداف عضلات السمانة.",
   "steps": [
    "Adjust the machine to your height and stand with your feet shoulder-width apart.",
    "Place your shoulders under the pads and hold onto the handles for stability.",
@@ -583,7 +583,7 @@
   ],
   "category": "calisthenics",
   "desc": "The classic push-up from a high plank. Works the chest, shoulders, triceps and core in one move.",
-  "descAR": null,
+  "descAR": "تبدأ بوضعية اللوح المرتفع، ثم تخفض جسمك وتدفعه للأعلى. تعمل عضلات الصدر والكتفين والترايسبس والجذع معًا.",
   "steps": [
    "Start in a high plank position with your hands slightly wider than shoulder-width apart and your feet together.",
    "Engage your core and lower your body towards the ground by bending your elbows, keeping your body in a straight line.",
@@ -811,7 +811,7 @@
   ],
   "category": "calisthenics",
   "desc": "A triceps dip with the hands on a chair behind you and the body lowered toward the floor. It builds the triceps and shoulders.",
-  "descAR": null,
+  "descAR": "ترتكز بيديك على كرسي خلفك وتخفض جسمك نحو الأرض، ثم تدفعه للأعلى باستخدام الترايسبس والكتفين.",
   "steps": [
    "Sit on the edge of a chair or bench with your hands next to your hips, fingers pointing forward.",
    "Slide your butt off the front of the chair with your legs extended in front of you.",
@@ -912,7 +912,7 @@
   ],
   "category": "strength",
   "desc": "A squat holding one dumbbell at your chest. Trains the quads and glutes while keeping your torso upright.",
-  "descAR": null,
+  "descAR": "قرفصاء بدمبل واحد أمام الصدر. يستهدف التمرين عضلات الفخذ الأمامية والأرداف مع بقاء الجذع منتصبًا.",
   "steps": [
    "Stand with your feet shoulder-width apart, holding a dumbbell vertically against your chest with both hands.",
    "Keeping your chest up and core engaged, lower your body down into a squat position by pushing your hips back and bending your knees.",
@@ -976,7 +976,7 @@
   ],
   "category": "strength",
   "desc": "A two-arm dumbbell row done bent over. You pull the weights to the chest to build the upper back.",
-  "descAR": null,
+  "descAR": "تسحب الدمبل بكلتا اليدين نحو الصدر مع ميل الجذع للأمام لتشغيل عضلات أعلى الظهر.",
   "steps": [
    "Stand with your feet shoulder-width apart, knees slightly bent, and hold a dumbbell in each hand with your palms facing your body.",
    "Bend forward at the hips, keeping your back straight and your core engaged.",
@@ -1008,7 +1008,7 @@
   ],
   "category": "strength",
   "desc": "The standard standing dumbbell biceps curl. You curl both weights up while keeping the upper arms still.",
-  "descAR": null,
+  "descAR": "تثني المرفقين وترفع الدمبل مع ثبات العضدين لاستهداف عضلات البايسبس.",
   "steps": [
    "Stand up straight with a dumbbell in each hand, palms facing forward and arms fully extended.",
    "Keeping your upper arms stationary, exhale and curl the weights while contracting your biceps.",
@@ -1041,7 +1041,7 @@
   ],
   "category": "strength",
   "desc": "A hip hinge with dumbbells that lowers them down the legs while your back stays flat. It trains the hamstrings and glutes.",
-  "descAR": null,
+  "descAR": "تميل من الوركين وتنزل بالدمبل بمحاذاة الساقين مع ثبات الظهر. تعمل عضلات الفخذ الخلفية والأرداف معًا.",
   "steps": [
    "Stand with your feet shoulder-width apart, holding a dumbbell in each hand with an overhand grip.",
    "Keeping your back straight and your core engaged, hinge at the hips and lower the dumbbells towards the ground, allowing your knees to bend slightly.",
@@ -1138,7 +1138,7 @@
   ],
   "category": "cardio",
   "desc": "A full-body move: squat, kick back to a plank, push-up, jump up. It builds endurance and strength.",
-  "descAR": null,
+  "descAR": "حركة متتابعة تجمع القرفصاء والانتقال إلى وضع اللوح والضغط ثم القفز لتدريب الجسم كاملًا.",
   "steps": [
    "Start in a standing position with your feet shoulder-width apart.",
    "Lower your body into a squat position by bending your knees and placing your hands on the floor in front of you.",
@@ -1174,7 +1174,7 @@
   ],
   "category": "calisthenics",
   "desc": "From a high plank, you drive your knees toward your chest one after another. Works the core, shoulders and gets your heart rate up.",
-  "descAR": null,
+  "descAR": "من وضع اللوح المرتفع تقرّب الركبتين من الصدر بالتناوب. تشغّل الحركة عضلات الجذع والكتفين.",
   "steps": [
    "Start in a high plank position with your hands directly under your shoulders and your body in a straight line.",
    "Engage your core and bring your right knee towards your chest, then quickly switch and bring your left knee towards your chest.",
@@ -1276,7 +1276,7 @@
   ],
   "category": "plyometrics",
   "desc": "A bodyweight squat finished with an explosive jump. It builds leg power and conditioning.",
-  "descAR": null,
+  "descAR": "قرفصاء بوزن الجسم تنتهي بقفزة سريعة لتدريب قوة الساقين والتحمّل.",
   "steps": [
    "Stand with your feet shoulder-width apart.",
    "Lower your body into a squat position by bending your knees and pushing your hips back.",
@@ -1342,7 +1342,7 @@
   ],
   "category": "calisthenics",
   "desc": "A basic floor crunch. You curl the shoulders off the ground to work the upper abs.",
-  "descAR": null,
+  "descAR": "ترفع الكتفين عن الأرض بثني الجذع قليلًا لاستهداف عضلات البطن.",
   "steps": [
    "Lie flat on your back with your knees bent and feet flat on the ground.",
    "Place your hands behind your head with your elbows pointing outwards.",
@@ -1373,7 +1373,7 @@
   ],
   "category": "calisthenics",
   "desc": "A core drill where you extend opposite arm and leg while keeping the lower back pressed to the floor. It builds stability in the abs.",
-  "descAR": null,
+  "descAR": "تمدّ ذراعًا والساق المقابلة بالتناوب مع إبقاء أسفل الظهر ملاصقًا للأرض لتدريب ثبات الجذع.",
   "steps": [
    "Lie flat on your back with your arms extended towards the ceiling.",
    "Bend your knees and lift your legs off the ground, creating a 90-degree angle at your hips and knees.",
@@ -1407,7 +1407,7 @@
   ],
   "category": "calisthenics",
   "desc": "Hanging from a bar, you raise your legs in front of you. It works the lower abs and hip flexors.",
-  "descAR": null,
+  "descAR": "ترفع الساقين أمامك أثناء التعلّق بالبار لتشغيل عضلات البطن والعضلات المثنية للورك.",
   "steps": [
    "Hang from a pull-up bar with your arms fully extended and your palms facing away from you.",
    "Engage your core and lift your legs up in front of you, keeping them straight.",
@@ -1437,7 +1437,7 @@
   ],
   "category": "strength",
   "desc": "Seated and leaning back, you rotate your torso from side to side. Works the obliques and abs.",
-  "descAR": null,
+  "descAR": "تجلس مع ميل خفيف إلى الخلف وتدير الجذع بين الجانبين لتشغيل عضلات البطن المائلة.",
   "steps": [
    "Sit on the ground with your knees bent and feet flat on the floor.",
    "Lean back slightly while keeping your back straight and your core engaged.",
@@ -1472,7 +1472,7 @@
   ],
   "category": "strength",
   "desc": "Lift the bar from the floor by driving the hips and legs until you stand tall. Trains the glutes, hamstrings and back.",
-  "descAR": null,
+  "descAR": "ترفع البار من الأرض حتى الوقوف بمدّ الوركين والركبتين. تعمل عضلات الأرداف والفخذ الخلفية والظهر معًا.",
   "steps": [
    "Stand with your feet shoulder-width apart and the barbell on the ground in front of you.",
    "Bend your knees and hinge at the hips to lower your torso and grip the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
@@ -1505,7 +1505,7 @@
   ],
   "category": "strength",
   "desc": "A hip hinge move where you swing a kettlebell to chest height using your hips. Great for glutes, hamstrings and posterior chain power.",
-  "descAR": null,
+  "descAR": "تدفع الوركين للأمام لتأرجح الثقل حتى مستوى الصدر. تتركز الحركة على عضلات الأرداف والفخذ الخلفية.",
   "steps": [
    "Stand with your feet shoulder-width apart, toes pointed slightly outward.",
    "Hold the kettlebell with both hands in front of your body, arms extended.",

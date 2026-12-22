@@ -5,19 +5,17 @@ struct RootView: View {
     @Environment(Router.self) private var router
     @Environment(PodcastPlayer.self) private var player
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ObservedObject private var locale = Locale_.shared
     @Namespace private var zoom
-    @State private var forceOnboarding = QA.page == "onboarding"
+    @State private var forceOnboarding = QA.page == "onboarding" || QA.page == "setup"
 
     var body: some View {
-        @Bindable var router = router
         Group {
-            if store.onboarded && !forceOnboarding {
-                main
-                    .transition(.opacity.combined(with: .scale(scale: 1.02)))
-            } else {
-                OnboardingView { forceOnboarding = false }
-                    .transition(.opacity)
-            }
+            #if DEBUG
+            if QA.page == "stage" { StageGallery() } else { content }
+            #else
+            content
+            #endif
         }
         .animation(reduceMotion ? .easeOut(duration: 0.2) : .smooth(duration: 0.6), value: store.onboarded)
         .onAppear {
@@ -25,6 +23,18 @@ struct RootView: View {
             runQA()
         }
         .onOpenURL { url in openLink(url) }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if store.onboarded && !forceOnboarding {
+            main
+                .transition(.opacity.combined(with: .scale(scale: 1.02)))
+        } else {
+            OnboardingView { forceOnboarding = false }
+                .id(locale.effectiveAppearance)
+                .transition(.opacity)
+        }
     }
 
     /// Links from widgets and the Live Activity: azm://today, azm://session.
@@ -50,7 +60,7 @@ struct RootView: View {
                     case .nutrition: NutritionView()
                     }
                 }
-                .id(router.tab)
+                .id("\(router.tab)-\(locale.effectiveAppearance)")
                 .transition(reduceMotion ? .opacity : .ufTab(edge: 0))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -68,6 +78,7 @@ struct RootView: View {
                     }
                     AzmTabBar(selection: $router.tab, tabs: AzmTab.allCases, icon: \.icon, title: \.title)
                 }
+                .id(locale.effectiveAppearance)
             }
             .ignoresSafeArea(.keyboard, edges: .bottom)
             .animation(reduceMotion ? .easeOut(duration: 0.2) : .spring(response: 0.46, dampingFraction: 0.86), value: router.tab)
@@ -76,11 +87,23 @@ struct RootView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Route.self) { route in
                 destination(route)
+                    .id(locale.effectiveAppearance)
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        if player.episode != nil {
+                            MiniPlayer()
+                                .padding(.vertical, 8)
+                        }
+                    }
                     .toolbar(.hidden, for: .navigationBar)
             }
         }
         .environment(\.ufZoom, zoom)
-        .fullScreenCover(isPresented: $router.showSession) {
+        .fullScreenCover(isPresented: $router.showSession, onDismiss: {
+            if let workout = router.pendingSummary {
+                router.pendingSummary = nil
+                router.finished = workout
+            }
+        }) {
             SessionView()
                 .environment(store)
                 .environment(router)
@@ -98,9 +121,7 @@ struct RootView: View {
             NowPlayingView()
                 .environment(player)
                 .presented()
-                .presentationDetents([.large])
                 .presentationCornerRadius(34)
-                .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $router.showSettings) {
             SettingsView()
@@ -115,7 +136,7 @@ struct RootView: View {
             LogFoodSheet()
                 .environment(store)
                 .presented()
-                .presentationDetents([.medium, .large])
+                .presentationDetents([.large])
                 .presentationCornerRadius(34)
                 .presentationDragIndicator(.visible)
         }
@@ -132,6 +153,10 @@ struct RootView: View {
     @ViewBuilder
     private func destination(_ route: Route) -> some View {
         switch route {
+        case .history: WorkoutHistory()
+        case .day(let date): WorkoutHistory(day: date)
+        case .records: WorkoutHistory(recordsOnly: true)
+        case .recap(let id): WorkoutRecap(id: id)
         case .routine(let id):
             if let routine = store.routine(id) {
                 RoutineDetailView(initial: routine)
@@ -156,10 +181,21 @@ struct RootView: View {
 
     private func runQA() {
         switch QA.page {
+        #if DEBUG
+        case "movekit":
+            let id = QA.value("-exercise") ?? "0025"
+            if Catalogue.exercise(id) != nil { router.path = [.exercise(id)] }
+        #endif
         case "session":
             if store.session == nil, let r = store.routine(QA.value("-routine") ?? "push") { store.startSession(r) }
             if QA.flag("-tick") { store.toggleSet(entry: 0, set: 0); store.toggleSet(entry: 0, set: 1) }
+            if QA.flag("-rest"), let entry = store.session?.entries.first,
+               let last = entry.sets.firstIndex(where: { !$0.warmup }) {
+                for i in 0...last where !entry.sets[i].done { store.toggleSet(entry: 0, set: i) }
+            }
             router.showSession = true
+        case "recap":
+            if let w = store.workouts.last { router.path = [.recap(w.id)] }
         case "finish":
             router.finished = store.workouts.last
         default: break
@@ -193,13 +229,14 @@ private struct ResumeBar: View {
                 }
                 Spacer()
                 Text(T("عودة", "Resume"))
-                    .font(AzmFont.body(13, .bold)).foregroundStyle(AzmColor.tealDeep)
+                    .font(AzmFont.body(13, .bold)).foregroundStyle(AzmColor.dockPillInk)
                     .padding(.horizontal, 14).frame(height: 32)
-                    .background(Capsule().fill(.white))
+                    .background(Capsule().fill(AzmColor.dockPillBg))
             }
             .padding(.horizontal, 16)
             .frame(height: 58)
-            .background(Capsule(style: .continuous).fill(Color(hex: 0x16302A)))
+            .background(Capsule(style: .continuous).fill(AzmColor.dockSurface))
+            .overlay(Capsule(style: .continuous).strokeBorder(UF.line, lineWidth: AzmTheme.isProStyle ? 1 : 0))
             .shadow(color: .black.opacity(0.2), radius: 14, y: 8)
         }
         .buttonStyle(UFPressStyle(scale: 0.97))

@@ -113,7 +113,7 @@ struct MatchRow: View {
         }
     }
 
-    static let live = Color(hex: 0xE0474C)
+    static var live: Color { UF.alert }
 
     static var time: DateFormatter { LangFormatters.date("h:mm a") }
     static var clock: DateFormatter { LangFormatters.date("h:mm") }

@@ -12,17 +12,32 @@ struct ProgressScreen: View {
     enum Range: Hashable { case week, month, quarter }
 
     var body: some View {
+        let lifts = LiftHistory.all(store.workouts)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
                     Text(T("التقدّم", "Progress"))
-                        .font(AzmFont.display(28, .bold)).foregroundStyle(UF.ink)
+                        .font(AzmFont.display(30, .bold)).foregroundStyle(UF.ink)
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
+                    Button { router.open(.history) } label: {
+                        Label(T("السجلّ", "History"), systemImage: "clock.arrow.circlepath")
+                            .font(AzmFont.body(14, .semibold)).foregroundStyle(UF.accent)
+                            .padding(.horizontal, 14).frame(minHeight: 44)
+                            .background(AzmColor.tealSoft, in: Capsule())
+                    }
+                    .buttonStyle(UFPressStyle(scale: 0.96))
                 }
                 .ufRise(shown)
-                rangePicker.ufRise(shown, delay: 0.04)
-                volumeCard.ufLift(shown, delay: 0.08)
+                if store.workouts.isEmpty {
+                    firstWorkout.ufLift(shown, delay: 0.04)
+                } else {
+                    if !lifts.isEmpty { LiftTimeline(lifts: lifts).ufLift(shown, delay: 0.04) }
+                    rangePicker.ufRise(shown, delay: 0.06)
+                    volumeCard.ufLift(shown, delay: 0.08)
+                }
+                WeekCard().ufLift(shown, delay: 0.1)
+                TodayProgressCard().ufLift(shown, delay: 0.11)
                 RingsCard().ufLift(shown, delay: 0.12)
                 StrengthCard().ufLift(shown, delay: 0.16)
                 MuscleCard().ufLift(shown, delay: 0.2)
@@ -39,36 +54,35 @@ struct ProgressScreen: View {
         .onFirstAppear { shown = true }
     }
 
-    private var rangePicker: some View {
-        HStack(spacing: 4) {
-            seg(T("أسبوع", "Week"), .week)
-            seg(T("شهر", "Month"), .month)
-            seg(T("3 أشهر", "3 months"), .quarter)
-        }
-        .padding(4)
-        .background(Capsule().fill(AzmColor.card.opacity(0.7)))
-        .overlay(Capsule().strokeBorder(Color.white.opacity(0.8), lineWidth: 0.75))
+    private var firstWorkout: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Image(systemName: "chart.bar.xaxis").font(.title).foregroundStyle(UF.accent)
+            Text(T("هنا يبدأ تقدّمك", "Your progress starts here"))
+                .font(AzmFont.display(24)).foregroundStyle(UF.ink)
+            Text(T("بعد حفظ أول حصة، ستجد هنا حجم تدريبك وتفاصيل كل مجموعة.",
+                   "Save your first workout to see your training volume and a breakdown of every set."))
+                .font(AzmFont.body(15)).foregroundStyle(UF.muted).fixedSize(horizontal: false, vertical: true)
+            Button {
+                Feedback.play(.open)
+                if store.session != nil { router.showSession = true } else { router.tab = .workouts }
+            } label: {
+                Label(store.session == nil ? T("اختر تمرينًا", "Choose a workout") : T("استأنف التمرين", "Resume workout"),
+                      systemImage: "dumbbell.fill")
+            }
+            .buttonStyle(.azm)
+            .accessibilityIdentifier("progress.first")
+        }.softCard(padding: 22)
     }
 
-    private func seg(_ title: String, _ r: Range) -> some View {
-        let on = range == r
-        return Button {
-            guard !on else { return }
-            Feedback.play(.select)
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.82)) {
-                range = r
-                selected = defaultSelection
+    private var rangePicker: some View {
+        AzmSegments(choices: [.week, .month, .quarter], selection: $range) { item in
+            switch item {
+            case .week: T("أسبوع", "Week")
+            case .month: T("5 أسابيع", "5 weeks")
+            case .quarter: T("12 أسبوعًا", "12 weeks")
             }
-        } label: {
-            Text(title)
-                .font(AzmFont.body(13, on ? .bold : .medium))
-                .foregroundStyle(on ? .white : UF.muted)
-                .frame(maxWidth: .infinity, minHeight: 40)
-                .background { if on { Capsule().fill(AzmColor.tealDeep).shadow(color: AzmColor.tealDeep.opacity(0.3), radius: 6, y: 3) } }
-                .contentShape(Capsule())
         }
-        .buttonStyle(UFPressStyle(scale: 0.95))
-        .accessibilityAddTraits(on ? .isSelected : [])
+        .onChange(of: range) { _, _ in selected = defaultSelection }
     }
 
     /// Training volume per day (week) or per week (month, three months), plus the same span before it.
@@ -88,7 +102,7 @@ struct ProgressScreen: View {
                 let end = cal.date(byAdding: .day, value: -7 * b + 1, to: today) ?? today
                 let start = cal.date(byAdding: .day, value: -7, to: end) ?? today
                 let v = store.workouts.filter { $0.start >= start && $0.start < end }.reduce(0) { $0 + $1.volume }
-                return (Fmt.monthDay(start).components(separatedBy: " ").first ?? "", v)
+                return (String(Calendar(identifier: .gregorian).component(.day, from: start)), v)
             }
         }
     }
@@ -108,7 +122,11 @@ struct ProgressScreen: View {
         let delta = before > 0 ? (total - before) / before * 100 : 0
         let span = range == .week ? T("الأيام السبعة السابقة", "the 7 days before") : range == .month ? T("الأسابيع الخمسة السابقة", "the 5 weeks before") : T("الأسابيع الاثني عشر السابقة", "the 12 weeks before")
         return VStack(alignment: .leading, spacing: 12) {
-            Text(T("حجم التدريب", "Training volume")).font(AzmFont.body(13)).foregroundStyle(UF.muted)
+            HStack {
+                Text(T("حجم التدريب", "Training volume")).font(AzmFont.display(19)).foregroundStyle(UF.ink)
+                Spacer()
+                if store.hasSample { SampleBadge() }
+            }
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(verbatim: num(total)).font(AzmFont.number(30, .semibold)).foregroundStyle(UF.ink)
                     .contentTransition(.numericText(value: total))
@@ -126,12 +144,24 @@ struct ProgressScreen: View {
                 if range == .week {
                     DayBars(values: pts.map(\.value), labels: pts.map(\.label), format: { num($0) }, selected: $selected)
                 } else {
-                    TrendChart(values: pts.map(\.value), labels: pts.map(\.label), tint: AzmColor.coral,
+                    TrendChart(values: pts.map(\.value), labels: pts.map(\.label), tint: AzmColor.teal,
                                format: { num($0) }, selected: $selected)
                 }
             }
             .frame(height: 170)
             .id(range)
+            if range == .week, let day = store.lastSevenDays[safe: selected], !store.workouts(on: day).isEmpty {
+                Button { router.open(.day(day)) } label: {
+                    HStack {
+                        Label(T("حصص \(Fmt.monthDay(day))", "Workouts on \(Fmt.monthDay(day))"), systemImage: "calendar")
+                        Spacer()
+                        Image(systemName: "chevron.forward")
+                    }
+                    .font(AzmFont.body(14, .semibold)).foregroundStyle(UF.accent)
+                    .frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("progress.day")
+            }
         }
         .softCard(padding: 18, lifted: true)
         .onAppear { selected = defaultSelection }

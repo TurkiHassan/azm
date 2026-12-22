@@ -52,6 +52,8 @@ struct TodayWidgetView: View {
         content
             .environment(\.layoutDirection, s.arabic ? .rightToLeft : .leftToRight)
             .widgetURL(URL(string: "azm://today"))
+            // A widget cannot grow with its text, and the number must stay clear of the plate.
+            .dynamicTypeSize(...DynamicTypeSize.large)
             .containerBackground(for: .widget) {
                 if family.isAccessory { Color.clear } else { WS.wash(scheme) }
             }
@@ -72,27 +74,43 @@ struct TodayWidgetView: View {
     // MARK: Home Screen
 
     private var small: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .top) {
-                WRing(progress: s.progress, line: 6).frame(width: 50, height: 50)
-                Spacer()
-                if s.streak > 0 {
-                    Label { Text(verbatim: "\(s.streak)").font(WS.number(12)) } icon: { Image(systemName: "flame.fill") }
-                        .foregroundStyle(WS.coral)
-                        .labelStyle(.titleAndIcon)
+        ZStack(alignment: .bottomLeading) {
+            stage.padding(.bottom, 52)
+            VStack(alignment: .leading, spacing: 0) {
+                AzmMark(size: 18).foregroundStyle(WS.ink)
+                Spacer(minLength: 0)
+                amount(34)
+                Text(s.lead?.title ?? caption).font(WS.display(14, ar: s.arabic)).foregroundStyle(WS.ink)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                HStack(spacing: 4) {
+                    Text(caption).font(WS.body(10, ar: s.arabic, bold: true)).foregroundStyle(WS.accent(scheme))
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                    Spacer(minLength: 2)
+                    streak
                 }
             }
-            Spacer(minLength: 0)
-            dayBlock(compact: true)
+            .padding(14)
         }
-        .padding(14)
     }
 
     private var medium: some View {
-        HStack(spacing: 0) {
-            photo
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipped()
+        let way: LayoutDirection = s.arabic ? .rightToLeft : .leftToRight
+        return HStack(spacing: 0) {
+            ZStack(alignment: .bottomLeading) {
+                stage.padding(.bottom, 44)
+                VStack(alignment: .leading, spacing: 0) {
+                    AzmMark(size: 18).foregroundStyle(WS.ink)
+                    Spacer(minLength: 0)
+                    amount(34)
+                    Text(s.lead?.title ?? caption).font(WS.display(15, ar: s.arabic)).foregroundStyle(WS.ink)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                    Text(caption).font(WS.body(10, ar: s.arabic, bold: true)).foregroundStyle(WS.accent(scheme)).lineLimit(1)
+                }
+                .padding(14)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
+            .environment(\.layoutDirection, way)
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 10) {
                     WRing(progress: s.progress, line: 6).frame(width: 46, height: 46)
@@ -105,16 +123,15 @@ struct TodayWidgetView: View {
                 HStack(spacing: 4) {
                     Text(verbatim: "\(s.sessions)/\(s.planDays)").font(WS.number(11)).foregroundStyle(WS.ink)
                     Text(s.t("حصص", "sessions")).font(WS.body(10, ar: s.arabic)).foregroundStyle(WS.muted)
-                    if s.streak > 0 {
-                        Spacer(minLength: 2)
-                        Image(systemName: "flame.fill").font(.system(size: 10)).foregroundStyle(WS.coral)
-                        Text(verbatim: "\(s.streak)").font(WS.number(11)).foregroundStyle(WS.ink)
-                    }
+                    Spacer(minLength: 2)
+                    streak
                 }
             }
             .padding(12)
             .frame(width: 150)
+            .environment(\.layoutDirection, way)
         }
+        .environment(\.layoutDirection, .leftToRight)
     }
 
     private var large: some View {
@@ -122,7 +139,7 @@ struct TodayWidgetView: View {
             HStack(spacing: 12) {
                 WRing(progress: s.progress, line: 7).frame(width: 60, height: 60)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(s.t("أهلًا، \(s.name)", "Hi, \(s.name)")).font(WS.display(18, ar: s.arabic)).foregroundStyle(WS.ink).lineLimit(1)
+                    Text(s.name.isEmpty ? s.t("أهلًا بك", "Welcome") : s.t("أهلًا، \(s.name)", "Hi, \(s.name)")).font(WS.display(18, ar: s.arabic)).foregroundStyle(WS.ink).lineLimit(1)
                     HStack(spacing: 10) {
                         stat("figure.walk", num(s.steps))
                         stat("flame", "\(s.kcal)")
@@ -130,21 +147,25 @@ struct TodayWidgetView: View {
                     }
                 }
                 Spacer(minLength: 0)
+                AzmMark(size: 22).foregroundStyle(WS.ink)
             }
-            ZStack(alignment: .bottomLeading) {
-                photo
-                LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(caption).font(WS.body(11, ar: s.arabic, bold: true)).foregroundStyle(.white.opacity(0.9))
-                    Text((s.today ?? s.next)?.title ?? "").font(WS.display(20, ar: s.arabic)).foregroundStyle(.white).lineLimit(1)
-                    if let d = s.today ?? s.next, !d.firstMoves.isEmpty {
-                        Text(d.firstMoves.joined(separator: " · ")).font(WS.body(11, ar: s.arabic)).foregroundStyle(.white.opacity(0.85)).lineLimit(1)
+            // The bar comes in from the left edge and the words sit to its right, in both languages.
+            ZStack(alignment: .bottomTrailing) {
+                stage
+                VStack(alignment: s.arabic ? .leading : .trailing, spacing: 0) {
+                    Text(caption).font(WS.body(11, ar: s.arabic, bold: true)).foregroundStyle(WS.accent(scheme))
+                    amount(46)
+                    Text(s.lead?.title ?? "").font(WS.display(18, ar: s.arabic)).foregroundStyle(WS.ink).lineLimit(1)
+                    if let lift = s.lead?.lift {
+                        Text(lift).font(WS.body(11, ar: s.arabic)).foregroundStyle(WS.muted).lineLimit(1)
                     }
                 }
-                .padding(12)
+                .environment(\.layoutDirection, s.arabic ? .rightToLeft : .leftToRight)
+                .padding(.trailing, 16)
             }
+            .environment(\.layoutDirection, .leftToRight)
             .frame(maxHeight: .infinity)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .padding(.horizontal, -16)
             WWeek(s: s, height: 30)
             if let r = s.lastRecord {
                 HStack(spacing: 6) {
@@ -162,7 +183,7 @@ struct TodayWidgetView: View {
 
     private var circular: some View {
         Gauge(value: min(1, s.progress)) {
-            Image(systemName: "dumbbell.fill")
+            AzmMark(size: 12)
         } currentValueLabel: {
             Text(verbatim: "\(Int((s.progress * 100).rounded()))")
         }
@@ -173,13 +194,13 @@ struct TodayWidgetView: View {
     private var rectangular: some View {
         VStack(alignment: .leading, spacing: 1) {
             HStack(spacing: 4) {
-                Image(systemName: s.today == nil || s.trainedToday ? "moon.zzz.fill" : "dumbbell.fill").font(.system(size: 11))
+                AzmMark(size: 13)
                 Text(caption).font(WS.body(11, ar: s.arabic, bold: true)).lineLimit(1)
             }
             .widgetAccentable()
-            Text((s.today ?? s.next)?.title ?? "").font(WS.display(15, ar: s.arabic)).lineLimit(1)
-            if let d = s.today ?? s.next {
-                Text(verbatim: "\(d.moves) " + s.t("تمارين", "moves") + " · \(d.minutes) " + s.t("د", "min"))
+            Text(s.lead?.title ?? "").font(WS.display(15, ar: s.arabic)).lineLimit(1)
+            if let d = s.lead {
+                Text(verbatim: [d.amount.map { $0 + " " + (d.unit ?? "") }, "\(d.minutes) " + s.t("د", "min")].compactMap { $0 }.joined(separator: " · "))
                     .font(WS.body(11, ar: s.arabic)).lineLimit(1)
             }
         }
@@ -202,34 +223,37 @@ struct TodayWidgetView: View {
         return s.t("راحة · التالي \(s.nextWeekday)", "Rest · next \(s.nextWeekday)")
     }
 
-    private func dayBlock(compact: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(caption).font(WS.body(10, ar: s.arabic, bold: true)).foregroundStyle(WS.tealDeep).lineLimit(1)
-            Text((s.today ?? s.next)?.title ?? "").font(WS.display(compact ? 17 : 20, ar: s.arabic)).foregroundStyle(WS.ink)
-                .lineLimit(2).minimumScaleFactor(0.8)
-            if let d = s.today ?? s.next {
-                Text(verbatim: "\(d.moves) " + s.t("تمارين", "moves") + " · \(d.minutes) " + s.t("د", "min"))
-                    .font(WS.body(10, ar: s.arabic)).foregroundStyle(WS.muted)
-            }
+    /// The day's bar. Until the app has drawn it, the workout's photo stands in.
+    @ViewBuilder private var stage: some View {
+        if let art = ToolArt.image(s.lead?.art, dark: scheme == .dark) {
+            // The object is physical: it is not mirrored in Arabic, and it always comes in from the widget's left edge.
+            Image(uiImage: art).resizable().scaledToFit()
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .environment(\.layoutDirection, .leftToRight)
+                .accessibilityHidden(true)
+        } else if let name = s.lead?.image, let photo = UIImage(named: name + ".jpg") {
+            Image(uiImage: photo).resizable().scaledToFill()
+                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                .mask(LinearGradient(colors: [.black, .black, .clear], startPoint: .top, endPoint: .bottom))
+                .accessibilityHidden(true)
         }
     }
 
-    private var photo: some View {
-        ZStack(alignment: .bottomLeading) {
-            if let name = (s.today ?? s.next)?.image, let img = UIImage(named: name + ".jpg") {
-                Image(uiImage: img).resizable().scaledToFill()
-                    .scaleEffect(x: s.arabic ? -1 : 1, y: 1)
-            } else {
-                WS.coral.opacity(0.25)
+    @ViewBuilder private func amount(_ size: CGFloat) -> some View {
+        if let day = s.lead, let value = day.amount {
+            HStack(alignment: .lastTextBaseline, spacing: 3) {
+                Text(verbatim: value).font(WS.number(size)).foregroundStyle(WS.ink)
+                Text(day.unit ?? "").font(WS.body(size * 0.36, ar: s.arabic, bold: true)).foregroundStyle(WS.muted)
             }
-            if family == .systemMedium {
-                LinearGradient(colors: [.clear, .black.opacity(0.5)], startPoint: .center, endPoint: .bottom)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(caption).font(WS.body(10, ar: s.arabic, bold: true)).foregroundStyle(.white.opacity(0.9)).lineLimit(1)
-                    Text((s.today ?? s.next)?.title ?? "").font(WS.display(18, ar: s.arabic)).foregroundStyle(.white).lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-                .padding(12)
+            .lineLimit(1).minimumScaleFactor(0.7)
+        }
+    }
+
+    @ViewBuilder private var streak: some View {
+        if s.streak > 0 {
+            HStack(spacing: 3) {
+                Image(systemName: "flame.fill").font(.system(size: 10)).foregroundStyle(WS.coral)
+                Text(verbatim: "\(s.streak)").font(WS.number(11)).foregroundStyle(WS.ink)
             }
         }
     }

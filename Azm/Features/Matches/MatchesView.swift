@@ -52,13 +52,13 @@ struct MatchesView: View {
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(T("المباريات", "Matches"))
-                    .font(AzmFont.display(22, .bold))
+                    .font(AzmFont.display(30, .bold))
                     .foregroundStyle(UF.ink)
                     .accessibilityAddTraits(.isHeader)
                 Text(updatedLine)
-                    .font(AzmFont.body(11))
+                    .font(AzmFont.body(13))
                     .foregroundStyle(matches.failed || (matches.isStale && matches.anyLive) ? AzmColor.coralText : UF.muted)
-                    .lineLimit(1)
+                    .lineLimit(2)
             }
             Spacer()
             if matches.loading {
@@ -181,7 +181,7 @@ struct MatchesView: View {
             .buttonStyle(UFPressStyle(scale: 0.98))
             .padding(.horizontal, AzmMetric.gutter)
         } else {
-            Section(title: T("فرقي", "My teams"), symbol: "star.fill", tint: AzmColor.gold,
+            Section(title: T("فرقي", "My teams"), symbol: "star.fill", tint: AzmColor.gold, iconTint: AzmColor.onAccent,
                     action: T("تعديل", "Edit"), onAction: { picking = true }) {
                 if mine.isEmpty {
                     Text(T("لا مباريات لفرقك هذا الأسبوع", "No matches for your teams this week"))
@@ -239,6 +239,7 @@ private struct Section<Content: View>: View {
     var title: String
     var symbol: String
     var tint: Color
+    var iconTint: Color = .white
     var live = false
     var action: String? = nil
     var onAction: (() -> Void)? = nil
@@ -249,7 +250,7 @@ private struct Section<Content: View>: View {
             HStack(spacing: 8) {
                 Image(systemName: symbol)
                     .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(iconTint)
                     .frame(width: 22, height: 22)
                     .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(tint))
                     .accessibilityHidden(true)
@@ -296,12 +297,12 @@ private struct Chip: View {
                 if let count, count > 0 {
                     Text(verbatim: "\(count)")
                         .font(AzmFont.number(10, .semibold))
-                        .foregroundStyle(on ? AzmColor.tealDeep : UF.muted)
+                        .foregroundStyle(on ? (quiet ? UF.accent : AzmColor.onAccent) : UF.muted)
                         .padding(.horizontal, 5).frame(minWidth: 16, minHeight: 16)
-                        .background(Capsule().fill(on ? Color.white : AzmColor.track))
+                        .background(Capsule().fill(on ? (quiet ? AzmColor.card : AzmColor.onAccent.opacity(0.18)) : AzmColor.track))
                 }
             }
-            .foregroundStyle(on ? (quiet ? UF.accent : .white) : UF.ink.opacity(0.8))
+            .foregroundStyle(on ? (quiet ? UF.accent : AzmColor.onAccent) : UF.ink.opacity(0.8))
             .padding(.horizontal, 12)
             .frame(height: 32)
             .background {

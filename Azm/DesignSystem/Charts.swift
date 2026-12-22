@@ -32,7 +32,7 @@ struct WeekBars: View {
                         if i == highlight { Circle().fill(tint).frame(width: 22, height: 22) }
                         Text(labels[i])
                             .font(AzmFont.body(10, i == highlight ? .bold : .medium))
-                            .foregroundStyle(i == highlight ? .white : UF.muted)
+                            .foregroundStyle(i == highlight ? AzmColor.onAccent : UF.muted)
                     }
                     .frame(height: 22)
                 }
@@ -186,7 +186,7 @@ struct MiniBars: View {
 struct DayBars: View {
     var values: [Double]
     var labels: [String]
-    var tint: Color = AzmColor.coral
+    var tint: Color = AzmColor.teal
     var format: (Double) -> String
     @Binding var selected: Int
 

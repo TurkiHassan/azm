@@ -19,7 +19,6 @@ struct WorkoutsView: View {
     @State private var exerciseQuery = ""
     @State private var equipment: String?
     @State private var kind: RoutineKind?
-    @FocusState private var searching: Bool
 
     private var query: Binding<String> {
         scope == .routines ? $routineQuery : $exerciseQuery
@@ -60,26 +59,24 @@ struct WorkoutsView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 14) {
-                Text(T("التمارين", "Training"))
-                    .font(AzmFont.display(30, .bold))
-                    .foregroundStyle(UF.ink)
-                    .accessibilityAddTraits(.isHeader)
-                Picker(T("نوع المحتوى", "Training content"), selection: $scope) {
-                    ForEach(Scope.allCases, id: \.self) { item in Text(item.title).tag(item) }
+                HStack {
+                    Text(T("التمارين", "Training")).font(AzmFont.display(30)).foregroundStyle(UF.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    SoftIconButton(symbol: "calendar", label: T("خطط التدريب", "Training plans")) { router.open(.plans) }
+                    SoftIconButton(symbol: "plus", label: T("أنشئ تمرينًا", "New workout")) {
+                        router.open(.editRoutine(.blank(name: "")))
+                    }
                 }
-                .pickerStyle(.segmented)
-                .controlSize(.large)
-                .frame(minHeight: AzmMetric.touchTarget)
-                .onChange(of: scope) { _, _ in
-                    searching = false
-                    Feedback.play(.select)
-                }
-
-                search
+                AzmSegments(choices: Scope.allCases, selection: $scope, title: \.title)
+                AzmSearchField(placeholder: scope == .routines ? T("ابحث في جلسات التدريب", "Search workouts")
+                               : T("ابحث باسم الحركة أو العضلة", "Search by exercise or muscle"), text: query)
+                    .id(scope)
                 if scope == .routines {
                     chips
                     if routineQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && kind == nil {
                         planBanner
+                        ListenCard()
                     }
                     routineResults
                 } else {
@@ -187,35 +184,6 @@ struct WorkoutsView: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var search: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(UF.muted)
-            TextField(scope == .routines ? T("ابحث في جلسات التدريب", "Search workout sessions")
-                      : T("ابحث باسم الحركة أو العضلة", "Search by exercise or muscle"), text: query)
-                .font(AzmFont.body(15))
-                .foregroundStyle(UF.ink)
-                .focused($searching)
-                .submitLabel(.search)
-                .onSubmit { searching = false }
-            if !query.wrappedValue.isEmpty {
-                Button {
-                    query.wrappedValue = ""
-                    Feedback.play(.tap)
-                } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(UF.muted)
-                        .frame(width: AzmMetric.touchTarget, height: AzmMetric.touchTarget)
-                }
-                .accessibilityLabel(T("مسح البحث", "Clear search"))
-            }
-        }
-        .padding(.horizontal, 14)
-        .frame(minHeight: 52)
-        .background(Capsule().fill(AzmColor.card.opacity(0.75)))
-        .overlay(Capsule().strokeBorder(searching ? AzmColor.teal : UF.line, lineWidth: searching ? 1.5 : 0.75))
-        .shadow(color: AzmColor.shadow.opacity(0.06), radius: 10, y: 5)
-        .animation(UFMotion.snappy, value: searching)
-    }
-
     private var chips: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
@@ -236,19 +204,19 @@ struct WorkoutsView: View {
             router.open(.plans)
         } label: {
             HStack(spacing: 12) {
-                IconTile(symbol: "calendar", tint: AzmColor.tealDeep, fill: AzmColor.tealSoft, size: 42)
+                IconTile(symbol: "calendar", tint: UF.accent, fill: AzmColor.tealSoft, size: 46)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(T("خطتك: \(store.plan.title)", "Your plan: \(store.plan.title)"))
+                    Text(store.plan.title)
                         .font(AzmFont.body(15, .semibold)).foregroundStyle(UF.ink)
                         .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     Text(T("\(store.plan.daysPerWeek) أيام في الأسبوع", "\(store.plan.daysPerWeek) days a week"))
                         .font(AzmFont.body(12)).foregroundStyle(UF.muted).lineLimit(1)
                 }
                 Spacer(minLength: 4)
-                Text(T("تغيير", "Change"))
+                Text(T("تغيير الخطة", "Change plan"))
                     .font(AzmFont.body(13, .semibold)).foregroundStyle(UF.accent)
             }
-            .softCard(padding: 14, radius: 16)
+            .softCard(padding: 14, radius: 18)
         }
         .buttonStyle(UFPressStyle(scale: 0.98))
     }
@@ -267,7 +235,8 @@ struct RoutineCard: View {
         } label: {
             HStack(spacing: 12) {
                 RoutineArt(name: routine.image, mirrorsInRTL: false)
-                    .frame(width: 78, height: 76)
+                    .frame(width: 90, height: 92)
+                    .saturation(AzmTheme.isProStyle ? 0 : 1)
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading, spacing: 4) {
                     if inPlan {
@@ -276,7 +245,7 @@ struct RoutineCard: View {
                             .foregroundStyle(UF.accent)
                     }
                     Text(routine.title)
-                        .font(AzmFont.display(18, .bold))
+                        .font(AzmFont.display(22, .bold))
                         .foregroundStyle(UF.ink)
                     Text(T("نحو \(routine.minutes) د · \(routine.slots.count) حركات",
                            "About \(routine.minutes) min · \(routine.slots.count) exercises"))

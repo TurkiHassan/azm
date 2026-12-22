@@ -19,25 +19,29 @@ struct RoutineEditorView: View {
 
     private var dirty: Bool { draft != original || name != original.title }
 
+    private var canSave: Bool {
+        dirty && !draft.slots.isEmpty && !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
                     SoftIconButton(symbol: "chevron.backward", label: T("رجوع", "Back")) { dismiss() }
-                    Text(original.isCustom ? T("يومك", "Your day") : T("تعديل اليوم", "Edit day"))
+                    Text(original.title.isEmpty ? T("تمرين جديد", "New workout") : T("تعديل التمرين", "Edit workout"))
                         .font(AzmFont.display(20, .bold)).foregroundStyle(UF.ink)
                     Spacer()
                     Button { save() } label: {
-                        Text(T("حفظ", "Save")).font(AzmFont.body(15, .bold)).foregroundStyle(.white)
+                        Text(T("حفظ", "Save")).font(AzmFont.body(15, .bold)).foregroundStyle(canSave ? AzmColor.onAccent : UF.muted)
                             .padding(.horizontal, 18).frame(height: 40)
-                            .background(Capsule().fill(dirty ? AzmColor.tealDeep : UF.muted.opacity(0.4)))
+                            .background(Capsule().fill(canSave ? AzmColor.tealDeep : AzmColor.track))
                             .frame(minHeight: 44)
                     }
-                    .disabled(!dirty || draft.slots.isEmpty)
+                    .disabled(!canSave)
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
-                    TextField(T("اسم اليوم", "Day name"), text: $name)
+                    TextField(T("اسم التمرين", "Workout name"), text: $name)
                         .font(AzmFont.display(22, .bold)).foregroundStyle(UF.ink)
                         .submitLabel(.done)
                     Rectangle().fill(UF.line).frame(height: 0.75)

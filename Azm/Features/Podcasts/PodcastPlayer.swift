@@ -60,6 +60,7 @@ final class PodcastPlayer {
 
     func play(_ ep: Episode) {
         if episode?.id == ep.id {
+            if !isPlaying || failure != nil { showFull = true }
             if failure != nil { retry() } else { toggle() }
             return
         }
@@ -73,6 +74,7 @@ final class PodcastPlayer {
         loadArtwork(ep.artwork)
         setRemoteEnabled(true)
         publishNowPlaying()
+        showFull = true
     }
 
     /// Builds a fresh item for the current episode at the saved position (a failed item can't

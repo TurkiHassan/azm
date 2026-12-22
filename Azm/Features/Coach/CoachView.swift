@@ -142,7 +142,7 @@ struct CoachView: View {
     private var intro: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
-                IconTile(symbol: "sparkles", tint: .white, fill: AzmColor.tealDeep, size: 46)
+                IconTile(symbol: "sparkles", tint: AzmColor.onAccent, fill: AzmColor.tealDeep, size: 46)
                 Text(T("أقرأ تمارينك وأوزانك وأرقامك القياسية وغذاءك من سجلك، وأجيب منها.",
                        "I read your workouts, weights, records and food from your log, and answer from them."))
                     .font(AzmFont.body(14)).foregroundStyle(UF.ink)
@@ -174,7 +174,7 @@ struct CoachView: View {
             if m.fromUser { Spacer(minLength: 40) }
             Text(m.fromUser ? AttributedString(m.text) : Self.render(m.text))
                 .font(AzmFont.body(15)).lineSpacing(4)
-                .foregroundStyle(m.fromUser ? .white : (m.failed ? AzmColor.coralText : UF.ink))
+                .foregroundStyle(m.fromUser ? AzmColor.onAccent : (m.failed ? AzmColor.coralText : UF.ink))
                 .textSelection(.enabled)
                 .padding(.horizontal, 14).padding(.vertical, 10)
                 .background {
@@ -214,7 +214,7 @@ struct CoachView: View {
                 .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(AzmColor.card.opacity(0.9)))
             Button { send(input) } label: {
                 Image(systemName: streaming ? "ellipsis" : "arrow.up")
-                    .font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                    .font(.system(size: 16, weight: .bold)).foregroundStyle(canSend ? AzmColor.onAccent : .white)
                     .frame(width: 44, height: 44)
                     .background(Circle().fill(canSend ? AzmColor.tealDeep : UF.muted.opacity(0.35)))
                     .symbolEffect(.pulse, isActive: streaming)
@@ -297,7 +297,7 @@ struct CoachView: View {
     private var unavailable: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 10) {
-                IconTile(symbol: "sparkles", tint: .white, fill: AzmColor.tealDeep, size: 52)
+                IconTile(symbol: "sparkles", tint: AzmColor.onAccent, fill: AzmColor.tealDeep, size: 52)
                 Text(unavailableTitle).font(AzmFont.display(22, .bold)).foregroundStyle(UF.ink)
                 Text(unavailableBody).font(AzmFont.body(14)).foregroundStyle(UF.muted).lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)

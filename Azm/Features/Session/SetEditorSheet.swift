@@ -8,6 +8,11 @@ struct SetEditorSheet: View {
     @Environment(AzmStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
+    private var hasFollowingWork: Bool {
+        guard let sets = store.session?.entries[safe: entry]?.sets else { return false }
+        return sets.dropFirst(set + 1).contains { !$0.warmup && !$0.done }
+    }
+
     private var logged: LoggedSet? {
         guard let w = store.session, w.entries.indices.contains(entry), w.entries[entry].sets.indices.contains(set) else { return nil }
         return w.entries[entry].sets[set]
@@ -15,48 +20,63 @@ struct SetEditorSheet: View {
     private var exercise: Exercise? { store.session?.entries[safe: entry].flatMap { Catalogue.exercise($0.exerciseID) } }
 
     var body: some View {
-        VStack(spacing: 20) {
-            if let s = logged, let ex = exercise {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(ex.title).font(AzmFont.display(18, .bold)).foregroundStyle(UF.ink).lineLimit(1)
-                        Text(s.warmup ? T("مجموعة إحماء", "Warm-up set") : T("مجموعة عمل", "Work set"))
-                            .font(AzmFont.body(12)).foregroundStyle(UF.muted)
+        ScrollView {
+            VStack(spacing: 16) {
+                if let s = logged, let ex = exercise {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(ex.title).font(AzmFont.display(20)).foregroundStyle(UF.ink).lineLimit(2)
+                            Text(s.warmup ? T("مجموعة إحماء", "Warm-up set") : T("مجموعة عمل", "Work set"))
+                                .font(AzmFont.body(12)).foregroundStyle(UF.muted)
+                        }
+                        Spacer()
+                        Button { dismiss() } label: {
+                            Text(T("تم", "Done")).font(AzmFont.body(15, .bold)).foregroundStyle(UF.accent).frame(minWidth: 44, minHeight: 44)
+                        }
+                        .accessibilityIdentifier("set.done")
                     }
-                    Spacer()
-                    Button { dismiss() } label: {
-                        Text(T("تم", "Done")).font(AzmFont.body(15, .bold)).foregroundStyle(UF.accent).frame(minWidth: 44, minHeight: 44)
+                    if s.seconds == nil {
+                        if ex.increment > 0 || s.weight > 0 {
+                            stepper(T("الوزن", "Weight"), value: Fmt.kg(s.weight), unit: T("كجم", "kg"),
+                                    minus: { store.updateSet(entry: entry, set: set, weight: s.weight - max(1, ex.increment)) },
+                                    plus: { store.updateSet(entry: entry, set: set, weight: s.weight + max(1, ex.increment)) })
+                        }
+                        stepper(T("التكرارات", "Reps"), value: "\(s.reps)", unit: nil,
+                                minus: { store.updateSet(entry: entry, set: set, reps: s.reps - 1) },
+                                plus: { store.updateSet(entry: entry, set: set, reps: s.reps + 1) })
+                        if ex.isBarbell && s.weight >= Plates.bar { PlateView(total: s.weight) }
+                    } else if let seconds = s.seconds {
+                        stepper(T("المدة", "Time"), value: Fmt.clock(seconds), unit: nil,
+                                minus: { store.updateSet(entry: entry, set: set, seconds: seconds - 1) },
+                                plus: { store.updateSet(entry: entry, set: set, seconds: seconds + 1) })
                     }
-                }
-                if s.seconds == nil {
-                    if ex.increment > 0 || s.weight > 0 {
-                        stepper(T("الوزن", "Weight"), value: Fmt.kg(s.weight), unit: T("كجم", "kg"),
-                                minus: { store.updateSet(entry: entry, set: set, weight: s.weight - max(1, ex.increment)) },
-                                plus: { store.updateSet(entry: entry, set: set, weight: s.weight + max(1, ex.increment)) })
-                    }
-                    stepper(T("التكرارات", "Reps"), value: "\(s.reps)", unit: nil,
-                            minus: { store.updateSet(entry: entry, set: set, reps: s.reps - 1) },
-                            plus: { store.updateSet(entry: entry, set: set, reps: s.reps + 1) })
-                    if ex.isBarbell { PlateView(total: s.weight) }
-                } else {
-                    Text(T("التمارين الموقوتة تُسجَّل بمدتها المستهدفة.", "Timed moves are logged at their target time."))
-                        .font(AzmFont.body(14)).foregroundStyle(UF.muted)
-                }
-                Spacer(minLength: 0)
-                if !s.warmup {
-                    Button(role: .destructive) {
-                        store.removeSet(entry: entry, set: set)
-                        Feedback.play(.fall)
-                        dismiss()
-                    } label: {
-                        Text(T("حذف المجموعة", "Delete set")).font(AzmFont.body(14, .medium)).foregroundStyle(AzmColor.coralText)
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                    Spacer(minLength: 0)
+                    if !s.warmup {
+                        if hasFollowingWork {
+                            Button {
+                                store.copyToRemainingSets(entry: entry, from: set)
+                                Feedback.play(.confirm)
+                                dismiss()
+                            } label: {
+                                Label(T("طبّق على المجموعات التالية", "Apply to remaining sets"), systemImage: "square.on.square")
+                            }
+                            .buttonStyle(AzmButtonStyle(tone: .quiet, height: 50))
+                            .accessibilityIdentifier("set.apply")
+                        }
+                        Button(role: .destructive) {
+                            store.removeSet(entry: entry, set: set)
+                            Feedback.play(.fall)
+                            dismiss()
+                        } label: {
+                            Text(T("حذف المجموعة", "Delete set")).font(AzmFont.body(14, .medium)).foregroundStyle(AzmColor.coralText)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
                     }
                 }
             }
+            .padding(AzmMetric.gutter)
+            .padding(.top, 14)
         }
-        .padding(AzmMetric.gutter)
-        .padding(.top, 14)
         .background(AzmBackground(tone: .cool))
     }
 
@@ -67,12 +87,12 @@ struct SetEditorSheet: View {
             HStack(spacing: 4) {
                 round("minus", T("أنقص", "Decrease"), minus)
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Text(verbatim: value).font(AzmFont.number(28, .semibold)).foregroundStyle(UF.ink)
+                    Text(verbatim: value).font(AzmFont.number(24, .semibold)).foregroundStyle(UF.ink)
                         .contentTransition(.numericText())
                         .monospacedDigit()
                     if let unit { Text(unit).font(AzmFont.body(12)).foregroundStyle(UF.muted) }
                 }
-                .frame(minWidth: 96)
+                .frame(minWidth: 80)
                 round("plus", T("زِد", "Increase"), plus)
             }
             .environment(\.layoutDirection, .leftToRight)
@@ -95,7 +115,7 @@ struct SetEditorSheet: View {
     }
 }
 
-/// The bar with its plates for one side, coloured like competition plates, heights to scale.
+/// The bar itself, plates sliding on as the weight changes, with what goes on each side in words.
 struct PlateView: View {
     var total: Double
 
@@ -109,20 +129,10 @@ struct PlateView: View {
                     .font(AzmFont.number(13, .semibold)).foregroundStyle(UF.ink)
                     .environment(\.layoutDirection, .leftToRight)
             }
-            HStack(spacing: 2) {
-                Capsule().fill(Color(hex: 0x9AA3A0)).frame(width: 46, height: 8)
-                RoundedRectangle(cornerRadius: 2).fill(Color(hex: 0x7C8582)).frame(width: 8, height: 26)
-                ForEach(Array(plates.enumerated()), id: \.offset) { _, p in
-                    RoundedRectangle(cornerRadius: 3, style: .continuous)
-                        .fill(color(p))
-                        .frame(width: p >= 10 ? 13 : 9, height: height(p))
-                        .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(.white.opacity(0.25), lineWidth: 0.75))
-                }
-                Capsule().fill(Color(hex: 0x9AA3A0)).frame(width: 26, height: 8)
-                Spacer(minLength: 0)
-            }
-            .frame(height: 96)
-            .environment(\.layoutDirection, .leftToRight)
+            ToolStage(load: .bar(total))
+                .frame(height: AzmMetric.editorStage)
+                .environment(\.layoutDirection, .leftToRight)
+                .accessibilityHidden(true)
             if left > 0.01 {
                 Text(T("يتبقى \(Fmt.kg(left)) كجم لا تكفيها الأقراص المتاحة", "\(Fmt.kg(left)) kg can't be made with standard plates"))
                     .font(AzmFont.body(11)).foregroundStyle(AzmColor.coralText)
@@ -130,25 +140,5 @@ struct PlateView: View {
         }
         .softCard(padding: 14, radius: 16)
         .accessibilityElement(children: .combine)
-    }
-
-    private func color(_ p: Double) -> Color {
-        switch p {
-        case 25: Color(hex: 0xD9483B)
-        case 20: Color(hex: 0x2F6FD0)
-        case 15: Color(hex: 0xE3B43A)
-        case 10: Color(hex: 0x3A9B5C)
-        case 5: Color(hex: 0xEDEDED)
-        default: Color(hex: 0x4A4F4D)
-        }
-    }
-
-    private func height(_ p: Double) -> CGFloat {
-        switch p {
-        case 25, 20, 15, 10: 92 - CGFloat(25 - p) * 1.2
-        case 5: 58
-        case 2.5: 46
-        default: 38
-        }
     }
 }

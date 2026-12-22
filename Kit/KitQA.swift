@@ -16,8 +16,21 @@ enum QA {
     }
     static func flag(_ f: String) -> Bool { ProcessInfo.processInfo.arguments.contains(f) }
     static var page: String? { value("-page") }
+    static var appearance: String? {
+        guard let v = value("-scheme") else { return nil }
+        switch v.lowercased() {
+        case "prostyle": return "proStyle"
+        case "dark": return "dark"
+        case "light": return "light"
+        default: return nil
+        }
+    }
     static var scheme: ColorScheme? {
-        switch value("-scheme") { case "dark": .dark; case "light": .light; default: nil }
+        switch appearance {
+        case "dark", "proStyle": .dark
+        case "light": .light
+        default: nil
+        }
     }
     /// Stand-ins for the notch and home indicator in the Mac window.
     static var top: CGFloat {

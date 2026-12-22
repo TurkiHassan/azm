@@ -22,7 +22,7 @@ struct PlansView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Button { router.open(.builder) } label: {
                     HStack(spacing: 12) {
-                        IconTile(symbol: "square.and.pencil", tint: .white, fill: AzmColor.tealDeep, size: 44)
+                        IconTile(symbol: "square.and.pencil", tint: AzmColor.onAccent, fill: AzmColor.tealDeep, size: 44)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(store.planID == Plan.customID ? T("عدّل خطتك الخاصة", "Edit your own plan") : T("ابنِ خطتك الخاصة", "Build your own plan"))
                                 .font(AzmFont.body(16, .bold)).foregroundStyle(UF.ink)
@@ -104,12 +104,11 @@ struct WeekStrip: View {
                 let on = schedule[wd] != nil
                 Text(Fmt.weekdayLetters[wd - 1])
                     .font(AzmFont.body(10, on ? .bold : .regular))
-                    .foregroundStyle(on ? .white : UF.muted)
+                    .foregroundStyle(on ? AzmColor.onAccent : UF.muted)
                     .frame(width: 26, height: 26)
-                    .background(Circle().fill(on ? AzmColor.teal : AzmColor.track.opacity(0.6)))
+                    .background(Circle().fill(on ? AzmColor.tealDeep : AzmColor.track.opacity(0.6)))
             }
         }
-        .environment(\.layoutDirection, .leftToRight)
         .accessibilityHidden(true)
     }
 }

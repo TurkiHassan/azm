@@ -217,17 +217,18 @@ struct UFSegmented<Value: Hashable>: View {
                     selection = option.value
                 } label: {
                     Text(option.title)
-                        .font(UFFont.label(12, selected ? .semibold : .medium))
+                        .font(UFFont.label(13, selected ? .semibold : .medium))
                         .tracking(UFFont.tracking(12))
-                        .foregroundStyle(selected ? (chrome ? palette.onAccent : UF.bg) : UF.muted)
+                        .foregroundStyle(selected ? (chrome ? palette.onAccent : UF.accentInk) : UF.muted)
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
+                        .padding(.horizontal, 4)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 38)
+                        .frame(minHeight: 44)
                         .background {
                             if selected {
                                 Capsule()
-                                    .fill(chrome ? AnyShapeStyle(palette.accentCap) : AnyShapeStyle(UF.ink))
+                                    .fill(chrome ? AnyShapeStyle(palette.accentCap) : AnyShapeStyle(UF.accentFill))
                                     .matchedGeometryEffect(id: "uf-thumb", in: thumb)
                                     .padding(.horizontal, 2)
                                     .padding(.vertical, 2)
@@ -880,6 +881,7 @@ struct UFDock<Tab: Hashable>: View {
         .overlay {
             GeometryReader { geo in
                 let slot = geo.size.width / CGFloat(tabs.count)
+                let reduceMotion = self.reduceMotion
                 Capsule()
                     .fill(UF.accentFill)
                     .keyframeAnimator(initialValue: CGFloat(5), trigger: tab) { view, width in

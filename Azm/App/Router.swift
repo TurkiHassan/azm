@@ -26,6 +26,7 @@ enum AzmTab: String, CaseIterable, Hashable {
 }
 
 enum Route: Hashable {
+    case history, records, day(Date), recap(UUID)
     case routine(String)
     case exercise(String)
     case plans
@@ -45,6 +46,7 @@ final class Router {
     var showLogFood = false
     var showWeigh = false
     var showSession = false
+    var pendingSummary: Workout?
     var finished: Workout?
     var zoomSource: String?
 
@@ -52,6 +54,8 @@ final class Router {
         switch QA.page {
         case "workouts", "library": tab = .workouts
         case "progress": tab = .progress
+        case "history": path = [.history]
+        case "records": path = [.records]
         case "matches": tab = .matches
         case "podcasts": path = [.podcasts]
         case "nutrition": tab = .nutrition
@@ -71,5 +75,10 @@ final class Router {
     func open(_ route: Route) {
         Feedback.play(.open)
         path.append(route)
+    }
+
+    func back(from route: Route) {
+        guard path.last == route else { return }
+        path.removeLast()
     }
 }

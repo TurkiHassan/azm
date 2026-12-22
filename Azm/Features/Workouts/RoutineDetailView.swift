@@ -8,22 +8,13 @@ struct RoutineDetailView: View {
     /// Always the latest version, so edits made in the editor show when you come back.
     private var routine: Routine { store.routine(initial.id) ?? initial }
     @Environment(Router.self) private var router
-    @Environment(\.dismiss) private var dismiss
     @State private var shown = false
     @State private var confirmReplace = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AzmMetric.sectionGap) {
-                HStack(spacing: 12) {
-                    SoftIconButton(symbol: "chevron.backward", label: T("رجوع", "Back")) { dismiss() }
-                    Spacer()
-                    SoftIconButton(symbol: "slider.horizontal.3", label: T("تعديل التمارين والمجموعات", "Edit moves and sets")) {
-                        router.open(.editRoutine(routine))
-                    }
-                }
                 hero.ufLift(shown, delay: 0.02)
-                facts.ufRise(shown, delay: 0.08)
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(T("الحركات (\(routine.slots.count))", "Exercises (\(routine.slots.count))"))
@@ -52,10 +43,11 @@ struct RoutineDetailView: View {
                       : T("ابدأ التمرين", "Start workout"), systemImage: "play.fill")
             }
             .buttonStyle(.azm)
+            .accessibilityIdentifier("routine.start")
             .padding(.horizontal, AzmMetric.gutter)
             .padding(.bottom, 8)
             .background(alignment: .bottom) {
-                LinearGradient(colors: [Color.clear, UF.bg.opacity(0.9)], startPoint: .top, endPoint: .center)
+                LinearGradient(colors: [Color.clear, UF.bg], startPoint: .top, endPoint: .center)
                     .frame(height: 110).ignoresSafeArea()
                     .allowsHitTesting(false)
             }
@@ -63,7 +55,7 @@ struct RoutineDetailView: View {
         .qaInsets()
         .onFirstAppear { shown = true }
         .confirmationDialog(T("لديك تمرين آخر لم ينتهِ", "Another workout is still running"), isPresented: $confirmReplace, titleVisibility: .visible) {
-            Button(T("أنهِ السابق وابدأ هذا", "Discard it and start this one"), role: .destructive) {
+            Button(T("احذف السابق وابدأ هذا", "Discard it and start this one"), role: .destructive) {
                 store.discardSession()
                 begin()
             }
@@ -73,50 +65,51 @@ struct RoutineDetailView: View {
     }
 
     private var hero: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            RoutineArt(name: routine.header)
-                .frame(height: 152)
-                .clipped()
-            VStack(alignment: .leading, spacing: 3) {
-                Text(routine.kind.title)
-                    .font(AzmFont.body(13, .semibold)).foregroundStyle(UF.accent)
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                SoftIconButton(symbol: "chevron.backward", label: T("رجوع", "Back")) {
+                    router.back(from: .routine(initial.id))
+                }
+                Spacer()
+                SoftIconButton(symbol: "slider.horizontal.3", label: T("تعديل التمارين والمجموعات", "Edit moves and sets")) {
+                    router.open(.editRoutine(routine))
+                }
+            }
+            .padding(10)
+            Spacer(minLength: 64)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(routine.kind.title + " · " + routine.level.title)
+                    .font(AzmFont.body(14, .semibold)).foregroundStyle(AzmColor.heroCaption)
                 Text(routine.title)
-                    .font(AzmFont.display(27, .bold)).foregroundStyle(UF.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
+                    .font(AzmFont.display(34, .bold)).foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 16) { facts }
+                    VStack(alignment: .leading, spacing: 8) { facts }
+                }
+                .font(AzmFont.body(14, .semibold)).foregroundStyle(.white.opacity(0.9))
+                .padding(.top, 6)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20).padding(.bottom, 20)
         }
-        .softCard(padding: 0, radius: 16, lifted: true)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .frame(maxWidth: .infinity, minHeight: 264, alignment: .bottomLeading)
+        .background {
+            RoutineArt(name: routine.header)
+                .saturation(AzmTheme.isProStyle ? 0 : 0.9)
+                .overlay(LinearGradient(stops: [
+                    .init(color: .clear, location: 0.16),
+                    .init(color: AzmColor.heroShade.opacity(0.72), location: 0.57),
+                    .init(color: AzmColor.heroShade, location: 1)
+                ], startPoint: .top, endPoint: .bottom))
+        }
+        .clipShape(RoundedRectangle(cornerRadius: AzmMetric.hero))
+        .overlay(RoundedRectangle(cornerRadius: AzmMetric.hero).strokeBorder(.white.opacity(0.12)))
     }
 
-    private var facts: some View {
-        HStack(spacing: 0) {
-            fact(T("مدة تقديرية", "Est. duration"), "\(routine.minutes)", T("د", "min"))
-            divider
-            fact(T("سعرات تقديرية", "Est. calories"), "\(routine.kcal)", T("سعرة", "kcal"))
-            divider
-            fact(T("المستوى", "Level"), routine.level.title, nil)
-        }
-        .softCard(padding: 10, radius: AzmMetric.tile)
-    }
-
-    private var divider: some View { Rectangle().fill(UF.line).frame(width: 1, height: 34) }
-
-    private func fact(_ title: String, _ value: String, _ unit: String?) -> some View {
-        VStack(spacing: 4) {
-            Text(title).font(AzmFont.body(12)).foregroundStyle(UF.muted)
-                .multilineTextAlignment(.center)
-            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                Text(verbatim: value).font(unit == nil ? AzmFont.body(16, .semibold) : AzmFont.number(18, .semibold)).foregroundStyle(UF.ink)
-                if let unit { Text(unit).font(AzmFont.body(11)).foregroundStyle(UF.muted) }
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
+    @ViewBuilder private var facts: some View {
+        Label(T("نحو \(routine.minutes) د", "~\(routine.minutes) min"), systemImage: "timer")
+        Label(T("نحو \(routine.kcal) سعرة", "~\(routine.kcal) kcal"), systemImage: "flame")
+        Label(T("\(routine.slots.reduce(0) { $0 + $1.sets }) مجموعة", "\(routine.slots.reduce(0) { $0 + $1.sets }) sets"), systemImage: "square.stack")
     }
 
     private func start() {
@@ -148,7 +141,7 @@ struct SlotRow: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(exercise.title)
                         .font(AzmFont.body(15, .semibold)).foregroundStyle(UF.ink)
-                        .lineLimit(2).minimumScaleFactor(0.9)
+                        .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(verbatim: setsLine)
                         .font(AzmFont.body(12)).foregroundStyle(UF.muted)
@@ -169,6 +162,7 @@ struct SlotRow: View {
                 Image(systemName: "chevron.forward").font(.system(size: 12, weight: .semibold)).foregroundStyle(UF.muted)
             }
             .softCard(padding: 10, radius: 16)
+            .contentShape(Rectangle())
         }
         .buttonStyle(UFPressStyle(scale: 0.98))
     }

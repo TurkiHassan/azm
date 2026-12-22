@@ -88,7 +88,7 @@ struct PlanDraftSheet: View {
             }
             Button { generate() } label: {
                 HStack(spacing: 10) {
-                    if working { ProgressView().tint(.white) }
+                    if working { ProgressView().tint(AzmColor.onAccent) }
                     Text(working ? T("يكتب المدرّب خطتك…", "Your coach is writing…") : T("اكتب لي الخطة", "Write my plan"))
                 }
             }

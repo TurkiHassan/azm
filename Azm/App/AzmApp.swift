@@ -9,7 +9,9 @@ struct AzmApp: App {
 
     init() {
         AzmTheme.configureWorld()
-        _ = Locale_.shared // resolve the language (and -lang) before any default copy is chosen
+        let locale = Locale_.shared // resolve the language (and -lang) before any default copy is chosen
+        locale.onAppearanceChange = { AzmTheme.apply(appearance: $0) }
+        AzmTheme.apply(appearance: locale.effectiveAppearance)
         KitSound.shared.palette = AzmTheme.soundPalette
         _store = State(initialValue: AzmStore())
     }

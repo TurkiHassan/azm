@@ -28,7 +28,7 @@ struct StrengthCard: View {
                                 .lineLimit(2).minimumScaleFactor(0.9)
                                 .fixedSize(horizontal: false, vertical: true)
                             if first > 0 {
-                                Text(verbatim: "+" + Fmt.kg((last - first).rounded()) + " " + T("كجم منذ البداية", "kg since start"))
+                                Text(verbatim: (last > first ? "+" : "") + Fmt.kg((last - first).rounded()) + " " + T("كجم منذ البداية", "kg since start"))
                                     .font(AzmFont.body(11)).foregroundStyle(UF.accent).lineLimit(1)
                             }
                         }

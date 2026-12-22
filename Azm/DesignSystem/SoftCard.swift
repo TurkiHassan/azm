@@ -13,18 +13,30 @@ struct SoftCardModifier: ViewModifier {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         content
             // Every card's inset is a fifth tighter than its call site asks: the app read too padded at 320 pt.
-            .padding(max(8, (padding * 0.8).rounded()))
+            .padding(padding == 0 ? 0 : max(8, (padding * 0.9).rounded()))
             .background {
-                shape.fill(AzmColor.card.opacity(scheme == .dark ? 0.86 : 0.74))
-                    .background(shape.fill(.ultraThinMaterial).opacity(scheme == .dark ? 0.5 : 0.9))
-                    .overlay {
-                        shape.strokeBorder(
-                            LinearGradient(colors: [Color.white.opacity(scheme == .dark ? 0.10 : 0.95), Color.white.opacity(0)],
-                                           startPoint: .top, endPoint: .center),
-                            lineWidth: 1)
-                    }
-                    .shadow(color: AzmColor.shadow.opacity(scheme == .dark ? 0.45 : (lifted ? 0.13 : 0.08)),
-                            radius: lifted ? 22 : 16, x: 0, y: lifted ? 14 : 8)
+                if AzmTheme.isProStyle {
+                    shape.fill(AzmColor.card.opacity(0.94))
+                        .overlay {
+                            shape.strokeBorder(
+                                LinearGradient(colors: [Color.white.opacity(0.09), UF.line.opacity(0.5)],
+                                               startPoint: .top, endPoint: .bottom),
+                                lineWidth: 1)
+                        }
+                        .shadow(color: Color.black.opacity(lifted ? 0.18 : 0),
+                                radius: lifted ? 22 : 14, x: 0, y: lifted ? 14 : 8)
+                } else {
+                    shape.fill(AzmColor.card.opacity(scheme == .dark ? 0.86 : 0.74))
+                        .background(shape.fill(.ultraThinMaterial).opacity(scheme == .dark ? 0.5 : 0.9))
+                        .overlay {
+                            shape.strokeBorder(
+                                LinearGradient(colors: [Color.white.opacity(scheme == .dark ? 0.10 : 0.95), Color.white.opacity(0)],
+                                               startPoint: .top, endPoint: .center),
+                                lineWidth: 1)
+                        }
+                        .shadow(color: AzmColor.shadow.opacity(scheme == .dark ? 0.45 : (lifted ? 0.09 : 0.035)),
+                                radius: lifted ? 22 : 16, x: 0, y: lifted ? 14 : 8)
+                }
             }
     }
 }
@@ -64,6 +76,7 @@ struct PresentedEnvironment: ViewModifier {
         content
             .environment(\.layoutDirection, locale.lang.direction)
             .environment(\.locale, Locale(identifier: locale.lang == .ar ? "ar_SA@numbers=latn" : "en_US"))
+            .preferredColorScheme(locale.schemeOverride)
             .tint(AzmColor.tealDeep)
     }
 }

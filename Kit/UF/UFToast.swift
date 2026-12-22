@@ -12,6 +12,7 @@ struct UFToastItem: Identifiable, Equatable {
 
 /// The toast lives in its own pass-through window above every full-screen
 /// flow, so a confirmation is never hidden behind the screen that caused it.
+@MainActor
 final class UFToastPresenter {
     static let shared = UFToastPresenter()
     private var window: UIWindow?

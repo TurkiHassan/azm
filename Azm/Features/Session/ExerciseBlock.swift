@@ -9,6 +9,7 @@ struct ExerciseBlock: View {
     var isExpanded: Bool
     var select: () -> Void
     var edit: (SessionView.SetRef) -> Void
+    var showGuide: (Exercise) -> Void
 
     @Environment(AzmStore.self) private var store
 
@@ -17,43 +18,46 @@ struct ExerciseBlock: View {
     var body: some View {
         if let ex = exercise {
             VStack(alignment: .leading, spacing: 12) {
-                Button(action: select) {
-                    HStack(spacing: 12) {
-                        ExerciseThumb(exercise: ex, size: isExpanded ? 56 : 44)
-                        VStack(alignment: .leading, spacing: 3) {
-                            if isCurrent && !entry.sets.allSatisfy(\.done) {
-                                Text(T("الحركة الحالية", "Current exercise"))
-                                    .font(AzmFont.body(11, .semibold))
-                                    .foregroundStyle(UF.accent)
+                HStack(spacing: 12) {
+                    GuideThumb(exercise: ex, size: isExpanded ? 56 : 44) { showGuide(ex) }
+                        .accessibilityIdentifier("list.guide")
+                    Button(action: select) {
+                        HStack(spacing: 12) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                if isCurrent && !entry.sets.allSatisfy(\.done) {
+                                    Text(T("الحركة الحالية", "Current exercise"))
+                                        .font(AzmFont.body(11, .semibold))
+                                        .foregroundStyle(UF.accent)
+                                }
+                                Text(ex.title)
+                                    .font(AzmFont.body(isExpanded ? 18 : 16, .semibold))
+                                    .foregroundStyle(UF.ink)
+                                Text(caption)
+                                    .font(AzmFont.body(13))
+                                    .foregroundStyle(UF.muted)
                             }
-                            Text(ex.title)
-                                .font(AzmFont.body(isExpanded ? 18 : 16, .semibold))
-                                .foregroundStyle(UF.ink)
-                            Text(caption)
-                                .font(AzmFont.body(13))
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 4)
+                            if !entry.sets.isEmpty && entry.sets.allSatisfy(\.done) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.system(size: 19, weight: .medium))
+                                    .foregroundStyle(UF.accent)
+                                    .accessibilityHidden(true)
+                            }
+                            Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                                .font(.system(size: 12, weight: .semibold))
                                 .foregroundStyle(UF.muted)
-                        }
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 4)
-                        if !entry.sets.isEmpty && entry.sets.allSatisfy(\.done) {
-                            Image(systemName: "checkmark.circle.fill")
-                                .font(.system(size: 19, weight: .medium))
-                                .foregroundStyle(UF.accent)
                                 .accessibilityHidden(true)
                         }
-                        Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(UF.muted)
-                            .accessibilityHidden(true)
+                        .frame(minHeight: AzmMetric.touchTarget)
+                        .contentShape(Rectangle())
                     }
-                    .frame(minHeight: AzmMetric.touchTarget)
-                    .contentShape(Rectangle())
+                    .buttonStyle(UFPressStyle(scale: 0.98))
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint(isExpanded ? T("يخفي مجموعات الحركة", "Hides exercise sets")
+                                                   : T("يعرض مجموعات الحركة", "Shows exercise sets"))
                 }
-                .buttonStyle(UFPressStyle(scale: 0.98))
-                .accessibilityElement(children: .combine)
-                .accessibilityHint(isExpanded ? T("يخفي مجموعات الحركة", "Hides exercise sets")
-                                               : T("يعرض مجموعات الحركة", "Shows exercise sets"))
                 if isExpanded {
                     if let lastPerformance {
                         Label(lastPerformance, systemImage: "clock.arrow.circlepath")
@@ -130,7 +134,7 @@ struct ExerciseBlock: View {
 
     private var recordHint: String? {
         guard let next = entry.sets.first(where: { !$0.done && !$0.warmup }) else { return nil }
-        var base = Records.baseline(entry.exerciseID, in: store.workouts)
+        var base = Records.baseline(entry.exerciseID, in: store.realWorkouts)
         entry.sets.filter(\.done).forEach { base.absorb($0) }
         return Records.hint(weight: next.weight, base: base)
     }
@@ -145,6 +149,33 @@ struct ExerciseBlock: View {
         .padding(.horizontal, 10).padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(AzmColor.tealSoft.opacity(0.55)))
+    }
+}
+
+/// The movement's picture while you train: a tap plays how it is done.
+struct GuideThumb: View {
+    var exercise: Exercise
+    var size: CGFloat
+    var open: () -> Void
+
+    var body: some View {
+        Button {
+            Feedback.play(.open)
+            open()
+        } label: {
+            ExerciseThumb(exercise: exercise, size: size)
+                .overlay(alignment: .bottomTrailing) {
+                    Image(systemName: "play.fill")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 20, height: 20)
+                        .background(Circle().fill(AzmColor.heroShade.opacity(0.88)))
+                        .padding(2)
+                }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(UFPressStyle(scale: 0.94))
+        .accessibilityLabel(T("طريقة أداء \(exercise.title)", "How to do \(exercise.title)"))
     }
 }
 
@@ -163,10 +194,10 @@ struct SetRowView: View {
             Group {
                 if set.warmup {
                     Image(systemName: "flame.fill").font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(set.done ? .white : AzmColor.amber)
+                        .foregroundStyle(set.done ? AzmColor.onAccent : AzmColor.amber)
                 } else {
                     Text(verbatim: number).font(AzmFont.number(13, .bold))
-                        .foregroundStyle(set.done ? .white : UF.ink)
+                        .foregroundStyle(set.done ? AzmColor.onAccent : UF.ink)
                 }
             }
             .frame(width: 30, height: 30)
@@ -201,9 +232,9 @@ struct SetRowView: View {
             Button(action: onTick) {
                 Image(systemName: "checkmark")
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(set.done ? .white : UF.muted.opacity(0.6))
+                    .foregroundStyle(set.done ? AzmColor.onAccent : UF.muted.opacity(0.6))
                     .frame(width: AzmMetric.touchTarget, height: AzmMetric.touchTarget)
-                    .background(Circle().fill(set.done ? AnyShapeStyle(LinearGradient(colors: [Color(hex: 0x2BB08F), Color(hex: 0x14836A)], startPoint: .top, endPoint: .bottom))
+                    .background(Circle().fill(set.done ? AnyShapeStyle(LinearGradient(colors: AzmColor.accentGradientColors, startPoint: .top, endPoint: .bottom))
                                                        : AnyShapeStyle(AzmColor.card)))
                     .overlay(Circle().strokeBorder(set.done ? Color.clear : UF.line, lineWidth: 1))
                     .shadow(color: set.done ? AzmColor.tealDeep.opacity(0.35) : .clear, radius: 8, y: 4)

@@ -12,6 +12,14 @@ struct NowPlayingView: View {
     @State private var notesOpen = false
 
     var body: some View {
+        content
+            .presentationDetents([.large])
+            .presentationDragIndicator(.visible)
+            .presentationContentInteraction(.resizes)
+    }
+
+    @ViewBuilder
+    private var content: some View {
         if let ep = player.episode {
             ScrollView {
                 VStack(spacing: 18) {
@@ -61,6 +69,13 @@ struct NowPlayingView: View {
                 .padding(.bottom, 30)
             }
             .scrollIndicators(.hidden)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                HStack {
+                    control("chevron.down", T("تصغير المشغّل", "Minimize player")) { dismiss() }
+                    Spacer()
+                }
+                .padding(.horizontal, 12)
+            }
             .background { backdrop(ep.artwork) }
             .environment(\.colorScheme, .dark)
         }

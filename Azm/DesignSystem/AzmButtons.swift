@@ -10,13 +10,14 @@ struct AzmButtonStyle: ButtonStyle {
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var scheme
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(AzmFont.body(17, .semibold))
             .lineLimit(1)
             .minimumScaleFactor(0.85)
-            .foregroundStyle(tone == .quiet ? UF.ink : .white)
+            .foregroundStyle(foreground)
             .padding(.horizontal, 22)
             .frame(maxWidth: expands ? .infinity : nil)
             .frame(height: height)
@@ -25,7 +26,7 @@ struct AzmButtonStyle: ButtonStyle {
                     .fill(fill)
                     .overlay {
                         Capsule(style: .continuous)
-                            .strokeBorder(LinearGradient(colors: [.white.opacity(tone == .quiet ? 0.9 : 0.35), .clear],
+                            .strokeBorder(LinearGradient(colors: [.white.opacity(strokeTopOpacity), .clear],
                                                          startPoint: .top, endPoint: .center), lineWidth: 1)
                     }
                     .shadow(color: shadow.opacity(configuration.isPressed ? 0.12 : 0.3),
@@ -39,18 +40,31 @@ struct AzmButtonStyle: ButtonStyle {
             .contentShape(Capsule())
     }
 
+    private var foreground: Color {
+        switch tone {
+        case .teal: AzmColor.onAccent
+        case .coral: .white
+        case .quiet: UF.ink
+        }
+    }
+
+    private var strokeTopOpacity: Double {
+        if tone == .quiet { return scheme == .dark ? 0.12 : 0.9 }
+        return AzmTheme.isProStyle && tone == .teal ? 0.25 : 0.35
+    }
+
     private var fill: AnyShapeStyle {
         switch tone {
-        case .teal: AnyShapeStyle(LinearGradient(colors: [Color(hex: 0x25A385), Color(hex: 0x117A62)], startPoint: .top, endPoint: .bottom))
-        case .coral: AnyShapeStyle(LinearGradient(colors: [Color(hex: 0xF3906F), Color(hex: 0xD9603F)], startPoint: .top, endPoint: .bottom))
+        case .teal: AnyShapeStyle(LinearGradient(colors: AzmColor.accentGradientColors, startPoint: .top, endPoint: .bottom))
+        case .coral: AnyShapeStyle(LinearGradient(colors: AzmColor.coralGradientColors, startPoint: .top, endPoint: .bottom))
         case .quiet: AnyShapeStyle(AzmColor.card)
         }
     }
 
     private var shadow: Color {
         switch tone {
-        case .teal: Color(hex: 0x14836A)
-        case .coral: Color(hex: 0xD9603F)
+        case .teal: AzmColor.tealDeep
+        case .coral: AzmColor.coral
         case .quiet: AzmColor.shadow
         }
     }
@@ -62,14 +76,14 @@ extension ButtonStyle where Self == AzmButtonStyle {
     static var azmQuiet: AzmButtonStyle { AzmButtonStyle(tone: .quiet) }
 }
 
-/// "Get started" with the white arrow disc riding inside the pill, like the reference.
+/// "Get started" with the contrasting arrow disc riding inside the pill, like the reference.
 struct ArrowPillLabel: View {
     var title: String
     var body: some View {
         HStack(spacing: 14) {
             Text(title)
             Circle()
-                .fill(.white)
+                .fill(AzmColor.onAccent)
                 .frame(width: 34, height: 34)
                 .overlay {
                     Image(systemName: "arrow.forward")
@@ -88,6 +102,8 @@ struct SoftIconButton: View {
     var flips = false
     var action: () -> Void
 
+    @Environment(\.colorScheme) private var scheme
+
     var body: some View {
         Button {
             Feedback.play(.tap)
@@ -99,8 +115,8 @@ struct SoftIconButton: View {
                 .foregroundStyle(UF.ink)
                 .flipsForRightToLeftLayoutDirection(flips)
                 .frame(width: size - 6, height: size - 6)
-                .background(Circle().fill(AzmColor.card.opacity(0.8)))
-                .overlay(Circle().strokeBorder(Color.white.opacity(0.7), lineWidth: 0.75))
+                .background(Circle().fill(AzmColor.card.opacity(AzmTheme.isProStyle ? 0.95 : 0.8)))
+                .overlay(Circle().strokeBorder(scheme == .dark ? UF.line : Color.white.opacity(0.7), lineWidth: 0.75))
                 .shadow(color: AzmColor.shadow.opacity(0.08), radius: 6, y: 3)
                 .frame(width: size, height: size)
                 .contentShape(Circle())

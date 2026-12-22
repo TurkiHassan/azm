@@ -36,7 +36,7 @@ struct PodcastShowView: View {
                     Button { player.play(first) } label: {
                         Label(T("شغّل أحدث حلقة", "Play latest episode"), systemImage: "play.fill")
                             .font(AzmFont.body(15, .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(AzmColor.onAccent)
                             .frame(maxWidth: .infinity, minHeight: 50)
                             .background(Capsule().fill(AzmColor.tealDeep))
                     }

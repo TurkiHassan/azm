@@ -8,7 +8,17 @@ struct SessionView: View {
     @Environment(Router.self) private var router
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("azm.focusSession") private var preferredFocus = true
+    @State private var previewFocus = !QA.flag("-list")
+
+    private var focus: Bool {
+        get { QA.flag("-nosave") ? previewFocus : preferredFocus }
+        nonmutating set {
+            if QA.flag("-nosave") { previewFocus = newValue } else { preferredFocus = newValue }
+        }
+    }
     @State private var editing: SetRef?
+    @State private var guide: Exercise?
     @State private var confirmFinish = false
     @State private var confirmDiscard = false
     @State private var burst = 0
@@ -52,31 +62,37 @@ struct SessionView: View {
             NowPlayingView()
                 .environment(podcast)
                 .presented()
-                .presentationDetents([.large])
                 .presentationCornerRadius(28)
-                .presentationDragIndicator(.visible)
+        }
+        .sheet(item: $guide) { exercise in
+            ExerciseDetailView(exercise: exercise, close: { guide = nil })
+                .presented().presentationCornerRadius(30)
         }
         .sheet(item: $editing) { ref in
             SetEditorSheet(entry: ref.entry, set: ref.set)
                 .environment(store)
                 .presented()
-                .presentationDetents([.height(470)])
+                .presentationDetents([.height(550), .large])
                 .presentationCornerRadius(34)
                 .presentationDragIndicator(.visible)
         }
         .onChange(of: store.recordPulse) { _, _ in
             guard let first = store.lastRecords.first else { return }
-            burst += 1
+            if !reduceMotion { burst += 1 }
             Feedback.play(.glass)
             UFToastCenter.shared.show(T("رقم قياسي: \(first.title)", "Record: \(first.title)"), symbol: "trophy.fill")
         }
         .onChange(of: store.session == nil) { _, ended in if ended { dismiss() } }
         .confirmationDialog(finishTitle, isPresented: $confirmFinish, titleVisibility: .visible) {
-            Button(T("احفظ وأنهِ", "Save and finish")) { finish() }
+            if let w = store.session, w.setsDone > 0 {
+                Button(T("احفظ وأنهِ", "Save and finish")) { finish() }
+                Button(T("تجاهل التمرين", "Discard workout"), role: .destructive) { confirmDiscard = true }
+            } else {
+                Button(T("تجاهل التمرين", "Discard workout"), role: .destructive) { store.discardSession() }
+            }
             Button(T("إلغاء", "Cancel"), role: .cancel) {}
         } message: {
-            Text(T("المجموعات غير المؤشّرة تُحفظ كما هي: لم تُؤدَّ. هكذا يقرأ التدرّج الحصة بصدق.",
-                   "Unticked sets are saved as they are: not done. That keeps the progression honest."))
+            Text(T("يُحسب التقدّم من المجموعات التي أنجزتها فقط.", "Only completed sets count toward your progress."))
         }
         .confirmationDialog(T("تجاهل هذا التمرين؟", "Discard this workout?"), isPresented: $confirmDiscard, titleVisibility: .visible) {
             Button(T("تجاهل ولا تحفظ", "Discard, don't save"), role: .destructive) {
@@ -88,6 +104,7 @@ struct SessionView: View {
 
     private var finishTitle: String {
         guard let w = store.session else { return "" }
+        if w.setsDone == 0 { return T("لم تُكمل أي مجموعة عمل بعد", "No work sets completed yet") }
         let open = w.entries.flatMap(\.sets).filter { !$0.done && !$0.warmup }.count
         return open == 0 ? T("أنهيت كل المجموعات", "Every set is done")
                          : T("بقيت \(open) مجموعات لم تُؤشَّر", "\(open) sets are not ticked")
@@ -105,35 +122,46 @@ struct SessionView: View {
             }
             .padding(.horizontal, AzmMetric.gutter)
             .padding(.vertical, 8)
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 12) {
-                        SectionHeader(title: T("حركات التمرين", "Workout exercises"))
-                        ForEach(Array(w.entries.enumerated()), id: \.element.id) { index, entry in
-                            ExerciseBlock(index: index, entry: entry, isCurrent: index == current,
-                                          isExpanded: !exerciseCollapsed && index == (selectedExercise ?? current),
-                                          select: { selectExercise(index, current: current) },
-                                          edit: { editing = $0 })
-                                .id(index)
-                        }
-                        Button(role: .destructive) { confirmDiscard = true } label: {
-                            Text(T("تجاهل التمرين", "Discard workout"))
-                                .font(AzmFont.body(14, .medium))
-                                .foregroundStyle(AzmColor.coralText)
-                                .frame(maxWidth: .infinity, minHeight: AzmMetric.touchTarget)
-                                .contentShape(Rectangle())
-                        }
+            if focus {
+                FocusSession(workout: w, edit: { editing = $0 }, finish: { confirmFinish = true },
+                             showList: { focus = false }, muted: editing != nil)
+            } else {
+                exerciseList(w, current: current)
+            }
+        }
+    }
+
+    private func exerciseList(_ w: Workout, current: Int) -> some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 12) {
+                    SectionHeader(title: T("حركات التمرين", "Workout exercises"))
+                    ForEach(Array(w.entries.enumerated()), id: \.element.id) { index, entry in
+                        ExerciseBlock(index: index, entry: entry, isCurrent: index == current,
+                                      isExpanded: !exerciseCollapsed && index == (selectedExercise ?? current),
+                                      select: { selectExercise(index, current: current) },
+                                      edit: { editing = $0 },
+                                      showGuide: { guide = $0 })
+                            .id(index)
                     }
-                    .padding(.horizontal, AzmMetric.gutter)
-                    .padding(.vertical, 12)
+                    Button(role: .destructive) { confirmDiscard = true } label: {
+                        Text(T("تجاهل التمرين", "Discard workout"))
+                            .font(AzmFont.body(14, .medium))
+                            .foregroundStyle(AzmColor.coralText)
+                            .frame(maxWidth: .infinity, minHeight: AzmMetric.touchTarget)
+                            .contentShape(Rectangle())
+                    }
                 }
-                .scrollIndicators(.hidden)
-                .onChange(of: current) { _, new in
-                    guard selectedExercise == nil else { return }
-                    exerciseCollapsed = false
-                    withAnimation(reduceMotion ? nil : .smooth(duration: 0.35)) {
-                        proxy.scrollTo(new, anchor: .top)
-                    }
+                .padding(.horizontal, AzmMetric.gutter)
+                .padding(.vertical, 12)
+            }
+            .scrollIndicators(.hidden)
+            .onAppear { if current > 0 { proxy.scrollTo(current, anchor: .top) } }
+            .onChange(of: current) { _, new in
+                guard selectedExercise == nil else { return }
+                exerciseCollapsed = false
+                withAnimation(reduceMotion ? nil : .smooth(duration: 0.35)) {
+                    proxy.scrollTo(new, anchor: .top)
                 }
             }
         }
@@ -154,10 +182,10 @@ struct SessionView: View {
     }
 
     private func topBar(_ title: String, start: Date) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 8) {
             SoftIconButton(symbol: "chevron.down", label: T("تصغير", "Minimise")) { dismiss() }
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(AzmFont.display(20, .bold)).foregroundStyle(UF.ink).lineLimit(2)
+                Text(title).font(AzmFont.display(20, .bold)).foregroundStyle(UF.ink).lineLimit(2).minimumScaleFactor(0.75)
                     .accessibilityAddTraits(.isHeader)
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
                     Text(verbatim: Fmt.clock(Int(ctx.date.timeIntervalSince(start))))
@@ -166,14 +194,23 @@ struct SessionView: View {
                 }
             }
             Spacer()
+            SoftIconButton(symbol: focus ? "list.bullet" : "scope",
+                           label: focus ? T("كل المجموعات", "All sets") : T("وضع التركيز", "Focus mode")) {
+                focus.toggle()
+                selectedExercise = nil
+                exerciseCollapsed = false
+            }
+            .accessibilityIdentifier("session.mode")
             Button { confirmFinish = true } label: {
                 Text(T("إنهاء", "Finish"))
-                    .font(AzmFont.body(14, .bold)).foregroundStyle(.white)
+                    .lineLimit(1).fixedSize(horizontal: true, vertical: false)
+                    .font(AzmFont.body(14, .bold)).foregroundStyle(AzmColor.onAccent)
                     .padding(.horizontal, 16).frame(height: 40)
                     .background(Capsule().fill(AzmColor.tealDeep))
                     .frame(minHeight: AzmMetric.touchTarget)
             }
             .buttonStyle(UFPressStyle(scale: 0.94))
+            .accessibilityIdentifier("session.finish")
         }
     }
 
@@ -185,7 +222,7 @@ struct SessionView: View {
                 Spacer()
                 Text(verbatim: num(volume)).font(AzmFont.number(14, .semibold)).foregroundStyle(UF.ink)
                     .contentTransition(.numericText(value: volume))
-                Text(T("كجم حجم", "kg volume")).font(AzmFont.body(12)).foregroundStyle(UF.muted)
+                Text(T("كجم", "kg volume")).font(AzmFont.body(12)).foregroundStyle(UF.muted)
             }
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
@@ -199,13 +236,14 @@ struct SessionView: View {
             .animation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.8), value: done)
             .accessibilityHidden(true)
         }
-        .softCard(padding: 12, radius: AzmMetric.tile)
+        .padding(.bottom, 4)
         .accessibilityElement(children: .combine)
     }
 
     private func finish() {
         guard let w = store.finishSession() else { return }
         Feedback.play(.confirm)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { router.finished = w }
+        router.pendingSummary = w
+        router.showSession = false
     }
 }

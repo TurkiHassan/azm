@@ -37,6 +37,12 @@ struct WidgetSnapshot: Codable, Equatable {
         var minutes: Int
         var image: String
         var firstMoves: [String]
+        /// The day's lead lift as the widget says it ("60", "kg", "Barbell bench press") and the name of its
+        /// picture. Optional so a summary saved by an earlier version still decodes.
+        var amount: String? = nil
+        var unit: String? = nil
+        var lift: String? = nil
+        var art: String? = nil
     }
 
     struct Record: Codable, Equatable {
@@ -59,6 +65,9 @@ struct WidgetSnapshot: Codable, Equatable {
     }
 
     func t(_ ar: String, _ en: String) -> String { arabic ? ar : en }
+
+    /// The workout to talk about: today's until it is done, then the next one.
+    var lead: Day? { trainedToday ? (next ?? today) : (today ?? next) }
 
     /// This snapshot as it should read on `date`. Same day: unchanged. A later day: yesterday's
     /// steps, minutes, energy and ring are zeroed (the app hasn't measured today yet), today's
@@ -108,7 +117,8 @@ struct WidgetSnapshot: Codable, Equatable {
     static let preview = WidgetSnapshot(
         arabic: true, name: "خالد", progress: 0.62, steps: 7420, kcal: 380, minutes: 42,
         today: Day(title: "يوم الدفع", moves: 6, minutes: 40, image: "w-card-push",
-                   firstMoves: ["بنش برس بالبار", "بنش برس مائل للأعلى", "ضغط فوق الرأس"]),
+                   firstMoves: ["بنش برس بالبار", "بنش برس مائل للأعلى", "ضغط فوق الرأس"],
+                   amount: "60", unit: "كجم", lift: "بنش برس بالبار", art: "bar-60"),
         trainedToday: false, next: Day(title: "يوم السحب", moves: 5, minutes: 35, image: "w-card-pull", firstMoves: []),
         nextWeekday: "الثلاثاء", week: [0.7, 0, 0.8, 0, 0.9, 0, 0], trained: [true, false, true, false, true, false, false],
         todayIndex: 5, sessions: 3, planDays: 3, streak: 4, lastRecord: Record(exercise: "سكوات كامل بالبار", kg: 100))

@@ -23,7 +23,8 @@ struct RestDock: View {
             }
             .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(hex: 0x16302A), in: RoundedRectangle(cornerRadius: 24))
+            .background(AzmColor.dockSurface, in: RoundedRectangle(cornerRadius: 24))
+            .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(UF.line, lineWidth: AzmTheme.isProStyle ? 1 : 0))
             .shadow(color: .black.opacity(0.2), radius: 14, y: 6)
             .onChange(of: left <= 0) { _, ended in
                 guard ended, !announcedEnd else { return }
@@ -82,11 +83,12 @@ struct RestDock: View {
             } label: {
                 Image(systemName: "forward.end.fill")
                     .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(Color(hex: 0x16302A))
+                    .foregroundStyle(AzmColor.dockPillInk)
                     .frame(width: AzmMetric.touchTarget, height: AzmMetric.touchTarget)
-                    .background(.white, in: Circle())
+                    .background(AzmColor.dockPillBg, in: Circle())
             }
             .accessibilityLabel(T("تخطَّ الاستراحة", "Skip rest"))
+            .accessibilityIdentifier("rest.skip")
         }
         .fixedSize(horizontal: true, vertical: false)
     }

@@ -12,17 +12,31 @@ final class Locale_: ObservableObject {
     @Published var lang: Lang {
         didSet { UserDefaults.standard.set(lang.rawValue, forKey: "kit.lang"); Lang.current = lang }
     }
-    /// nil follows the app's default scheme.
-    @Published var appearance: String = UserDefaults.standard.string(forKey: "kit.appearance") ?? "app" {
-        didSet { UserDefaults.standard.set(appearance, forKey: "kit.appearance") }
+    /// Optional hook called synchronously when appearance changes (before UFThemeReveal reads UF.world).
+    var onAppearanceChange: ((String) -> Void)?
+    /// "app" follows the system scheme; "dark", "light", or app-defined skins (e.g. "proStyle").
+    @Published var appearance: String {
+        didSet {
+            UserDefaults.standard.set(appearance, forKey: "kit.appearance")
+            onAppearanceChange?(appearance)
+        }
     }
-    var schemeOverride: ColorScheme? { appearance == "dark" ? .dark : appearance == "light" ? .light : nil }
+    var effectiveAppearance: String { appearance }
+    var schemeOverride: ColorScheme? {
+        switch appearance {
+        case "dark", "proStyle": .dark
+        case "light": .light
+        default: nil
+        }
+    }
 
     private init() {
         let saved = UserDefaults.standard.string(forKey: "kit.lang").flatMap(Lang.init) ?? .ar
         let arg = QA.value("-lang").flatMap(Lang.init)
-        lang = arg ?? saved
-        Lang.current = lang
+        let resolvedLang = arg ?? saved
+        lang = resolvedLang
+        appearance = QA.appearance ?? UserDefaults.standard.string(forKey: "kit.appearance") ?? "app"
+        Lang.current = resolvedLang
     }
 }
 
@@ -73,7 +87,7 @@ struct KitRoot<Content: View>: View {
             .environment(\.layoutDirection, locale.lang.direction)
             .environment(\.locale, Locale(identifier: locale.lang == .ar ? "ar_SA@numbers=latn" : "en_US"))
             .buttonStyle(.plain)
-            .preferredColorScheme(QA.scheme ?? locale.schemeOverride ?? scheme)
+            .preferredColorScheme(locale.schemeOverride ?? scheme)
             .qaPin()
             .onAppear { KitSound.shared.prewarm() }
     }

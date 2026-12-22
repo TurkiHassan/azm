@@ -17,10 +17,11 @@ struct WeekCard: View {
                 Text(T("نشاط الأسبوع", "Weekly activity"))
                     .font(AzmFont.display(16, .bold)).foregroundStyle(UF.ink)
                 Spacer()
+                if store.hasSample { SampleBadge() }
                 HStack(spacing: 4) {
                     Text(verbatim: "\(store.sessionsThisWeek)/\(store.plan.daysPerWeek)")
                         .font(AzmFont.number(13, .semibold)).foregroundStyle(UF.ink)
-                    Text(T("حصص", "sessions")).font(AzmFont.body(12)).foregroundStyle(UF.muted)
+                    Text(T("أيام", "days")).font(AzmFont.body(12)).foregroundStyle(UF.muted)
                 }
             }
             WeekBars(values: minutes.map { max(0.06, $0 / top) }, labels: Fmt.weekdayLetters, highlight: today, active: trained)
